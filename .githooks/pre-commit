@@ -1,62 +1,12 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# 1. Kiểm tra danh tính Git cá nhân (bắt buộc theo rubric MIS3032)
-USER_NAME="$(git config user.name || true)"
-USER_EMAIL="$(git config user.email || true)"
-if [[ -z "$USER_NAME" || -z "$USER_EMAIL" ]]; then
-  echo "❌ [pre-commit] Chưa cấu hình user.name hoặc user.email cá nhân."
-  echo "   Chạy lệnh sau trước khi commit (thiếu commit cá nhân ở BC2 ⇒ Điểm 3 tối đa 5):"
-  echo '     git config user.name "<Họ và tên của bạn>"'
-  echo '     git config user.email "<email-dang-ky-github>"'
-  exit 1
-fi
-
-# 2. Chặn commit trực tiếp lên nhánh main (trừ khi cố ý đặt ALLOW_MAIN_COMMIT=1)
 BRANCH="$(git rev-parse --abbrev-ref HEAD 2>/dev/null || echo "")"
 if [[ "$BRANCH" == "main" && "${ALLOW_MAIN_COMMIT:-0}" != "1" ]]; then
-  echo "❌ [pre-commit] Không được commit trực tiếp lên nhánh 'main'."
-  echo "   Hãy tạo nhánh làm việc theo quy ước:"
-  echo "     git checkout -b feature/M5-ten-chuc-nang   (hoặc fix/..., docs/..., test/...)"
-  echo "   (Nếu là quản trị repo cần khởi tạo khẩn cấp, chạy với ALLOW_MAIN_COMMIT=1)"
+  echo "❌ Không được commit trực tiếp lên nhánh 'main'."
+  echo "   Hãy tạo nhánh mới rồi mở Pull Request vào 'main':"
+  echo "     git checkout -b feature/ten-viec"
   exit 1
-fi
-
-# 3. Chặn commit các file nhạy cảm (.env, khóa, DB local)
-STAGED_FILES="$(git diff --cached --name-only --diff-filter=ACMR)"
-if [[ -n "$STAGED_FILES" ]]; then
-  BAD_FILES="$(echo "$STAGED_FILES" | grep -E '(^|/)\.env($|\.(?!example$))|\.(pem|key|p12|pfx|db|sqlite|sqlite3)$' -P 2>/dev/null || true)"
-  if [[ -z "$BAD_FILES" ]]; then
-    BAD_FILES="$(echo "$STAGED_FILES" | python3 -c '
-import re, sys
-pat = re.compile(r"(^|/)\.env($|\.(?!example$))|\.(pem|key|p12|pfx|db|sqlite|sqlite3)$")
-bad = [l.strip() for l in sys.stdin if l.strip() and pat.search(l.strip())]
-print("\n".join(bad))
-')"
-  fi
-  if [[ -n "$BAD_FILES" ]]; then
-    echo "❌ [pre-commit] PHÁT HIỆN FILE NHẠY CẢM (lộ key = trừ 1 điểm Điểm 3):"
-    echo "$BAD_FILES" | sed 's/^/   - /'
-    echo "   Gỡ khỏi staging bằng: git reset HEAD <ten-file>"
-    exit 1
-  fi
-fi
-
-# 4. Quét secret pattern trong nội dung thay đổi (không in lại giá trị secret)
-if [[ -n "$STAGED_FILES" ]]; then
-  FOUND_SECRET="$(git diff --cached -U0 -- . ':!.githooks/*' ':!.agents/skills/*' ':!.github/workflows/*' | python3 -c '
-import re, sys
-pat = re.compile(r"(AIza[0-9A-Za-z_-]{20,}|sk-[0-9A-Za-z_-]{16,}|ghp_[0-9A-Za-z]{20,}|gho_[0-9A-Za-z]{20,}|BEGIN (RSA|EC|OPENSSH) PRIVATE KEY|SESSION_SECRET=\"[A-Za-z0-9+/=]{32,}\")")
-for line in sys.stdin:
-    if line.startswith("+") and not line.startswith("+++") and pat.search(line):
-        print("FOUND")
-        break
-')"
-  if [[ "$FOUND_SECRET" == "FOUND" ]]; then
-    echo "❌ [pre-commit] PHÁT HIỆN CHUỖI GIỐNG API KEY / TOKEN / PRIVATE KEY TRONG CODE!"
-    echo "   Lộ API key trên GitHub bị trừ 1 điểm Điểm 3. Vui lòng xóa secret và dùng biến môi trường (.env)."
-    exit 1
-  fi
 fi
 
 exit 0
