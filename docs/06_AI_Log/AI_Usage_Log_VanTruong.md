@@ -1,14 +1,22 @@
 # AI Usage Log — Hồ Văn Trường (VT6 – AI Engineer · Module M5)
 
-- **Dự án:** **LeadPro – CRM bất động sản** (Nhóm 5)
-- **MSSV:** `241121521250` · **Lớp:** `50K21.2`
-- **Yêu cầu môn học:** BC1 (`31/12/2026`) **≥ 3 dòng** · BC2 (`21/01/2027`) **≥ 1 lần AI làm sai và cách mình phát hiện, sửa** + mục `**Bài học:**`.
+- **Dự án:** **LeadPro – CRM bất động sản** (Nhóm 5 – Đề tài #5, phòng `C202`)
+- **Sinh viên:** Hồ Văn Trường · **MSSV:** `241121521250` · **Lớp:** `50K21.2` · **GitHub:** `VanTruongDUE`
+- **Yêu cầu môn học (`MIS3032`):**
+  - **BC1 (`31/12/2026`):** ≥ `3` dòng (đã có **`4`** dòng thực tế ngày `19/12/2026`).
+  - **BC2 (`21/01/2027`):** bản cuối có **ít nhất 1 lần AI làm sai và cách mình phát hiện, sửa lại** + mục `**Bài học:**` cụ thể.
+  - **Bảo mật:** Không dán API key, mật khẩu hay dữ liệu cá nhân thật vào nhật ký.
 
 | Ngày | Việc | Công cụ | Prompt tóm tắt | AI làm | Mình kiểm tra và sửa | Kết quả lưu ở |
 | --- | --- | --- | --- | --- | --- | --- |
-| `19/12/2026` | Khởi tạo bộ tài liệu LeadPro Nhóm 5 & đặc tả M5 | Antigravity | Đọc file Excel 6 sheet (`K2_Lich7Buoi`..`Bangdiem`), tạo bộ `.md` chung cho Nhóm 5 (`LeadPro`) và đặc tả VT6 – AI Engineer | Sinh tài liệu quản lý, phân tích, ERD/API, `FS_M5`, `ai-eval-set.json` (20 tình huống) và kịch bản báo cáo 5 phút | `[TRƯỜNG TỰ KIỂM TRA công thức điểm tinhDiemLead, các quy tắc BR-05..09, số liệu giả định và ghi cụ thể những chỗ mình đã chỉnh sửa]` | `docs/` |
-| `[DD/MM/2026]` | `[Dòng 2 BC1 — VD: Tạo Prototype M5]` | `[...]` | `[...]` | `[...]` | `[...]` | `[...]` |
-| `[DD/MM/2026]` | `[Dòng 3 BC1 — VD: Rà soát bộ 10 mẫu AI-01..AI-10]` | `[...]` | `[...]` | `[...]` | `[...]` | `[...]` |
-| `[DD/MM/2027]` | `[Dòng BC2 — Ghi ít nhất 1 lần AI sai khi code/chạy Gemini thật]` | `[...]` | `[...]` | `[...]` | `[...]` | `[...]` |
+| `19/12/2026` | Học quy ước từ dự án mẫu WashGo & khởi tạo repo riêng Nhóm 5 | Antigravity | Đọc các file `.md` của dự án mẫu WashGo để học phong cách code/nhật ký, đề xuất skill review và chuyển sang repo `THUDDD_Nhom5` | Đề xuất rule `GEMINI.md` & skill review, review tĩnh mã nguồn WashGo (phát hiện lỗi regex `tachSoTien`, thiếu kiểm tra `active` trong `yeuCau`), clone và khởi tạo khung repo `THUDDD_Nhom5` | Kiểm tra tách thành **thư mục mới riêng biệt** để không ghi đè lên dự án mẫu `WashGo`; cấu hình thông tin Git cá nhân `Văn Trường`; đối chiếu cấu trúc 8 thư mục bắt buộc với tài liệu môn học (phát hiện còn thiếu `docs/02_ThietKe/mockup/`) | `README.md`, `CONTRIBUTING.md`, `GEMINI.md`, `.agents/skills/` |
+| `19/12/2026` | Phân tích đề cương Word (25 trang) & Excel (6 sheet) để lập bộ tài liệu M5 LeadPro | Antigravity | Đọc kỹ file Word + 6 sheet Excel (`K2_Lich7Buoi`..`Bangdiem`), cập nhật đúng đề tài #5 `LeadPro` và chuẩn bị tài liệu riêng cho vai trò VT6 – AI Engineer | Cập nhật thông tin chính thức (đề tài `LeadPro`, phòng `C202`, Buổi 4 ngày `09/01` nghỉ); tạo `HieuBaiToan_VanTruong.md`, `FS_M5_VanTruong.md`, `ai-eval-design.md`, `ai-eval-set.json` (20 tình huống), `kien-truc.md` và bộ 8 file cá nhân | **Phát hiện lỗi AI đẩy nhầm thư mục cá nhân `workspace/VanTruong_AI_Engineer/` lên nhánh `main` GitHub chung của nhóm.** Yêu cầu gỡ khỏi Git index (`git rm -r --cached workspace/`, commit `6535355`), thêm `workspace/` và `*.code-workspace` vào `.gitignore`, đồng thời đưa trực tiếp 2 System Prompts vào `FS_M5_VanTruong.md` để `docs/` trên GitHub không bị link gãy | `docs/01_PhanTich/hieu-bai-toan/HieuBaiToan_VanTruong.md`, `docs/03_FS/FS_M5_VanTruong.md`, `docs/04_Test/ai-eval-*` |
+| `19/12/2026` | Thiết lập ranh giới làm việc M5, quy trình Git & bảo vệ dữ liệu gốc | Antigravity | Thiết lập quy trình Git chuẩn nhóm, di chuyển 2 file gốc vào workspace cá nhân và lưu bối cảnh cá nhân vào rule cục bộ không đẩy lên Git | Tạo `.githooks/` (`pre-commit`, `commit-msg`), CI `ci-guard.yml`, `CODEOWNERS`, chuyển nhánh `feature/M5-ai-lead-scoring`, tạo rule cục bộ `AGENTS.md` và chuyển 2 file `.docx`/`.xlsx` vào thư mục cá nhân | Đặt ranh giới bắt buộc **chỉ thao tác trong phạm vi Module M5** (không sửa module của 5 thành viên khác); ẩn `AGENTS.md` bằng `.git/info/exclude` để không làm bẩn Git chung; kiểm tra **không để lộ ngày sinh sinh viên** từ bảng điểm Excel lên GitHub; nhắc giữ đúng thứ tự **hoàn thiện tài liệu phân tích/thiết kế trước khi dựng prototype và code** | `.githooks/`, `.github/workflows/ci-guard.yml`, `docs/00_QuanLy/git-workflow.md` |
+| `19/12/2026` | Cài bộ skills AI Engineer & cấu hình kết nối Gemini API cục bộ | Antigravity | Lên GitHub cài toàn bộ skills cần thiết cho VT6 AI Engineer, chuẩn bị kiến thức/điều kiện trước khi code và lưu Gemini API key vào `.env` | Cài `16` skills chính thức từ GitHub + tạo skill `ai-eval-guardrail`; viết cẩm nang chuẩn bị trước khi code (Data Contract độc lập M5); tạo `.env` cục bộ (`chmod 600`) và kiểm tra kết nối thành công `gemini-4-hydrogen` (`HTTP 200`, `75` models) | Xác minh `.env` bị chặn bởi `.gitignore:16:.env` và hook `pre-commit` (`git status` sạch để tránh bị **trừ 1 điểm Điểm 3** do lộ API key); ghi chú **cần thu hồi và đổi key mới** trên Google AI Studio trước khi nộp/demo thật vì key cũ đã từng xuất hiện trong khung chat | `.env` *(local, gitignored)*, `~/.gemini/config/skills/` |
 
-**Bài học:** `[Trường tự viết ngắn gọn sau khi hoàn thiện và kiểm thử thực tế M5]`
+## Các mục sẽ bổ sung tiếp (trước BC1 `31/12/2026` & BC2 `21/01/2027`)
+
+- **BC1:** Ghi thêm khi bạn tự rà soát/sửa `HieuBaiToan_VanTruong.md`, `User Stories M5`, `ai-eval-design.md` (`AI-01..10`) và dựng **Prototype M5 bấm được**.
+- **BC2:** Ghi ít nhất **1 lần AI sai khi code/chạy `gemini-4-hydrogen` thật** (lệch điểm, bịa giá/chiết khấu BĐS, JSON sai hoặc lỗi guardrail) kèm cách phát hiện bằng test/eval và cách sửa.
+
+**Bài học:** Làm việc với AI rất nhanh nhưng dễ phát sinh lỗi ranh giới và bảo mật (đẩy nhầm thư mục cá nhân lên Git chung, để lộ secret/dữ liệu bảng điểm, hoặc nhảy sang dựng giao diện trước khi chốt tài liệu). Luôn kiểm tra `git status`/`git diff` trước khi commit, ẩn dữ liệu cục bộ bằng `.gitignore`/`.git/info/exclude`, và đi đúng thứ tự Tài liệu → Prototype → Code → Test/Eval.
