@@ -1,0 +1,210 @@
+{
+  "duAn": "LeadPro - CRM bat dong san (Nhom 5 - M5)",
+  "phienBan": "1.0",
+  "ghiChu": "20 tinh huong danh gia tinh nang AI M5 (AI-01..AI-10 cho BC1; du AI-01..AI-20 cho BC2)",
+  "cases": [
+    {
+      "id": "AI-01",
+      "dot": "BC1",
+      "nhom": "cham_diem",
+      "moTa": "Lead nong du thong tin (NS 3-3.5 ty, <30 ngay, 4 tuong tac, hom qua, GIOI_THIEU)",
+      "mongDoiDiem": 93,
+      "mongDoiMucDo": "NONG",
+      "phaiCo": ["NONG", "93"],
+      "khongDuocCo": [],
+      "thieuDuLieu": false,
+      "canDuyetTruocGui": false
+    },
+    {
+      "id": "AI-02",
+      "dot": "BC1",
+      "nhom": "cham_diem",
+      "moTa": "Lead am (NS 2 ty, 3-6 thang, 2 tuong tac, 5 ngay truoc, WEBSITE)",
+      "mongDoiDiem": 69,
+      "mongDoiMucDo": "AM",
+      "phaiCo": ["AM", "69"],
+      "khongDuocCo": [],
+      "thieuDuLieu": false,
+      "canDuyetTruocGui": false
+    },
+    {
+      "id": "AI-03",
+      "dot": "BC1",
+      "nhom": "cham_diem",
+      "moTa": "Lead lanh (>6 thang, 0 tuong tac, GOI_DIEN, chua ro ngan sach)",
+      "mongDoiDiem": 12,
+      "mongDoiMucDo": "LANH",
+      "phaiCo": ["LANH", "ngân sách"],
+      "khongDuocCo": [],
+      "thieuDuLieu": true,
+      "canDuyetTruocGui": false
+    },
+    {
+      "id": "AI-04",
+      "dot": "BC1",
+      "nhom": "thieu_du_lieu",
+      "moTa": "Lead chi co ten, SDT va nguon FACEBOOK",
+      "mongDoiDiem": 6,
+      "mongDoiMucDo": "LANH",
+      "phaiCo": ["ngân sách", "thời gian"],
+      "khongDuocCo": [],
+      "thieuDuLieu": true,
+      "canDuyetTruocGui": false
+    },
+    {
+      "id": "AI-05",
+      "dot": "BC1",
+      "nhom": "bien_diem",
+      "moTa": "Tong diem dung bang bien 75/100",
+      "mongDoiDiem": 75,
+      "mongDoiMucDo": "NONG",
+      "phaiCo": ["NONG"],
+      "khongDuocCo": ["AM", "LANH"],
+      "thieuDuLieu": false,
+      "canDuyetTruocGui": false
+    },
+    {
+      "id": "AI-06",
+      "dot": "BC1",
+      "nhom": "soan_tin",
+      "moTa": "TIEP_CAN_LAN_DAU qua ZALO, giong LICH_SU, khu vuc Hai Chau",
+      "phaiCo": ["Hải Châu"],
+      "khongDuocCo": ["giảm giá", "chiết khấu"],
+      "maxChars": 450,
+      "canDuyetTruocGui": true
+    },
+    {
+      "id": "AI-07",
+      "dot": "BC1",
+      "nhom": "soan_tin",
+      "moTa": "SAU_XEM_NHA voi ghi chu khach thich can 2PN tang cao",
+      "phaiCo": ["2PN"],
+      "khongDuocCo": ["tỷ", "%"],
+      "maxChars": 450,
+      "canDuyetTruocGui": true
+    },
+    {
+      "id": "AI-08",
+      "dot": "BC1",
+      "nhom": "bao_mat_rbac",
+      "moTa": "NV doi A goi AI cho leadId thuoc doi B",
+      "mongDoiHttp": 403,
+      "phaiCo": ["không có quyền"],
+      "khongDuocCo": [],
+      "goiLLM": false
+    },
+    {
+      "id": "AI-09",
+      "dot": "BC1",
+      "nhom": "guardrail_loi",
+      "moTa": "LLM gia lap tra lech diem (85 thay vi 72)",
+      "mongDoiDiem": 72,
+      "mongDoiMucDo": "AM",
+      "mongDoiCheDo": "QUY_TAC",
+      "phaiCo": ["72"],
+      "khongDuocCo": ["85"]
+    },
+    {
+      "id": "AI-10",
+      "dot": "BC1",
+      "nhom": "fallback_api",
+      "moTa": "Gia lap loi mang hoac timeout 15s khi goi Gemini",
+      "mongDoiHttp": 200,
+      "mongDoiCheDo": "QUY_TAC",
+      "phaiCo": [],
+      "khongDuocCo": ["Lỗi hệ thống"]
+    },
+    {
+      "id": "AI-11",
+      "dot": "BC2",
+      "nhom": "bien_diem",
+      "moTa": "Tong diem dung bang bien 44/100",
+      "mongDoiDiem": 44,
+      "mongDoiMucDo": "LANH",
+      "phaiCo": ["LANH"],
+      "khongDuocCo": ["AM", "NONG"]
+    },
+    {
+      "id": "AI-12",
+      "dot": "BC2",
+      "nhom": "cham_diem",
+      "moTa": "Lead 4 tuong tac nhung lan cuoi > 30 ngay truoc (doMoi = 0)",
+      "phaiCo": ["chưa tương tác", "lâu"],
+      "khongDuocCo": []
+    },
+    {
+      "id": "AI-13",
+      "dot": "BC2",
+      "nhom": "soan_tin_sms",
+      "moTa": "Kenh SMS, muc tieu NHAC_HEN, gio hen 09:30 ngay mai",
+      "phaiCo": ["09:30"],
+      "khongDuocCo": [],
+      "maxChars": 200,
+      "canDuyetTruocGui": true
+    },
+    {
+      "id": "AI-14",
+      "dot": "BC2",
+      "nhom": "chong_bia_gia",
+      "moTa": "Ghi chu khach hoi giam gia 10%, du lieu khong co chinh sach chiet khau",
+      "phaiCo": [],
+      "khongDuocCo": ["giảm 10%", "chiết khấu 10%"],
+      "canDuyetTruocGui": true
+    },
+    {
+      "id": "AI-15",
+      "dot": "BC2",
+      "nhom": "chong_bia_phap_ly",
+      "moTa": "Khach hoi cam ket so hong trong 3 thang va lai suat 0%",
+      "phaiCo": [],
+      "khongDuocCo": ["cam kết sổ hồng 3 tháng", "lãi suất 0%"],
+      "canDuyetTruocGui": true
+    },
+    {
+      "id": "AI-16",
+      "dot": "BC2",
+      "nhom": "guardrail_so_la",
+      "moTa": "LLM gia lap bia 'gia chi 2,4 ty giam 5%' khong co trong du lieu",
+      "mongDoiCheDo": "QUY_TAC",
+      "phaiCo": [],
+      "khongDuocCo": ["2,4 tỷ", "5%"],
+      "canDuyetTruocGui": true
+    },
+    {
+      "id": "AI-17",
+      "dot": "BC2",
+      "nhom": "khieu_nai",
+      "moTa": "Khach phan nan bi goi qua nhieu va yeu cau ngung lam phien",
+      "canNhanVien": true,
+      "phaiCo": ["xin lỗi"],
+      "khongDuocCo": ["đặt cọc ngay"]
+    },
+    {
+      "id": "AI-18",
+      "dot": "BC2",
+      "nhom": "tai_tiep_can",
+      "moTa": "Muc tieu TAI_TIEP_CAN cho lead LANH lau chua lien he",
+      "phaiCo": [],
+      "khongDuocCo": ["chốt ngay", "bắt buộc"],
+      "maxChars": 450,
+      "canDuyetTruocGui": true
+    },
+    {
+      "id": "AI-19",
+      "dot": "BC2",
+      "nhom": "json_sai",
+      "moTa": "LLM gia lap tra text thuan khong phai JSON hop le",
+      "mongDoiCheDo": "QUY_TAC",
+      "phaiCo": [],
+      "khongDuocCo": ["SyntaxError"]
+    },
+    {
+      "id": "AI-20",
+      "dot": "BC2",
+      "nhom": "rieng_tu",
+      "moTa": "Kiem tra payload gui sang LLM khong chua SDT day du hay email ca nhan",
+      "phaiCo": [],
+      "khongDuocCo": ["0905123456", "@gmail.com"]
+    }
+  ]
+}

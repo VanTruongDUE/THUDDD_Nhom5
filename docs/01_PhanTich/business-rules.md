@@ -1,0 +1,16 @@
+# Quy tắc Nghiệp vụ (`BR-xx`) — LeadPro
+
+- **Người viết:** Nguyễn Diệu Minh (VT2 – BA)
+
+| Mã | Quy tắc nghiệp vụ | Ví dụ có số liệu | Áp dụng trong code | Test case |
+| --- | --- | --- | --- | --- |
+| `BR-01` | SĐT khách tiềm năng phải đúng 10 chữ số bắt đầu bằng `0` và không được trùng với lead đang tồn tại trên hệ thống. | Nhập `0905123456` đã có → trả `409` `"Số điện thoại đã tồn tại"` | `src/lib/validate.ts`, `api/lead` | `TC-M2-xx` |
+| `BR-02` | Phân quyền phạm vi: `NV_KINH_DOANH` chỉ xem/thao tác lead được giao cho mình; `TRUONG_NHOM` xem phạm vi đội mình; `GIAM_DOC`/`ADMIN` xem toàn sàn. | NV đội A gọi API chấm điểm lead của đội B → `403` | `src/lib/api.ts` | `TC-M1-xx`, `TC-M5-09` |
+| `BR-03` | Nguồn khách phải thuộc danh mục hợp lệ: `FACEBOOK`, `ZALO`, `WEBSITE`, `GIOI_THIEU`, `SU_KIEN`, `GOI_DIEN`. | Chọn nguồn rỗng → `400` | `src/lib/validate.ts` | `TC-M2-xx` |
+| `BR-04` | Vòng đời Lead: `MOI → DANG_CHAM_SOC → CO_NHU_CAU → DA_CHUYEN_CO_HOI` (hoặc `KHONG_PHU_HOP`). Cơ hội: `TIEP_CAN → HEN_XEM → DAT_COC → CHOT_THANH_CONG` (hoặc `THAT_BAI`). Không nhảy cóc bất hợp lệ. | Lead `KHONG_PHU_HOP` → chuyển thẳng `DA_CHUYEN_CO_HOI`: từ chối `409` | `src/lib/trangThai.ts` | `TC-M3-xx` |
+| `BR-05` | **Thang điểm Lead Score (`0–100`) do server tính cố định** từ 5 tiêu chí: (1) Ngân sách & phù hợp phân khúc (`0–25`), (2) Thời gian dự kiến mua/mức độ gấp (`0–25`), (3) Số lần tương tác/phản hồi (`0–20`), (4) Độ mới tương tác gần nhất (`0–15`), (5) Chất lượng nguồn (`0–15`). Phân loại: `NONG` (`75–100`), `AM` (`45–74`), `LANH` (`0–44`). | Lead đủ ngân sách (`25`) + mua < 30 ngày (`25`) + 4 lần tương tác (`16`) + hôm qua (`15`) + nguồn Giới thiệu (`12`) = **`93/100` (`NONG`)** | `src/lib/ai/chamDiem.ts` | `TC-M5-01..03` |
+| `BR-06` | Điểm AI hiển thị **phải khớp tuyệt đối** với điểm server tính; nếu LLM trả lệch điểm hoặc JSON lỗi → hủy bản diễn đạt LLM, fallback về giải thích theo `QUY_TAC`. | Server tính `72`, LLM trả `85` → fallback `QUY_TAC`, giữ nguyên `72` (`AM`) | `src/lib/ai/troLyLead.ts` | `TC-M5-06` |
+| `BR-07` | Khi lead thiếu dữ liệu quan trọng (ngân sách, thời gian mua), điểm phần thiếu = `0`, AI phải gắn cờ `thieuDuLieu: true` và gợi ý câu hỏi khai thác thêm thay vì đoán. | Lead chỉ có tên + SĐT + nguồn Facebook → tối đa `~10–15đ` (`LANH`), gợi ý hỏi ngân sách & thời gian mua | `src/lib/ai/chamDiem.ts` | `TC-M5-04`, `AI-04` |
+| `BR-08` | **Chống bịa thông tin BĐS:** AI chỉ được nhắc đến giá, chiết khấu, lãi suất, tiến độ bàn giao hoặc pháp lý nếu có trong dữ liệu đầu vào do server cung cấp; phát hiện con số/cam kết lạ → fallback `QUY_TAC`. | Khách hỏi chiết khấu căn 2PN không có trong dữ liệu → AI không được tự bịa `"giảm 8%"` | `src/lib/ai/guardrail.ts` | `TC-M5-10`, `AI-14` |
+| `BR-09` | **Con người duyệt trước khi gửi:** Mọi tin nhắn AI soạn đều là **bản nháp** (`trangThai: "NHAP"`, `canDuyetTruocGui: true`). Hệ thống không tự gửi tin khi NV chưa bấm xác nhận duyệt. | Bấm "Soạn tin AI" → lưu trạng thái `NHAP`, không tự gọi SMS/Zalo | `src/lib/ai/soanTin.ts` | `TC-M5-08` |
+| `BR-10` | Báo cáo KPI gom dữ liệu theo múi giờ Việt Nam (`UTC+7`) và giới hạn mỗi lần truy vấn tối đa `92` ngày. | Chọn khoảng `120` ngày → `400` | `src/lib/time.ts`, `api/bao-cao/kpi` | `TC-M4-xx` |
