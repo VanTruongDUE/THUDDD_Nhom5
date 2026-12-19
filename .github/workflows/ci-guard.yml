@@ -1,0 +1,78 @@
+name: CI Guard (LeadPro - Nhóm 5)
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main, "feature/**", "fix/**", "docs/**", "test/**"]
+
+jobs:
+  guard:
+    name: guard
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check forbidden tracked files (.env, keys, local DB)
+        run: |
+          python3 - <<'EOF'
+          import re, subprocess, sys
+          files = subprocess.check_output(["git", "ls-files"], text=True).splitlines()
+          pat = re.compile(r"(^|/)\.env($|\.(?!example$))|\.(pem|key|p12|pfx|db|sqlite|sqlite3)$")
+          bad = [f for f in files if pat.search(f)]
+          if bad:
+              print("ERROR: Forbidden sensitive files tracked:", bad)
+              sys.exit(1)
+          print(f"OK: Checked {len(files)} tracked files, no forbidden files found.")
+          EOF
+
+      - name: Scan tracked files for obvious secrets
+        run: |
+          python3 - <<'EOF'
+          import re, subprocess, sys
+          files = subprocess.check_output(["git", "ls-files"], text=True).splitlines()
+          skip_prefixes = (".githooks/", ".agents/skills/", ".github/workflows/")
+          pat = re.compile(r"(AIza[0-9A-Za-z_-]{20,}|sk-[0-9A-Za-z_-]{16,}|ghp_[0-9A-Za-z]{20,}|gho_[0-9A-Za-z]{20,}|BEGIN (RSA|EC|OPENSSH) PRIVATE KEY)")
+          hits = []
+          for f in files:
+              if f.startswith(skip_prefixes):
+                  continue
+              try:
+                  with open(f, "r", encoding="utf-8") as fh:
+                      if pat.search(fh.read()):
+                          hits.append(f)
+              except Exception:
+                  continue
+          if hits:
+              print("ERROR: Potential secret detected in files:", hits)
+              sys.exit(1)
+          print("OK: No obvious secret patterns detected.")
+          EOF
+
+      - name: Validate AI evaluation JSON dataset
+        run: |
+          python3 - <<'EOF'
+          import json
+          with open("docs/04_Test/ai-eval-set.json", encoding="utf-8") as f:
+              data = json.load(f)
+          assert isinstance(data.get("cases"), list) and len(data["cases"]) >= 10
+          print(f"OK: ai-eval-set.json valid ({len(data['cases'])} cases).")
+          EOF
+
+      - name: Setup Node & run lint/test (when package.json exists)
+        if: hashFiles('package.json') != ''
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Run npm checks
+        if: hashFiles('package.json') != ''
+        run: |
+          if [ -f package-lock.json ]; then
+            npm ci
+          else
+            npm install
+          fi
+          npm run lint --if-present
+          npm test --if-present

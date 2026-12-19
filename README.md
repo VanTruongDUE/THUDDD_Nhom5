@@ -57,6 +57,7 @@ THUDDD_Nhom5/
 ## 4. Liên kết nhanh
 
 - Quy chuẩn làm việc, code, commit & chấm điểm: [`CONTRIBUTING.md`](CONTRIBUTING.md)
+- Quy trình Git từng bước (hooks, nhánh, PR): [`docs/00_QuanLy/git-workflow.md`](docs/00_QuanLy/git-workflow.md) *(sau khi clone, chạy `git config core.hooksPath .githooks`)*
 - Mục lục bộ tài liệu bắt buộc: [`docs/README.md`](docs/README.md)
 - Ngữ cảnh dán cho AI (`LeadPro`): [`docs/00_QuanLy/project-context.md`](docs/00_QuanLy/project-context.md)
 - Thư mục làm việc riêng **AI Engineer (Hồ Văn Trường – M5):** [`workspace/VanTruong_AI_Engineer/README.md`](workspace/VanTruong_AI_Engineer/README.md)
