@@ -21,7 +21,6 @@ Quy trình chuẩn **8 bước** để review một PR, module (`M1–M6`), thay
    - `docs/02_ThietKe/kien-truc.md`, `ERD.md`, `API.md`, `design-system.md`
    - `docs/03_FS/FS_Mx_*.md` của module đang review
    - `docs/00_QuanLy/truy-vet.md` (`REQ → US → Màn hình/API → BR → TC → Kết quả`)
-2. Nếu review **M5 (AI)**, kiểm tra đồng bộ giữa `workspace/VanTruong_AI_Engineer/` và `docs/`.
 
 ## Bước 2: Kiểm tra Quy tắc Nghiệp vụ LeadPro (`BR-01..BR-10`)
 

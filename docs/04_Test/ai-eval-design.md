@@ -8,7 +8,7 @@
 - **Soạn tin:** `{ leadId, mucTieu, giongDieu, kenh, ghiChuThem? }` → server lấy ngữ cảnh lead đã xác thực quyền.
 
 ## 2. System Prompts
-Xem bản chính thức trong [`../03_FS/FS_M5_VanTruong.md`](../03_FS/FS_M5_VanTruong.md) và [`../../workspace/VanTruong_AI_Engineer/03_ThietKe_AI_M5_LeadPro.md`](../../workspace/VanTruong_AI_Engineer/03_ThietKe_AI_M5_LeadPro.md).
+Xem bản chính thức trong [`../03_FS/FS_M5_VanTruong.md`](../03_FS/FS_M5_VanTruong.md).
 
 ## 3. Output Schema (JSON)
 - **Chấm điểm:** `{ "diem": 93, "muc_do": "NONG", "ly_do": ["..."], "goi_y_hoi_them": [], "hanh_dong_goi_y": "..." }`

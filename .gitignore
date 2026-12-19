@@ -42,3 +42,7 @@ Thumbs.db
 # IDE / Temp
 .vscode/*.log
 *.tmp
+
+# Thư mục làm việc cá nhân & file workspace cục bộ (không đẩy lên Git chung của nhóm)
+workspace/
+*.code-workspace

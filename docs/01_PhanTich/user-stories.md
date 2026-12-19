@@ -27,7 +27,6 @@
 - *(Huỳnh Như bổ sung `US-M4-02..03`: so sánh đội kinh doanh, lọc theo nguồn.)*
 
 ## M5 — AI chấm điểm khách tiềm năng & soạn tin nhắn chăm sóc (VT6 – Hồ Văn Trường)
-*(Chi tiết đầy đủ xem tại [`workspace/VanTruong_AI_Engineer/02_UserStories_M5_LeadPro.md`](../../workspace/VanTruong_AI_Engineer/02_UserStories_M5_LeadPro.md).)*
 
 - **US-M5-01:** Là NVKD, tôi muốn bấm chấm điểm AI cho một khách tiềm năng để biết điểm `0–100`, mức độ (`NONG/AM/LANH`) và lý do giải thích cụ thể (`BR-05`, `BR-06`).
   - AC1: Given lead có ngân sách 3 tỷ (phù hợp phân khúc 2–4 tỷ), mua trong 30 ngày, 4 lần tương tác (gần nhất hôm qua), nguồn `GIOI_THIEU`, When bấm "Chấm điểm AI", Then server trả `93/100` (`NONG`), ≥ 2 lý do rõ ràng và `hanhDongGoiY`.

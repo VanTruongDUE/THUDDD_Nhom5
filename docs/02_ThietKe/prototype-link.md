@@ -12,7 +12,7 @@
 | **M2** | Diệu Minh | Danh sách & Tạo khách tiềm năng (`Lead`), Nguồn | `[Dán link]` | `[ ]` | `[ ]` |
 | **M3** | Yến Nhi | Pipeline Cơ hội bán hàng & Lịch hẹn | `[Dán link]` | `[ ]` | `[ ]` |
 | **M4** | Huỳnh Như | Dashboard Báo cáo KPI nhân viên & nguồn | `[Dán link]` | `[ ]` | `[ ]` |
-| **M5 (AI)** | Văn Trường | Thẻ Chấm điểm AI & Modal Soạn tin nháp ([spec](../../workspace/VanTruong_AI_Engineer/06_Mockup_Spec_M5.md)) | `[Dán link]` | `[ ]` | `[ ]` |
+| **M5 (AI)** | Văn Trường | Thẻ Chấm điểm AI & Modal Soạn tin nháp ([FS M5](../03_FS/FS_M5_VanTruong.md)) | `[Dán link]` | `[ ]` | `[ ]` |
 | **M6** | Lan Thảo | `[Module bổ sung sau khi GV duyệt]` | `[Dán link]` | `[ ]` | `[ ]` |
 
 ## 2. So sánh Prototype vs Bản thật (`docs/05_Release/hinh/` — cho BC2)

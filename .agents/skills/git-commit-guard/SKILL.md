@@ -45,7 +45,6 @@ git diff --cached | grep -iE "(AIza[0-9A-Za-z_-]{20,}|sk-[0-9A-Za-z_-]{16,}|ghp_
 - Đổi API / ERD / Business Rule ảnh hưởng thành viên khác? → Ghi `D-xx` trong `docs/00_QuanLy/decision-log.md`.
 - Hoàn thiện/sửa chức năng module? → Cập nhật `docs/03_FS/FS_Mx_*.md` và `docs/00_QuanLy/truy-vet.md`.
 - Sửa bug? → Cập nhật `docs/04_Test/bug-list.md` kèm test chống tái diễn; lưu output vào `docs/04_Test/bang-chung/`.
-- Sửa tài liệu/code **M5 (AI)**? → Kiểm tra đồng bộ giữa `workspace/VanTruong_AI_Engineer/` và `docs/`.
 - Có dùng AI đáng kể? → Thêm 1 dòng vào `docs/06_AI_Log/AI_Usage_Log_<TenSV>.md`.
 
 ## Bước 5: Kết luận

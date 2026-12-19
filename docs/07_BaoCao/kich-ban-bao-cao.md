@@ -13,7 +13,5 @@
 | 3 | `14:15` | Nguyễn Thị Yến Nhi | VT3 – UI/UX + FE · **M3** Cơ hội & lịch hẹn | `prototype`, `design-system`, trước/sau, M3 |
 | 4 | `14:20` | Nguyễn Thị Huỳnh Như | VT4 – Backend + DevOps · **M4** Báo cáo KPI | `ERD`, `API`, `demo-URL`, Vercel, M4 |
 | 5 | `14:25` | Bùi Lê Lan Thảo | VT5 – QA + Tester · **M6** Module bổ sung | `test-plan`, `test-cases`, `bug-list`, `test-report`, M6 |
-| 6 | `14:30` | Hồ Văn Trường | VT6 – AI Engineer · **M5** AI chấm điểm & soạn tin | `workspace/VanTruong_AI_Engineer/`, `ai-eval-*`, M5 |
+| 6 | `14:30` | Hồ Văn Trường | VT6 – AI Engineer · **M5** AI chấm điểm & soạn tin | `FS_M5`, `ai-eval-*`, M5 |
 | — | `14:35–14:40` | Giảng viên hỏi đáp | | |
-
-*(Xem kịch bản chi tiết từng giây của Văn Trường tại [`../../workspace/VanTruong_AI_Engineer/07_KichBan_BaoCao_5Phut_VanTruong.md`](../../workspace/VanTruong_AI_Engineer/07_KichBan_BaoCao_5Phut_VanTruong.md).)*

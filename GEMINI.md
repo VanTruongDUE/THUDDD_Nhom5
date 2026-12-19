@@ -4,7 +4,7 @@ description: Quy ước dự án LeadPro – CRM bất động sản (MIS3032 �
 
 # LeadPro – CRM bất động sản (`THUDDD_Nhom5`) — Rules Dự án
 
-Áp dụng cho mọi công việc trong repo `/Users/PREDATOR/Documents/THUDDD_Nhom5`. Nguồn sự thật chi tiết: `README.md`, `CONTRIBUTING.md`, `docs/README.md`, `docs/00_QuanLy/team-roles.md`, `docs/00_QuanLy/project-context.md`, `docs/01_PhanTich/business-rules.md`, `docs/02_ThietKe/kien-truc.md`, `docs/02_ThietKe/API.md`, `docs/02_ThietKe/design-system.md`. Workspace riêng AI Engineer: `workspace/VanTruong_AI_Engineer/`.
+Áp dụng cho mọi công việc trong repo `/Users/PREDATOR/Documents/THUDDD_Nhom5`. Nguồn sự thật chi tiết: `README.md`, `CONTRIBUTING.md`, `docs/README.md`, `docs/00_QuanLy/team-roles.md`, `docs/00_QuanLy/project-context.md`, `docs/01_PhanTich/business-rules.md`, `docs/02_ThietKe/kien-truc.md`, `docs/02_ThietKe/API.md`, `docs/02_ThietKe/design-system.md`.
 
 ## 1. Bối cảnh LeadPro & Lịch Nhóm 5 (theo Excel chính thức)
 
@@ -42,5 +42,5 @@ description: Quy ước dự án LeadPro – CRM bất động sản (MIS3032 �
 
 - **CẤM lộ API key/secret/mật khẩu** trong repo (trừ **1 điểm Điểm 3**). Key chỉ đặt trong `.env` (gitignored) hoặc Vercel env.
 - **Nhánh & Commit:** nhánh `feature/Mx-ten-chuc-nang`, Conventional Commits (`feat(M5): ...`), PR có 1 bạn review trước khi merge `main`. **Bắt buộc commit bằng tài khoản GitHub cá nhân** (thiếu ở BC2 ⇒ Điểm 3 tối đa `5`).
-- **Cấu trúc tài liệu chuẩn (theo WashGo):** `docs/00_QuanLy`..`07_BaoCao`, gồm cả `02_ThietKe/kien-truc.md`, `04_Test/bang-chung/` (log test), `05_Release/hinh/` (ảnh UI). Sửa M5 phải đồng bộ `workspace/VanTruong_AI_Engineer/` ↔ `docs/`.
+- **Cấu trúc tài liệu chuẩn (theo WashGo):** `docs/00_QuanLy`..`07_BaoCao`, gồm cả `02_ThietKe/kien-truc.md`, `04_Test/bang-chung/` (log test), `05_Release/hinh/` (ảnh UI). Không commit thư mục làm việc cá nhân (`workspace/`, `*.code-workspace`).
 - **Ghi `D-xx`** vào `decision-log.md` trước khi đổi API/ERD/BR/phạm vi. Ghi `BUG-xx`/`KI-xx` vào `bug-list.md` kèm test chống tái diễn. Ghi `AI_Usage_Log_<TenSV>.md` (BC1 ≥ 3 dòng; BC2 ≥ 1 lần AI sai & cách sửa + `**Bài học:**`).

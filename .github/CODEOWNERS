@@ -2,7 +2,6 @@
 # Tự động gợi ý người review khi mở Pull Request chạm vào từng module.
 
 # M5 — AI Engineer (Hồ Văn Trường)
-/workspace/VanTruong_AI_Engineer/      @VanTruongDUE
 /docs/03_FS/FS_M5_VanTruong.md         @VanTruongDUE
 /docs/04_Test/ai-eval-design.md        @VanTruongDUE
 /docs/04_Test/ai-eval-set.json         @VanTruongDUE

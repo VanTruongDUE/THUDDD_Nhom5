@@ -3,7 +3,6 @@
 - **Quản lý:** Bùi Lê Lan Thảo (VT5 – QA + Tester)
 - **Link Google Sheet:** `[CẦN XÁC NHẬN: Dán link Google Sheet test-cases tại đây]`
 - **Yêu cầu tối thiểu:** **≥ 8 TC / module** (`≥ 48` TC cho **LeadPro – CRM bất động sản**), lưu bằng chứng chạy thật trong [`bang-chung/`](bang-chung/).
-- **Lưu ý M5:** 12 test case chi tiết đã có sẵn tại [`workspace/VanTruong_AI_Engineer/05_TestCases_M5_LeadPro.md`](../../workspace/VanTruong_AI_Engineer/05_TestCases_M5_LeadPro.md).
 
 | Mã | Module | Tình huống | Tiền điều kiện | Bước | Dữ liệu | Mong đợi | Thực tế | Đạt/Lỗi | Bằng chứng |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |

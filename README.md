@@ -41,8 +41,6 @@ THUDDD_Nhom5/
 ├── .github/PULL_REQUEST_TEMPLATE.md
 ├── .agents/skills/                   # project-review, git-commit-guard
 ├── src/                              # Khung mã nguồn ứng dụng (VT4 khởi tạo)
-├── workspace/
-│   └── VanTruong_AI_Engineer/        # Thư mục làm việc riêng của Hồ Văn Trường (VT6 – M5)
 └── docs/                             # Bộ tài liệu chuẩn nộp môn học (MIS3032_Nhom05_LeadPro)
     ├── 00_QuanLy/                    # team-roles, project-context, charter, kế hoạch, biên bản, decision-log, truy-vet
     ├── 01_PhanTich/                  # AS-IS/TO-BE, requirements, business-rules, user-stories, hieu-bai-toan/
@@ -60,4 +58,4 @@ THUDDD_Nhom5/
 - Quy trình Git từng bước (hooks, nhánh, PR): [`docs/00_QuanLy/git-workflow.md`](docs/00_QuanLy/git-workflow.md) *(sau khi clone, chạy `git config core.hooksPath .githooks`)*
 - Mục lục bộ tài liệu bắt buộc: [`docs/README.md`](docs/README.md)
 - Ngữ cảnh dán cho AI (`LeadPro`): [`docs/00_QuanLy/project-context.md`](docs/00_QuanLy/project-context.md)
-- Thư mục làm việc riêng **AI Engineer (Hồ Văn Trường – M5):** [`workspace/VanTruong_AI_Engineer/README.md`](workspace/VanTruong_AI_Engineer/README.md)
+- Đặc tả & đánh giá **Module M5 (AI):** [`docs/03_FS/FS_M5_VanTruong.md`](docs/03_FS/FS_M5_VanTruong.md) · [`docs/04_Test/ai-eval-design.md`](docs/04_Test/ai-eval-design.md)
