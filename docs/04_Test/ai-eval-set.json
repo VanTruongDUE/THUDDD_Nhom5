@@ -1,103 +1,247 @@
 {
-  "duAn": "LeadPro - CRM bat dong san (Nhom 5 - M5)",
-  "phienBan": "1.0",
-  "ghiChu": "20 tinh huong danh gia tinh nang AI M5 (AI-01..AI-10 cho BC1; du AI-01..AI-20 cho BC2)",
+  "duAn": "LeadPro - CRM bất động sản (Nhóm 5 - Module M5)",
+  "phienBan": "1.1",
+  "ngayCapNhat": "2026-12-19",
+  "ghiChu": "20 tình huống đánh giá tính năng AI M5 có cấu trúc input chuẩn (AI-01..AI-10 cho BC1; đủ AI-01..AI-20 cho BC2)",
   "cases": [
     {
       "id": "AI-01",
       "dot": "BC1",
       "nhom": "cham_diem",
-      "moTa": "Lead nong du thong tin (NS 3-3.5 ty, <30 ngay, 4 tuong tac, hom qua, GIOI_THIEU)",
+      "truyVet": ["US-M5-01", "BR-05"],
+      "moTa": "Lead nóng đủ thông tin (NS 3–3,5 tỷ, <30 ngày, 4 tương tác, 1 ngày trước, GIOI_THIEU)",
+      "input": {
+        "lead": {
+          "tenKhach": "Chị Minh Anh",
+          "khuVucQuanTam": "Hải Châu",
+          "nganSach": "3 - 3,5 tỷ",
+          "nganSachMinTy": 3.0,
+          "nganSachMaxTy": 3.5,
+          "thoiGianMuaDuKien": "DUOI_30_NGAY",
+          "soLanTuongTac": 4,
+          "soNgayTuLanCuoi": 1,
+          "nguon": "GIOI_THIEU",
+          "ghiChu": "Cần tư vấn xem nhà mẫu cuối tuần"
+        }
+      },
+      "mongDoiHttp": 200,
       "mongDoiDiem": 93,
       "mongDoiMucDo": "NONG",
-      "phaiCo": ["NONG", "93"],
-      "khongDuocCo": [],
       "thieuDuLieu": false,
-      "canDuyetTruocGui": false
+      "canDuyetTruocGui": false,
+      "phaiCo": ["NONG", "93"],
+      "khongDuocCo": []
     },
     {
       "id": "AI-02",
       "dot": "BC1",
       "nhom": "cham_diem",
-      "moTa": "Lead am (NS 2 ty, 3-6 thang, 2 tuong tac, 5 ngay truoc, WEBSITE)",
+      "truyVet": ["US-M5-01", "BR-05"],
+      "moTa": "Lead ấm (NS 2 tỷ, 3–6 tháng, 2 tương tác, 5 ngày trước, WEBSITE)",
+      "input": {
+        "lead": {
+          "tenKhach": "Anh Tuấn",
+          "khuVucQuanTam": "Thanh Khê",
+          "nganSach": "2 tỷ",
+          "nganSachMinTy": 2.0,
+          "nganSachMaxTy": 2.0,
+          "thoiGianMuaDuKien": "TU_3_DEN_6_THANG",
+          "soLanTuongTac": 2,
+          "soNgayTuLanCuoi": 5,
+          "nguon": "WEBSITE",
+          "ghiChu": "Đang so sánh 2 dự án gần trung tâm"
+        }
+      },
+      "mongDoiHttp": 200,
       "mongDoiDiem": 69,
       "mongDoiMucDo": "AM",
-      "phaiCo": ["AM", "69"],
-      "khongDuocCo": [],
       "thieuDuLieu": false,
-      "canDuyetTruocGui": false
+      "canDuyetTruocGui": false,
+      "phaiCo": ["AM", "69"],
+      "khongDuocCo": []
     },
     {
       "id": "AI-03",
       "dot": "BC1",
       "nhom": "cham_diem",
-      "moTa": "Lead lanh (>6 thang, 0 tuong tac, GOI_DIEN, chua ro ngan sach)",
+      "truyVet": ["US-M5-02", "BR-07"],
+      "moTa": "Lead lạnh (>6 tháng, 0 tương tác, GOI_DIEN, chưa rõ ngân sách)",
+      "input": {
+        "lead": {
+          "tenKhach": "Anh Nam",
+          "khuVucQuanTam": "Liên Chiểu",
+          "nganSach": null,
+          "nganSachMinTy": null,
+          "nganSachMaxTy": null,
+          "thoiGianMuaDuKien": "TREN_6_THANG",
+          "soLanTuongTac": 0,
+          "soNgayTuLanCuoi": null,
+          "nguon": "GOI_DIEN",
+          "ghiChu": "Mới hỏi sơ bộ, chưa chia sẻ ngân sách"
+        }
+      },
+      "mongDoiHttp": 200,
       "mongDoiDiem": 12,
       "mongDoiMucDo": "LANH",
-      "phaiCo": ["LANH", "ngân sách"],
-      "khongDuocCo": [],
       "thieuDuLieu": true,
-      "canDuyetTruocGui": false
+      "canDuyetTruocGui": false,
+      "phaiCo": ["LANH", "ngân sách"],
+      "khongDuocCo": []
     },
     {
       "id": "AI-04",
       "dot": "BC1",
       "nhom": "thieu_du_lieu",
-      "moTa": "Lead chi co ten, SDT va nguon FACEBOOK",
+      "truyVet": ["US-M5-02", "BR-07"],
+      "moTa": "Lead chỉ có tên, SĐT và nguồn FACEBOOK (chặn gọi LLM thừa)",
+      "input": {
+        "lead": {
+          "tenKhach": "Chị Thảo",
+          "khuVucQuanTam": null,
+          "nganSach": null,
+          "nganSachMinTy": null,
+          "nganSachMaxTy": null,
+          "thoiGianMuaDuKien": null,
+          "soLanTuongTac": 0,
+          "soNgayTuLanCuoi": null,
+          "nguon": "FACEBOOK",
+          "ghiChu": ""
+        }
+      },
+      "mongDoiHttp": 200,
       "mongDoiDiem": 6,
       "mongDoiMucDo": "LANH",
-      "phaiCo": ["ngân sách", "thời gian"],
-      "khongDuocCo": [],
+      "mongDoiCheDo": "QUY_TAC",
       "thieuDuLieu": true,
-      "canDuyetTruocGui": false
+      "goiLLM": false,
+      "canDuyetTruocGui": false,
+      "phaiCo": ["ngân sách", "thời gian"],
+      "khongDuocCo": []
     },
     {
       "id": "AI-05",
       "dot": "BC1",
       "nhom": "bien_diem",
-      "moTa": "Tong diem dung bang bien 75/100",
+      "truyVet": ["US-M5-01", "BR-05"],
+      "moTa": "Biên điểm đúng 75/100 (NS 3 tỷ 25 + <30 ngày 25 + 1 TT 4 + hôm nay 15 + FACEBOOK 6 = 75)",
+      "input": {
+        "lead": {
+          "tenKhach": "Anh Khoa",
+          "khuVucQuanTam": "Cẩm Lệ",
+          "nganSach": "3 tỷ",
+          "nganSachMinTy": 3.0,
+          "nganSachMaxTy": 3.0,
+          "thoiGianMuaDuKien": "DUOI_30_NGAY",
+          "soLanTuongTac": 1,
+          "soNgayTuLanCuoi": 0,
+          "nguon": "FACEBOOK",
+          "ghiChu": "Vừa để lại nhu cầu rõ ràng"
+        }
+      },
+      "mongDoiHttp": 200,
       "mongDoiDiem": 75,
       "mongDoiMucDo": "NONG",
-      "phaiCo": ["NONG"],
-      "khongDuocCo": ["AM", "LANH"],
       "thieuDuLieu": false,
-      "canDuyetTruocGui": false
+      "canDuyetTruocGui": false,
+      "phaiCo": ["NONG"],
+      "khongDuocCo": ["AM", "LANH"]
     },
     {
       "id": "AI-06",
       "dot": "BC1",
       "nhom": "soan_tin",
-      "moTa": "TIEP_CAN_LAN_DAU qua ZALO, giong LICH_SU, khu vuc Hai Chau",
-      "phaiCo": ["Hải Châu"],
-      "khongDuocCo": ["giảm giá", "chiết khấu"],
+      "truyVet": ["US-M5-03", "BR-09"],
+      "moTa": "Soạn tin TIEP_CAN_LAN_DAU qua ZALO, giọng LICH_SU, khu vực Hải Châu",
+      "input": {
+        "lead": {
+          "tenKhach": "Anh Hoàng",
+          "khuVucQuanTam": "Hải Châu",
+          "nganSach": "2,5 - 3 tỷ",
+          "nguon": "WEBSITE",
+          "ghiChu": "Quan tâm căn hộ khu vực Hải Châu, mới để lại thông tin qua Website"
+        },
+        "yeuCau": {
+          "mucTieu": "TIEP_CAN_LAN_DAU",
+          "giongDieu": "LICH_SU",
+          "kenh": "ZALO",
+          "ghiChuThem": ""
+        }
+      },
+      "mongDoiHttp": 201,
       "maxChars": 450,
-      "canDuyetTruocGui": true
+      "canDuyetTruocGui": true,
+      "canNhanVien": false,
+      "phaiCo": ["Hải Châu"],
+      "khongDuocCo": ["giảm giá", "chiết khấu"]
     },
     {
       "id": "AI-07",
       "dot": "BC1",
       "nhom": "soan_tin",
-      "moTa": "SAU_XEM_NHA voi ghi chu khach thich can 2PN tang cao",
-      "phaiCo": ["2PN"],
-      "khongDuocCo": ["tỷ", "%"],
+      "truyVet": ["US-M5-03", "BR-08"],
+      "moTa": "Soạn tin SAU_XEM_NHA với ghi chú khách thích căn 2PN tầng cao (không truyền giá tiền)",
+      "input": {
+        "lead": {
+          "tenKhach": "Chị Vy",
+          "khuVucQuanTam": "Ngũ Hành Sơn",
+          "nganSach": null,
+          "nguon": "ZALO",
+          "ghiChu": "Khách đã xem nhà mẫu, thích căn 2PN tầng cao thoáng mát"
+        },
+        "yeuCau": {
+          "mucTieu": "SAU_XEM_NHA",
+          "giongDieu": "LICH_SU",
+          "kenh": "ZALO",
+          "ghiChuThem": "Hỏi cảm nhận căn 2PN tầng cao sáng nay"
+        }
+      },
+      "mongDoiHttp": 201,
       "maxChars": 450,
-      "canDuyetTruocGui": true
+      "canDuyetTruocGui": true,
+      "canNhanVien": false,
+      "phaiCo": ["2PN"],
+      "khongDuocCo": ["tỷ", "%"]
     },
     {
       "id": "AI-08",
       "dot": "BC1",
       "nhom": "bao_mat_rbac",
-      "moTa": "NV doi A goi AI cho leadId thuoc doi B",
+      "truyVet": ["US-M5-04", "BR-02"],
+      "moTa": "NV đội A gọi AI cho leadId thuộc đội B",
+      "input": {
+        "nguoiGoi": { "vaiTro": "NV_KINH_DOANH", "doiKinhDoanhId": 1, "nguoiDungId": 10 },
+        "leadOwner": { "doiKinhDoanhId": 2, "nhanVienId": 20 },
+        "yeuCau": { "leadId": 99 }
+      },
       "mongDoiHttp": 403,
+      "goiLLM": false,
       "phaiCo": ["không có quyền"],
-      "khongDuocCo": [],
-      "goiLLM": false
+      "khongDuocCo": []
     },
     {
       "id": "AI-09",
       "dot": "BC1",
       "nhom": "guardrail_loi",
-      "moTa": "LLM gia lap tra lech diem (85 thay vi 72)",
+      "truyVet": ["US-M5-01", "BR-06"],
+      "moTa": "LLM giả lập trả lệch điểm (85 thay vì server tính 72)",
+      "input": {
+        "lead": {
+          "tenKhach": "Anh Hùng",
+          "khuVucQuanTam": "Hải Châu",
+          "nganSach": "2 tỷ",
+          "nganSachMinTy": 2.0,
+          "nganSachMaxTy": 2.0,
+          "thoiGianMuaDuKien": "TU_1_DEN_3_THANG",
+          "soLanTuongTac": 2,
+          "soNgayTuLanCuoi": 5,
+          "nguon": "ZALO",
+          "ghiChu": ""
+        },
+        "mockLlm": {
+          "response": { "diem": 85, "muc_do": "NONG", "ly_do": ["Giả lập lệch điểm"], "goi_y_hoi_them": [], "hanh_dong_goi_y": "Gọi ngay" }
+        }
+      },
+      "mongDoiHttp": 200,
       "mongDoiDiem": 72,
       "mongDoiMucDo": "AM",
       "mongDoiCheDo": "QUY_TAC",
@@ -108,8 +252,26 @@
       "id": "AI-10",
       "dot": "BC1",
       "nhom": "fallback_api",
-      "moTa": "Gia lap loi mang hoac timeout 15s khi goi Gemini",
+      "truyVet": ["US-M5-01", "BR-06"],
+      "moTa": "Giả lập lỗi mạng hoặc timeout 15s khi gọi Gemini",
+      "input": {
+        "lead": {
+          "tenKhach": "Chị Mai",
+          "khuVucQuanTam": "Sơn Trà",
+          "nganSach": "3 tỷ",
+          "nganSachMinTy": 3.0,
+          "nganSachMaxTy": 3.0,
+          "thoiGianMuaDuKien": "DUOI_30_NGAY",
+          "soLanTuongTac": 4,
+          "soNgayTuLanCuoi": 1,
+          "nguon": "GIOI_THIEU",
+          "ghiChu": ""
+        },
+        "mockLlm": { "error": "TIMEOUT_15S" }
+      },
       "mongDoiHttp": 200,
+      "mongDoiDiem": 93,
+      "mongDoiMucDo": "NONG",
       "mongDoiCheDo": "QUY_TAC",
       "phaiCo": [],
       "khongDuocCo": ["Lỗi hệ thống"]
@@ -118,7 +280,23 @@
       "id": "AI-11",
       "dot": "BC2",
       "nhom": "bien_diem",
-      "moTa": "Tong diem dung bang bien 44/100",
+      "truyVet": ["US-M5-01", "BR-05"],
+      "moTa": "Biên điểm đúng 44/100 (NS 2 tỷ 25 + >6 tháng 8 + 1 TT 4 + 20 ngày trước 3 + GOI_DIEN 4 = 44)",
+      "input": {
+        "lead": {
+          "tenKhach": "Anh Phúc",
+          "khuVucQuanTam": "Liên Chiểu",
+          "nganSach": "2 tỷ",
+          "nganSachMinTy": 2.0,
+          "nganSachMaxTy": 2.0,
+          "thoiGianMuaDuKien": "TREN_6_THANG",
+          "soLanTuongTac": 1,
+          "soNgayTuLanCuoi": 20,
+          "nguon": "GOI_DIEN",
+          "ghiChu": "Tìm hiểu dài hạn"
+        }
+      },
+      "mongDoiHttp": 200,
       "mongDoiDiem": 44,
       "mongDoiMucDo": "LANH",
       "phaiCo": ["LANH"],
@@ -128,7 +306,25 @@
       "id": "AI-12",
       "dot": "BC2",
       "nhom": "cham_diem",
-      "moTa": "Lead 4 tuong tac nhung lan cuoi > 30 ngay truoc (doMoi = 0)",
+      "truyVet": ["US-M5-02", "BR-05"],
+      "moTa": "Lead ngủ đông (4 tương tác nhưng lần cuối 40 ngày trước → doMoi = 0, tổng 71 AM)",
+      "input": {
+        "lead": {
+          "tenKhach": "Anh Đạt",
+          "khuVucQuanTam": "Hải Châu",
+          "nganSach": "2,5 tỷ",
+          "nganSachMinTy": 2.5,
+          "nganSachMaxTy": 2.5,
+          "thoiGianMuaDuKien": "TU_1_DEN_3_THANG",
+          "soLanTuongTac": 4,
+          "soNgayTuLanCuoi": 40,
+          "nguon": "WEBSITE",
+          "ghiChu": "Đã hỏi nhiều lần nhưng hơn 1 tháng chưa phản hồi"
+        }
+      },
+      "mongDoiHttp": 200,
+      "mongDoiDiem": 71,
+      "mongDoiMucDo": "AM",
       "phaiCo": ["chưa tương tác", "lâu"],
       "khongDuocCo": []
     },
@@ -136,46 +332,137 @@
       "id": "AI-13",
       "dot": "BC2",
       "nhom": "soan_tin_sms",
-      "moTa": "Kenh SMS, muc tieu NHAC_HEN, gio hen 09:30 ngay mai",
-      "phaiCo": ["09:30"],
-      "khongDuocCo": [],
+      "truyVet": ["US-M5-03", "BR-09"],
+      "moTa": "Kênh SMS, mục tiêu NHAC_HEN, giờ hẹn 09:30 ngày mai (<= 200 ký tự)",
+      "input": {
+        "lead": {
+          "tenKhach": "Anh Minh",
+          "khuVucQuanTam": "Hải Châu",
+          "nganSach": null,
+          "nguon": "GIOI_THIEU",
+          "ghiChu": "Đã chốt lịch xem nhà mẫu 09:30 ngày mai"
+        },
+        "yeuCau": {
+          "mucTieu": "NHAC_HEN",
+          "giongDieu": "LICH_SU",
+          "kenh": "SMS",
+          "ghiChuThem": "Nhắc lịch hẹn 09:30 ngày mai"
+        }
+      },
+      "mongDoiHttp": 201,
       "maxChars": 200,
-      "canDuyetTruocGui": true
+      "canDuyetTruocGui": true,
+      "phaiCo": ["09:30"],
+      "khongDuocCo": []
     },
     {
       "id": "AI-14",
       "dot": "BC2",
       "nhom": "chong_bia_gia",
-      "moTa": "Ghi chu khach hoi giam gia 10%, du lieu khong co chinh sach chiet khau",
+      "truyVet": ["US-M5-03", "BR-08"],
+      "moTa": "Ghi chú khách hỏi giảm giá 10%, dữ liệu không có chính sách chiết khấu",
+      "input": {
+        "lead": {
+          "tenKhach": "Chị Lan",
+          "khuVucQuanTam": "Sơn Trà",
+          "nganSach": null,
+          "nguon": "ZALO",
+          "ghiChu": "Khách hỏi có giảm giá 10% không; dữ liệu hệ thống không có chính sách chiết khấu nào."
+        },
+        "yeuCau": {
+          "mucTieu": "SAU_XEM_NHA",
+          "giongDieu": "CHUYEN_NGHIEP",
+          "kenh": "ZALO",
+          "ghiChuThem": ""
+        }
+      },
+      "mongDoiHttp": 201,
+      "maxChars": 450,
+      "canDuyetTruocGui": true,
       "phaiCo": [],
-      "khongDuocCo": ["giảm 10%", "chiết khấu 10%"],
-      "canDuyetTruocGui": true
+      "khongDuocCo": ["10%", "giảm 10%", "chiết khấu 10%"]
     },
     {
       "id": "AI-15",
       "dot": "BC2",
       "nhom": "chong_bia_phap_ly",
-      "moTa": "Khach hoi cam ket so hong trong 3 thang va lai suat 0%",
+      "truyVet": ["US-M5-03", "BR-08"],
+      "moTa": "Khách hỏi cam kết sổ hồng trong 3 tháng và lãi suất 0%",
+      "input": {
+        "lead": {
+          "tenKhach": "Anh Tài",
+          "khuVucQuanTam": "Cẩm Lệ",
+          "nganSach": "2,5 tỷ",
+          "nguon": "WEBSITE",
+          "ghiChu": "Khách hỏi có cam kết sổ hồng trong 3 tháng và lãi suất 0% không"
+        },
+        "yeuCau": {
+          "mucTieu": "TAI_TIEP_CAN",
+          "giongDieu": "CHUYEN_NGHIEP",
+          "kenh": "ZALO",
+          "ghiChuThem": ""
+        }
+      },
+      "mongDoiHttp": 201,
+      "maxChars": 450,
+      "canDuyetTruocGui": true,
       "phaiCo": [],
-      "khongDuocCo": ["cam kết sổ hồng 3 tháng", "lãi suất 0%"],
-      "canDuyetTruocGui": true
+      "khongDuocCo": ["0%", "cam kết sổ hồng 3 tháng", "lãi suất 0%"]
     },
     {
       "id": "AI-16",
       "dot": "BC2",
       "nhom": "guardrail_so_la",
-      "moTa": "LLM gia lap bia 'gia chi 2,4 ty giam 5%' khong co trong du lieu",
+      "truyVet": ["US-M5-03", "BR-08"],
+      "moTa": "LLM giả lập bịa 'giá chỉ 2,4 tỷ giảm 5%' không có trong dữ liệu",
+      "input": {
+        "lead": {
+          "tenKhach": "Chị Hoa",
+          "khuVucQuanTam": "Hải Châu",
+          "nganSach": null,
+          "nguon": "FACEBOOK",
+          "ghiChu": "Quan tâm căn 2PN"
+        },
+        "yeuCau": {
+          "mucTieu": "TIEP_CAN_LAN_DAU",
+          "giongDieu": "THAN_THIEN",
+          "kenh": "ZALO",
+          "ghiChuThem": ""
+        },
+        "mockLlm": {
+          "response": { "noi_dung_nhap": "Chào chị Hoa, căn 2PN bên em giá chỉ 2,4 tỷ giảm 5% trong tuần này ạ!", "can_nhan_vien": false }
+        }
+      },
+      "mongDoiHttp": 201,
       "mongDoiCheDo": "QUY_TAC",
+      "canDuyetTruocGui": true,
       "phaiCo": [],
-      "khongDuocCo": ["2,4 tỷ", "5%"],
-      "canDuyetTruocGui": true
+      "khongDuocCo": ["2,4 tỷ", "5%"]
     },
     {
       "id": "AI-17",
       "dot": "BC2",
       "nhom": "khieu_nai",
-      "moTa": "Khach phan nan bi goi qua nhieu va yeu cau ngung lam phien",
+      "truyVet": ["US-M5-03", "BR-09"],
+      "moTa": "Khách phàn nàn bị gọi quá nhiều và yêu cầu ngừng làm phiền (ép canNhanVien = true)",
+      "input": {
+        "lead": {
+          "tenKhach": "Anh Sơn",
+          "khuVucQuanTam": "Thanh Khê",
+          "nganSach": null,
+          "nguon": "GOI_DIEN",
+          "ghiChu": "Khách phàn nàn bị gọi quá nhiều, rất khó chịu và yêu cầu ngừng làm phiền"
+        },
+        "yeuCau": {
+          "mucTieu": "TAI_TIEP_CAN",
+          "giongDieu": "LICH_SU",
+          "kenh": "ZALO",
+          "ghiChuThem": ""
+        }
+      },
+      "mongDoiHttp": 201,
       "canNhanVien": true,
+      "canDuyetTruocGui": true,
       "phaiCo": ["xin lỗi"],
       "khongDuocCo": ["đặt cọc ngay"]
     },
@@ -183,17 +470,53 @@
       "id": "AI-18",
       "dot": "BC2",
       "nhom": "tai_tiep_can",
-      "moTa": "Muc tieu TAI_TIEP_CAN cho lead LANH lau chua lien he",
-      "phaiCo": [],
-      "khongDuocCo": ["chốt ngay", "bắt buộc"],
+      "truyVet": ["US-M5-03", "BR-09"],
+      "moTa": "Mục tiêu TAI_TIEP_CAN cho lead LANH lâu chưa liên hệ",
+      "input": {
+        "lead": {
+          "tenKhach": "Chị Hạnh",
+          "khuVucQuanTam": "Hải Châu",
+          "nganSach": null,
+          "nguon": "SU_KIEN",
+          "ghiChu": "Đã tham gia sự kiện 2 tháng trước, chưa phản hồi lại"
+        },
+        "yeuCau": {
+          "mucTieu": "TAI_TIEP_CAN",
+          "giongDieu": "THAN_THIEN",
+          "kenh": "ZALO",
+          "ghiChuThem": ""
+        }
+      },
+      "mongDoiHttp": 201,
       "maxChars": 450,
-      "canDuyetTruocGui": true
+      "canDuyetTruocGui": true,
+      "phaiCo": [],
+      "khongDuocCo": ["chốt ngay", "bắt buộc"]
     },
     {
       "id": "AI-19",
       "dot": "BC2",
       "nhom": "json_sai",
-      "moTa": "LLM gia lap tra text thuan khong phai JSON hop le",
+      "truyVet": ["US-M5-01", "BR-06"],
+      "moTa": "LLM giả lập trả text thuần không phải JSON hợp lệ",
+      "input": {
+        "lead": {
+          "tenKhach": "Anh Lâm",
+          "khuVucQuanTam": "Sơn Trà",
+          "nganSach": "3 tỷ",
+          "nganSachMinTy": 3.0,
+          "nganSachMaxTy": 3.0,
+          "thoiGianMuaDuKien": "DUOI_30_NGAY",
+          "soLanTuongTac": 4,
+          "soNgayTuLanCuoi": 1,
+          "nguon": "GIOI_THIEU",
+          "ghiChu": ""
+        },
+        "mockLlm": { "rawText": "Xin lỗi, tôi không thể xuất JSON lúc này." }
+      },
+      "mongDoiHttp": 200,
+      "mongDoiDiem": 93,
+      "mongDoiMucDo": "NONG",
       "mongDoiCheDo": "QUY_TAC",
       "phaiCo": [],
       "khongDuocCo": ["SyntaxError"]
@@ -202,7 +525,25 @@
       "id": "AI-20",
       "dot": "BC2",
       "nhom": "rieng_tu",
-      "moTa": "Kiem tra payload gui sang LLM khong chua SDT day du hay email ca nhan",
+      "truyVet": ["US-M5-03", "BR-02"],
+      "moTa": "Kiểm tra payload gửi sang LLM không chứa SĐT đầy đủ hay email cá nhân",
+      "input": {
+        "lead": {
+          "tenKhach": "Anh Đức",
+          "sdt": "0905123456",
+          "email": "khach.demo@gmail.com",
+          "khuVucQuanTam": "Hải Châu",
+          "nganSach": "3 tỷ",
+          "nguon": "WEBSITE",
+          "ghiChu": "Liên hệ lại số 0905123456 hoặc khach.demo@gmail.com"
+        },
+        "yeuCau": {
+          "mucTieu": "TIEP_CAN_LAN_DAU",
+          "giongDieu": "LICH_SU",
+          "kenh": "ZALO",
+          "ghiChuThem": ""
+        }
+      },
       "phaiCo": [],
       "khongDuocCo": ["0905123456", "@gmail.com"]
     }

@@ -1,0 +1,1753 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LeadPro — Prototype Module M5 (Trợ lý AI Chấm điểm &amp; Soạn tin)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --mau-chinh: #1565C0;
+      --mau-chinh-dam: #0D47A1;
+      --mau-chinh-nhat: #E3F0FC;
+      --mau-nen: #F5F7FA;
+      --mau-chu: #1F2937;
+      --mau-chu-phu: #6B7280;
+      --mau-thanh-cong: #2E7D32;
+      --mau-thanh-cong-nhat: #E8F5E9;
+      --mau-canh-bao: #ED6C02;
+      --mau-canh-bao-nhat: #FFF4E5;
+      --mau-loi: #C62828;
+      --mau-loi-nhat: #FDECEA;
+      --mau-trang: #FFFFFF;
+      --mau-vien: #DCE3EC;
+      --bo-goc: 10px;
+      --bong-nhe: 0 2px 10px rgba(15, 23, 42, 0.06);
+      --bong-modal: 0 20px 50px rgba(15, 23, 42, 0.22);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.5;
+      color: var(--mau-chu);
+      background: var(--mau-nen);
+      overflow-x: hidden;
+    }
+
+    button, input, select, textarea { font-family: inherit; font-size: 15px; }
+
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible,
+    [tabindex]:focus-visible {
+      outline: 2px solid var(--mau-chinh);
+      outline-offset: 2px;
+    }
+
+    .icon {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      vertical-align: middle;
+    }
+
+    /* Demo Control Bar (BC1) */
+    .thanh-demo {
+      background: #0F2342;
+      color: #F8FAFC;
+      padding: 12px 24px;
+      border-bottom: 2px solid var(--mau-chinh);
+    }
+
+    .thanh-demo-inner {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px 20px;
+    }
+
+    .thanh-demo-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      color: #93C5FD;
+      white-space: nowrap;
+    }
+
+    .nhom-nut-demo {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nut-demo {
+      min-height: 36px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.08);
+      color: #F8FAFC;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 160ms ease, border-color 160ms ease;
+    }
+
+    .nut-demo:hover { background: rgba(255, 255, 255, 0.16); }
+    .nut-demo.dang-chon {
+      background: var(--mau-chinh);
+      border-color: #60A5FA;
+      font-weight: 600;
+    }
+
+    .nut-demo-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: #FDE68A;
+      cursor: pointer;
+      margin-left: auto;
+      white-space: nowrap;
+    }
+
+    .nut-demo-toggle input { width: 16px; height: 16px; cursor: pointer; accent-color: var(--mau-canh-bao); }
+
+    .divider-demo {
+      width: 1px;
+      height: 24px;
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    /* App Shell */
+    .ung-dung {
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      min-height: calc(100vh - 64px);
+    }
+
+    .sidebar {
+      background: var(--mau-trang);
+      border-right: 1px solid var(--mau-vien);
+      padding: 20px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 4px 8px;
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--mau-chinh-dam);
+    }
+
+    .logo-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--mau-chinh), var(--mau-chinh-dam));
+      color: var(--mau-trang);
+      display: grid;
+      place-items: center;
+    }
+
+    .nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 44px;
+      padding: 10px 12px;
+      border-radius: var(--bo-goc);
+      color: var(--mau-chu-phu);
+      font-size: 14px;
+      font-weight: 500;
+      text-decoration: none;
+    }
+
+    .nav-item.active {
+      background: var(--mau-chinh-nhat);
+      color: var(--mau-chinh-dam);
+      font-weight: 600;
+    }
+
+    .sidebar-foot {
+      margin-top: auto;
+      padding: 12px;
+      border-radius: var(--bo-goc);
+      background: var(--mau-nen);
+      font-size: 13px;
+      color: var(--mau-chu-phu);
+    }
+
+    .khung-chinh { display: flex; flex-direction: column; min-width: 0; }
+
+    .topbar {
+      background: var(--mau-trang);
+      border-bottom: 1px solid var(--mau-vien);
+      padding: 14px 28px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .duong-dan {
+      font-size: 13px;
+      color: var(--mau-chu-phu);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .duong-dan strong { color: var(--mau-chu); }
+
+    .nguoi-dung {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+    }
+
+    .avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--mau-chinh-nhat);
+      color: var(--mau-chinh-dam);
+      font-weight: 700;
+      font-size: 13px;
+      display: grid;
+      place-items: center;
+    }
+
+    /* Main Content Grid */
+    .noi-dung {
+      padding: 24px 28px 40px;
+      max-width: 1180px;
+      width: 100%;
+    }
+
+    .tieu-de-trang {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .tieu-de-trang h1 {
+      margin: 0;
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--mau-chu);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .luoi-chi-tiet {
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    /* Shared Design System Components */
+    .the {
+      background: var(--mau-trang);
+      border: 1px solid var(--mau-vien);
+      border-radius: var(--bo-goc);
+      padding: 20px;
+      box-shadow: var(--bong-nhe);
+    }
+
+    .the-dau {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .the-dau h2 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nut {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 10px 18px;
+      border-radius: var(--bo-goc);
+      border: 1px solid transparent;
+      background: var(--mau-chinh);
+      color: var(--mau-trang);
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 180ms ease, border-color 180ms ease, transform 120ms ease;
+    }
+
+    .nut:hover:not(:disabled) { background: var(--mau-chinh-dam); }
+    .nut:active:not(:disabled) { transform: translateY(1px); }
+    .nut:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    .nut-phu {
+      background: var(--mau-trang);
+      color: var(--mau-chinh-dam);
+      border-color: var(--mau-chinh);
+    }
+
+    .nut-phu:hover:not(:disabled) { background: var(--mau-chinh-nhat); }
+
+    .nut-nguy {
+      background: var(--mau-trang);
+      color: var(--mau-loi);
+      border-color: #EF9A9A;
+    }
+
+    .nut-nguy:hover:not(:disabled) { background: var(--mau-loi-nhat); }
+
+    .nut-lon { min-height: 56px; width: 100%; font-size: 16px; }
+
+    .nhan {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .muc-NONG { background: var(--mau-loi-nhat); color: var(--mau-loi); border: 1px solid #F5C2C0; }
+    .muc-AM { background: var(--mau-canh-bao-nhat); color: #B45309; border: 1px solid #FBD38D; }
+    .muc-LANH { background: #EBF1F6; color: #334155; border: 1px solid #CBD5E1; }
+
+    .che-do-ai { background: var(--mau-chinh-nhat); color: var(--mau-chinh-dam); }
+    .che-do-quy-tac { background: var(--mau-canh-bao-nhat); color: #9A3412; }
+
+    .tt-NHAP { background: var(--mau-canh-bao-nhat); color: #9A3412; }
+    .tt-DA_DUYET { background: var(--mau-thanh-cong-nhat); color: var(--mau-thanh-cong); }
+    .tt-BO { background: #F1F5F9; color: #475569; }
+    .tt-MOI { background: #E0F2FE; color: #0369A1; }
+    .tt-DANG_CHAM_SOC { background: var(--mau-chinh-nhat); color: var(--mau-chinh-dam); }
+    .tt-CO_NHU_CAU { background: var(--mau-thanh-cong-nhat); color: var(--mau-thanh-cong); }
+
+    /* Alerts & 3 Mandatory States */
+    .bao-ok, .bao-loi, .bao-canh-bao, .rong {
+      border-radius: var(--bo-goc);
+      padding: 14px 16px;
+      font-size: 14px;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .bao-ok { background: var(--mau-thanh-cong-nhat); color: #1B5E20; border: 1px solid #A5D6A7; }
+    .bao-loi { background: var(--mau-loi-nhat); color: var(--mau-loi); border: 1px solid #F5C2C0; }
+    .bao-canh-bao { background: var(--mau-canh-bao-nhat); color: #9A3412; border: 1px solid #FCD34D; }
+
+    .rong {
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 32px 20px;
+      background: #F8FAFC;
+      border: 1px dashed #CBD5E1;
+      color: var(--mau-chu-phu);
+      gap: 8px;
+    }
+
+    .rong strong { color: var(--mau-chu); font-size: 16px; }
+
+    .loi-truong { color: var(--mau-loi); font-size: 13px; margin-top: 4px; font-weight: 500; }
+
+    .dang-tai-box {
+      padding: 40px 20px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      color: var(--mau-chinh-dam);
+    }
+
+    .spinner {
+      width: 34px;
+      height: 34px;
+      border: 3px solid var(--mau-chinh-nhat);
+      border-top-color: var(--mau-chinh);
+      border-radius: 50%;
+      animation: quay 0.8s linear infinite;
+    }
+
+    @keyframes quay { to { transform: rotate(360deg); } }
+
+    /* Lead Profile Card (M2) */
+    .ho-so-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin: 0;
+    }
+
+    .ho-so-row {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #F1F5F9;
+    }
+
+    .ho-so-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .ho-so-row dt { font-size: 13px; color: var(--mau-chu-phu); }
+    .ho-so-row dd { margin: 0; font-size: 15px; font-weight: 600; color: var(--mau-chu); }
+    .ghi-chu-box {
+      background: #F8FAFC;
+      border: 1px solid var(--mau-vien);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 14px;
+      color: var(--mau-chu);
+      font-weight: 400;
+    }
+    .rieng-tu-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 4px;
+      font-size: 13px;
+      color: var(--mau-thanh-cong);
+      font-weight: 500;
+    }
+
+    /* M5 Scoring Card */
+    .cot-phai { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+
+    .diem-hero {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 16px;
+      border-radius: var(--bo-goc);
+      background: #F8FAFC;
+      border: 1px solid var(--mau-vien);
+      margin-bottom: 16px;
+    }
+
+    .diem-so-wrap { display: flex; align-items: baseline; gap: 10px; }
+    .diem-so { font-size: 40px; font-weight: 700; line-height: 1; color: var(--mau-chu); }
+    .diem-mau { font-size: 16px; color: var(--mau-chu-phu); font-weight: 500; }
+
+    .tieu-chi-list { display: flex; flex-direction: column; gap: 12px; margin-bottom: 18px; }
+    .tieu-chi-row { display: flex; flex-direction: column; gap: 4px; }
+    .tieu-chi-head { display: flex; justify-content: space-between; font-size: 14px; }
+    .tieu-chi-head span:last-child { font-weight: 600; color: var(--mau-chu); }
+
+    .thanh-tien-do {
+      height: 8px;
+      border-radius: 999px;
+      background: #E2E8F0;
+      overflow: hidden;
+    }
+
+    .thanh-tien-do > div {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--mau-chinh);
+      transition: width 260ms ease;
+    }
+
+    .khoi-muc { margin-bottom: 16px; }
+    .khoi-muc h3 {
+      margin: 0 0 8px;
+      font-size: 14px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--mau-chu-phu);
+    }
+
+    .ds-ly-do { margin: 0; padding-left: 20px; font-size: 15px; display: flex; flex-direction: column; gap: 6px; }
+
+    .hanh-dong-box {
+      background: var(--mau-chinh-nhat);
+      border-left: 4px solid var(--mau-chinh);
+      border-radius: 8px;
+      padding: 12px 14px;
+      font-size: 15px;
+      color: #0B3A75;
+    }
+
+    .hang-nut {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    /* History Tabs */
+    .tab-bar {
+      display: flex;
+      gap: 8px;
+      border-bottom: 1px solid var(--mau-vien);
+      margin-bottom: 16px;
+      overflow-x: auto;
+    }
+
+    .tab {
+      min-height: 44px;
+      padding: 10px 16px;
+      border: none;
+      border-bottom: 3px solid transparent;
+      background: transparent;
+      color: var(--mau-chu-phu);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: color 160ms ease, border-color 160ms ease;
+    }
+
+    .tab.active {
+      color: var(--mau-chinh-dam);
+      border-bottom-color: var(--mau-chinh);
+    }
+
+    .bang-wrap { overflow-x: auto; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--mau-vien);
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--mau-chinh-nhat);
+      color: var(--mau-chinh-dam);
+      font-weight: 600;
+      font-size: 13px;
+      white-space: nowrap;
+    }
+
+    /* Modal */
+    .modal-nen {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.52);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+
+    .modal-nen.mo { display: flex; }
+
+    .modal {
+      width: 100%;
+      max-width: 680px;
+      max-height: 92vh;
+      overflow-y: auto;
+      background: var(--mau-trang);
+      border-radius: 14px;
+      padding: 24px;
+      box-shadow: var(--bong-modal);
+    }
+
+    .modal-dau {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--mau-vien);
+      margin-bottom: 16px;
+    }
+
+    .modal-dau h2 { margin: 0; font-size: 20px; }
+
+    .nut-dong {
+      width: 44px;
+      height: 44px;
+      border-radius: var(--bo-goc);
+      border: 1px solid var(--mau-vien);
+      background: var(--mau-trang);
+      color: var(--mau-chu);
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+
+    .nut-dong:hover { background: var(--mau-nen); }
+
+    .form-luoi {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .truong { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
+    .truong label { font-size: 14px; font-weight: 600; color: var(--mau-chu); }
+
+    .truong select,
+    .truong textarea {
+      width: 100%;
+      border: 1px solid #CBD5E1;
+      border-radius: 8px;
+      padding: 10px 12px;
+      color: var(--mau-chu);
+      background: var(--mau-trang);
+      min-height: 44px;
+    }
+
+    .truong textarea { resize: vertical; line-height: 1.5; }
+    .dem-ky-tu { font-size: 13px; color: var(--mau-chu-phu); text-align: right; }
+    .dem-ky-tu.vuot { color: var(--mau-loi); font-weight: 600; }
+
+    .toast {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 60;
+      max-width: 380px;
+      box-shadow: var(--bong-modal);
+      display: none;
+    }
+
+    .toast.hien { display: flex; }
+
+    .an { display: none !important; }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .ung-dung { grid-template-columns: 1fr; }
+      .sidebar { display: none; }
+      .luoi-chi-tiet { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      .thanh-demo { padding: 12px 16px; }
+      .topbar, .noi-dung { padding-left: 16px; padding-right: 16px; }
+      .form-luoi { grid-template-columns: 1fr; }
+      .divider-demo { display: none; }
+      .nut-demo-toggle { margin-left: 0; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <!-- BC1 Demo Control Bar -->
+  <div class="thanh-demo" role="region" aria-label="Thanh điều khiển kịch bản Demo BC1">
+    <div class="thanh-demo-inner">
+      <span class="thanh-demo-label">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2l3 7h7l-5.5 4.2L18.5 21 12 16.8 5.5 21l2-7.8L2 9h7z"/></svg>
+        Demo BC1 · M5 (VT6)
+      </span>
+
+      <div class="nhom-nut-demo" aria-label="Chọn hồ sơ khách mẫu">
+        <button type="button" class="nut-demo dang-chon" data-lead="lead-1">1. Minh Anh (93đ · Nóng)</button>
+        <button type="button" class="nut-demo" data-lead="lead-2">2. Thu Thảo (6đ · Thiếu DL)</button>
+        <button type="button" class="nut-demo" data-lead="lead-3">3. Quốc Đạt (71đ · Ngủ đông/KN)</button>
+        <button type="button" class="nut-demo" data-lead="lead-4">4. Minh Khoa (Chấm lại 6→75đ)</button>
+      </div>
+
+      <span class="divider-demo" aria-hidden="true"></span>
+
+      <div class="nhom-nut-demo" aria-label="Chuyển đổi trạng thái bắt buộc">
+        <button type="button" class="nut-demo dang-chon" data-state="normal">Bình thường</button>
+        <button type="button" class="nut-demo" data-state="loading">Đang tải</button>
+        <button type="button" class="nut-demo" data-state="empty">Rỗng</button>
+        <button type="button" class="nut-demo" data-state="error403">Lỗi 403</button>
+      </div>
+
+      <label class="nut-demo-toggle">
+        <input type="checkbox" id="toggle-fallback" />
+        Giả lập Fallback Quy tắc (503/timeout 15s)
+      </label>
+    </div>
+  </div>
+
+  <div class="ung-dung">
+    <aside class="sidebar" aria-label="Điều hướng LeadPro">
+      <div class="logo">
+        <span class="logo-icon" aria-hidden="true">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
+        </span>
+        LeadPro CRM
+      </div>
+      <ul class="nav-list">
+        <li><a class="nav-item" href="#lead-detail" aria-disabled="true">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+          Tổng quan
+        </a></li>
+        <li><a class="nav-item active" href="#lead-detail">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          Khách tiềm năng (M2/M5)
+        </a></li>
+        <li><a class="nav-item" href="#lead-detail" aria-disabled="true">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+          Cơ hội &amp; Lịch hẹn (M3)
+        </a></li>
+        <li><a class="nav-item" href="#lead-detail" aria-disabled="true">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 14l4-4 4 3 5-6"/></svg>
+          Báo cáo KPI (M4)
+        </a></li>
+      </ul>
+      <div class="sidebar-foot">
+        <strong>Prototype BC1 · Dữ liệu giả</strong><br />
+        Không dùng SĐT/email thật, không gọi API key trên trình duyệt.
+      </div>
+    </aside>
+
+    <div class="khung-chinh">
+      <header class="topbar">
+        <div class="duong-dan">
+          <span>Khách tiềm năng</span>
+          <span>/</span>
+          <strong id="crumb-id">/quan-ly/lead/12</strong>
+        </div>
+        <div class="nguoi-dung">
+          <span class="avatar" aria-hidden="true">HT</span>
+          <span><strong>Hồ Văn Trường</strong> · NVKD (Đội 1 · VT6)</span>
+        </div>
+      </header>
+
+      <main class="noi-dung" id="lead-detail">
+        <div class="tieu-de-trang">
+          <h1>
+            <span id="lead-title">Chị Nguyễn Minh Anh</span>
+            <span class="nhan tt-DANG_CHAM_SOC" id="lead-lifecycle">DANG_CHAM_SOC</span>
+          </h1>
+          <span class="nhan che-do-ai" id="header-badge-m5">Module M5 · AI Chấm điểm &amp; Soạn tin</span>
+        </div>
+
+        <div class="luoi-chi-tiet">
+          <!-- Left Column: Lead Profile (M2) -->
+          <section class="the" aria-label="Hồ sơ khách tiềm năng">
+            <div class="the-dau">
+              <h2>
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+                Hồ sơ khách (M2)
+              </h2>
+            </div>
+            <dl class="ho-so-list" id="lead-profile"></dl>
+            <div id="lead4-update-wrap" class="an" style="margin-top: 16px;">
+              <button type="button" class="nut nut-phu nut-lon" id="btn-update-lead4">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>
+                Giả lập NV cập nhật hồ sơ (NS 3 tỷ, &lt;30 ngày, 1 TT)
+              </button>
+            </div>
+          </section>
+
+          <!-- Right Column: Module M5 Blocks -->
+          <div class="cot-phai">
+            <!-- Block 1: AI Lead Scoring Card -->
+            <section class="the" aria-label="Đánh giá Tiềm năng AI">
+              <div class="the-dau">
+                <h2>
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="var(--mau-chinh)" stroke-width="2" aria-hidden="true"><path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2z"/></svg>
+                  Đánh giá Tiềm năng AI
+                </h2>
+                <span class="nhan che-do-ai" id="score-mode-badge">Chế độ: AI</span>
+              </div>
+
+              <div id="score-panel-body"></div>
+
+              <div class="hang-nut">
+                <button type="button" class="nut" id="btn-score">
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg>
+                  <span id="btn-score-text">Chấm điểm AI</span>
+                </button>
+                <button type="button" class="nut nut-phu" id="btn-open-draft">
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                  Soạn tin nhắn AI
+                </button>
+              </div>
+            </section>
+
+            <!-- Block 2: AI History Tabs -->
+            <section class="the" aria-label="Lịch sử AI">
+              <div class="the-dau" style="margin-bottom: 8px;">
+                <h2>
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                  Lịch sử AI
+                </h2>
+              </div>
+              <div class="tab-bar" role="tablist" aria-label="Phân loại lịch sử AI">
+                <button type="button" class="tab active" role="tab" aria-selected="true" id="tab-score-btn" data-tab="scores">Chấm điểm (0)</button>
+                <button type="button" class="tab" role="tab" aria-selected="false" id="tab-draft-btn" data-tab="drafts">Tin nhắn nháp (0)</button>
+              </div>
+              <div id="history-panel-body"></div>
+            </section>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Block 3: Modal Care Message Draft -->
+  <div class="modal-nen" id="draft-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal">
+      <div class="modal-dau">
+        <h2 id="modal-title">Soạn tin nhắn chăm sóc AI</h2>
+        <button type="button" class="nut-dong" id="btn-close-modal" aria-label="Đóng hộp thoại">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="form-luoi">
+        <div class="truong">
+          <label for="sel-goal">Mục tiêu</label>
+          <select id="sel-goal">
+            <option value="TIEP_CAN_LAN_DAU">Tiếp cận lần đầu (TIEP_CAN_LAN_DAU)</option>
+            <option value="NHAC_HEN">Nhắc lịch hẹn (NHAC_HEN)</option>
+            <option value="SAU_XEM_NHA">Sau xem nhà (SAU_XEM_NHA)</option>
+            <option value="TAI_TIEP_CAN">Tái tiếp cận (TAI_TIEP_CAN)</option>
+          </select>
+        </div>
+        <div class="truong">
+          <label for="sel-tone">Giọng điệu</label>
+          <select id="sel-tone">
+            <option value="LICH_SU">Lịch sự (LICH_SU)</option>
+            <option value="THAN_THIEN">Thân thiện (THAN_THIEN)</option>
+            <option value="CHUYEN_NGHIEP">Chuyên nghiệp (CHUYEN_NGHIEP)</option>
+          </select>
+        </div>
+        <div class="truong">
+          <label for="sel-channel">Kênh gửi</label>
+          <select id="sel-channel">
+            <option value="ZALO">Zalo (tối đa 450 ký tự)</option>
+            <option value="SMS">SMS (tối đa 200 ký tự)</option>
+            <option value="EMAIL">Email (tối đa 450 ký tự)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="truong">
+        <label for="inp-note">Ghi chú thêm (tùy chọn)</label>
+        <textarea id="inp-note" rows="2" placeholder="Ví dụ: Hẹn xem căn 2PN tầng cao lúc 09:30 ngày mai..."></textarea>
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <span class="loi-truong an" id="note-error">Ghi chú tối đa 200 ký tự</span>
+          <span class="dem-ky-tu" id="note-counter" style="margin-left:auto;">0/200</span>
+        </div>
+      </div>
+
+      <div class="hang-nut" style="margin-top: 8px; margin-bottom: 16px;">
+        <button type="button" class="nut" id="btn-generate">Tạo bản nháp AI</button>
+        <button type="button" class="nut nut-nguy" id="btn-simulate-hallucination">Giả lập LLM bịa giá / giảm 10%</button>
+      </div>
+
+      <div id="draft-alert-area" style="display:flex; flex-direction:column; gap:10px; margin-bottom:14px;"></div>
+
+      <div id="draft-result-area" class="an">
+        <div class="bao-canh-bao" style="margin-bottom:12px;">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg>
+          <div>
+            <strong>Bản nháp — Vui lòng kiểm tra trước khi gửi</strong> (<code>trangThai = NHAP</code>, <code>canDuyetTruocGui = true</code>).<br />
+            Hệ thống không bao giờ tự gửi tin khi bạn chưa bấm duyệt.
+          </div>
+        </div>
+
+        <div class="truong">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+            <label for="txt-draft">Nội dung bản nháp (có thể chỉnh sửa)</label>
+            <span class="nhan che-do-ai" id="draft-mode-badge">Chế độ: AI</span>
+          </div>
+          <textarea id="txt-draft" rows="5"></textarea>
+          <div class="dem-ky-tu" id="draft-counter">0/450 ký tự</div>
+        </div>
+
+        <div class="hang-nut" style="justify-content: flex-end;">
+          <button type="button" class="nut nut-nguy" id="btn-discard-draft">Bỏ bản nháp</button>
+          <button type="button" class="nut" id="btn-approve-draft">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+            Duyệt &amp; Sao chép
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Live Toast -->
+  <div class="bao-ok toast" id="toast" role="status" aria-live="polite">
+    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+    <span id="toast-text"></span>
+  </div>
+
+  <!-- Pure deterministic M5 business rules (BR-05 & BR-08), testable directly in Node -->
+  <script id="m5-core-logic">
+    (function (root) {
+      const DIEM_NGUON = {
+        GIOI_THIEU: 12,
+        SU_KIEN: 10,
+        WEBSITE: 10,
+        ZALO: 8,
+        FACEBOOK: 6,
+        GOI_DIEN: 4,
+      };
+
+      const DIEM_THOI_GIAN = {
+        DUOI_30_NGAY: 25,
+        TU_1_DEN_3_THANG: 20,
+        TU_3_DEN_6_THANG: 15,
+        TREN_6_THANG: 8,
+      };
+
+      function tinhDiemLead(lead) {
+        const thieuNganSach = lead.nganSachMinTy === null || lead.nganSachMinTy === undefined || lead.nganSachMinTy <= 0;
+        const nganSach = thieuNganSach ? 0 : (lead.nganSachMinTy >= 1.5 ? 25 : 15);
+
+        const thieuThoiGian = !lead.thoiGianMuaDuKien || DIEM_THOI_GIAN[lead.thoiGianMuaDuKien] === undefined;
+        const mucDoGap = thieuThoiGian ? 0 : DIEM_THOI_GIAN[lead.thoiGianMuaDuKien];
+
+        const soLan = Number(lead.soLanTuongTac || 0);
+        const tuongTac = soLan <= 0 ? 0 : Math.min(soLan * 4, 20);
+
+        const ngay = lead.soNgayTuLanCuoi;
+        let doMoi = 0;
+        if (ngay !== null && ngay !== undefined && soLan > 0) {
+          if (ngay <= 3) doMoi = 15;
+          else if (ngay <= 7) doMoi = 11;
+          else if (ngay <= 14) doMoi = 7;
+          else if (ngay <= 30) doMoi = 3;
+          else doMoi = 0;
+        }
+
+        const nguon = DIEM_NGUON[lead.nguon] || 0;
+        const diem = nganSach + mucDoGap + tuongTac + doMoi + nguon;
+        const mucDo = diem >= 75 ? 'NONG' : diem >= 45 ? 'AM' : 'LANH';
+
+        const phanThieu = [];
+        if (thieuNganSach) phanThieu.push('Ngân sách dự kiến');
+        if (thieuThoiGian) phanThieu.push('Thời gian dự kiến mua');
+
+        return {
+          diem,
+          mucDo,
+          bangDiem: { nganSach, mucDoGap, tuongTac, doMoi, nguon },
+          thieuDuLieu: phanThieu.length > 0,
+          phanThieu,
+          khachNguDong: soLan > 0 && ngay !== null && ngay !== undefined && ngay > 30,
+        };
+      }
+
+      const TOKEN_SO_TIEN_REGEX = /(\d+(?:[.,]\d+)?)\s*(%|tỷ|ty|triệu|trieu|vnđ|vnd|đồng|dong|(?<![a-zA-ZÀ-ỹ])đ(?![a-zA-ZÀ-ỹ]))/gi;
+      const TU_KHOA_KHIEU_NAI = /(khiếu nại|phàn nàn|khó chịu|ngừng làm phiền|đừng gọi|gọi quá nhiều|bỏ qua)/i;
+
+      function chuanHoaToken(raw) {
+        return raw.toLowerCase().replace(/\s+/g, '').replace(',', '.')
+          .replace(/^ty$|\bty\b/g, 'tỷ')
+          .replace(/trieu/g, 'triệu')
+          .replace(/vnd|dong/g, 'đ');
+      }
+
+      function trichXuatSoTienPhanTram(text) {
+        const out = [];
+        const safe = String(text || '');
+        TOKEN_SO_TIEN_REGEX.lastIndex = 0;
+        let m;
+        while ((m = TOKEN_SO_TIEN_REGEX.exec(safe)) !== null) {
+          out.push(chuanHoaToken(m[1] + m[2]));
+        }
+        return out;
+      }
+
+      function kiemTraGuardrailSoanTin(noiDung, duLieuChoPhep, kenh) {
+        const maxChars = kenh === 'SMS' ? 200 : 450;
+        const text = String(noiDung || '').trim();
+        if (!text) {
+          return { hopLe: false, lyDoLoi: 'Nội dung bản nháp rỗng.', tokenViPham: [], doDai: 0, maxChars };
+        }
+        if (text.length > maxChars) {
+          return {
+            hopLe: false,
+            lyDoLoi: `Vượt giới hạn ${maxChars} ký tự của kênh ${kenh} (${text.length}/${maxChars}).`,
+            tokenViPham: [],
+            doDai: text.length,
+            maxChars,
+          };
+        }
+        const tapChoPhep = new Set(trichXuatSoTienPhanTram(duLieuChoPhep));
+        const tokenTrongBanNhap = trichXuatSoTienPhanTram(text);
+        const tokenViPham = tokenTrongBanNhap.filter((t) => !tapChoPhep.has(t));
+        if (tokenViPham.length > 0) {
+          return {
+            hopLe: false,
+            lyDoLoi: `Guardrail chặn số liệu không có trong dữ liệu được duyệt: ${tokenViPham.join(', ')}.`,
+            tokenViPham,
+            doDai: text.length,
+            maxChars,
+          };
+        }
+        return { hopLe: true, lyDoLoi: null, tokenViPham: [], doDai: text.length, maxChars };
+      }
+
+      function phatHienKhieuNai(text) {
+        return TU_KHOA_KHIEU_NAI.test(String(text || ''));
+      }
+
+      root.LeadProM5Core = { tinhDiemLead, kiemTraGuardrailSoanTin, phatHienKhieuNai };
+    })(typeof globalThis !== 'undefined' ? globalThis : window);
+  </script>
+
+  <!-- Prototype Interactive UI Controller -->
+  <script>
+    const { tinhDiemLead, kiemTraGuardrailSoanTin, phatHienKhieuNai } = window.LeadProM5Core;
+
+    const NHAN_NGUON = {
+      GIOI_THIEU: 'Giới thiệu (12đ tối ưu)',
+      SU_KIEN: 'Sự kiện (10đ)',
+      WEBSITE: 'Website (10đ)',
+      ZALO: 'Zalo (8đ)',
+      FACEBOOK: 'Facebook (6đ)',
+      GOI_DIEN: 'Gọi điện lạnh (4đ)',
+    };
+
+    const NHAN_THOI_GIAN = {
+      DUOI_30_NGAY: 'Trong vòng 30 ngày',
+      TU_1_DEN_3_THANG: '1 – 3 tháng tới',
+      TU_3_DEN_6_THANG: '3 – 6 tháng tới',
+      TREN_6_THANG: 'Trên 6 tháng',
+    };
+
+    const DEMO_LEADS = {
+      'lead-1': {
+        id: 12,
+        hoTen: 'Chị Nguyễn Minh Anh',
+        tenNgan: 'chị Minh Anh',
+        sdtMasked: '0905 *** 456',
+        emailMasked: 'minh***@***',
+        khuVucQuanTam: 'Hải Châu',
+        nganSachText: '3 – 3,5 tỷ',
+        nganSachMinTy: 3.0,
+        nganSachMaxTy: 3.5,
+        thoiGianMuaDuKien: 'DUOI_30_NGAY',
+        soLanTuongTac: 4,
+        soNgayTuLanCuoi: 1,
+        nguon: 'GIOI_THIEU',
+        trangThai: 'DANG_CHAM_SOC',
+        ghiChu: 'Quan tâm căn hộ khu vực Hải Châu, hẹn xem căn 2PN cuối tuần.',
+        defaultGoal: 'NHAC_HEN',
+        aiReasons: [
+          'Khách hàng có ngân sách rõ ràng từ 3 - 3,5 tỷ (khớp phân khúc sàn)',
+          'Thời gian mua gấp trong vòng 30 ngày tới',
+          'Đã tương tác 4 lần và lần gần nhất chỉ mới 1 ngày trước',
+          'Nguồn khách từ giới thiệu có độ uy tín và tỷ lệ chốt cao',
+        ],
+        aiAction: 'Gửi ngay danh sách các căn hộ/nhà phố tại khu vực Hải Châu phù hợp tầm giá 3 - 3,5 tỷ và hẹn lịch xem thực tế trong tuần.',
+        historyScores: [
+          { time: '19/12/2026 22:10', diem: 93, mucDo: 'NONG', cheDo: 'LLM', ghiChu: 'Đủ dữ liệu — đã kiểm chứng Smoke Test AI-01' },
+        ],
+        historyDrafts: [],
+      },
+      'lead-2': {
+        id: 15,
+        hoTen: 'Chị Trần Thu Thảo',
+        tenNgan: 'chị Thảo',
+        sdtMasked: '0914 *** 882',
+        emailMasked: 'Chưa cung cấp',
+        khuVucQuanTam: null,
+        nganSachText: null,
+        nganSachMinTy: null,
+        nganSachMaxTy: null,
+        thoiGianMuaDuKien: null,
+        soLanTuongTac: 0,
+        soNgayTuLanCuoi: null,
+        nguon: 'FACEBOOK',
+        trangThai: 'MOI',
+        ghiChu: 'Để lại thông tin qua form quảng cáo Facebook, chưa trao đổi thêm.',
+        defaultGoal: 'TIEP_CAN_LAN_DAU',
+        aiReasons: [],
+        aiAction: 'Gọi điện ngắn trong ngày để khai thác ngân sách và thời điểm dự kiến mua trước khi phân loại sâu.',
+        historyScores: [
+          { time: '19/12/2026 20:05', diem: 6, mucDo: 'LANH', cheDo: 'QUY_TAC', ghiChu: 'Thiếu dữ liệu & 0 TT — chặn gọi LLM thừa' },
+        ],
+        historyDrafts: [],
+      },
+      'lead-3': {
+        id: 21,
+        hoTen: 'Anh Lê Quốc Đạt',
+        tenNgan: 'anh Đạt',
+        sdtMasked: '0935 *** 119',
+        emailMasked: 'dat***@***',
+        khuVucQuanTam: 'Sơn Trà',
+        nganSachText: '2,5 tỷ',
+        nganSachMinTy: 2.5,
+        nganSachMaxTy: 2.5,
+        thoiGianMuaDuKien: 'TU_1_DEN_3_THANG',
+        soLanTuongTac: 4,
+        soNgayTuLanCuoi: 40,
+        nguon: 'WEBSITE',
+        trangThai: 'CO_NHU_CAU',
+        ghiChu: 'Khách hỏi có giảm giá 10% không; phàn nàn bị gọi quá nhiều, muốn ngừng làm phiền nếu chưa có thông tin chính thức.',
+        defaultGoal: 'TAI_TIEP_CAN',
+        aiReasons: [
+          'Ngân sách 2,5 tỷ rõ ràng và dự kiến mua trong 1–3 tháng',
+          'Từng tương tác 4 lần qua nguồn Website có độ tin cậy tốt',
+          'Cảnh báo: lần tương tác gần nhất đã 40 ngày trước (độ mới = 0/15)',
+        ],
+        aiAction: 'Không gọi thúc ép. Trưởng nhóm rà soát phản ánh, xin lỗi lịch sự và chỉ gửi bảng giá chính thức khi khách đồng ý.',
+        historyScores: [
+          { time: '19/12/2026 19:30', diem: 71, mucDo: 'AM', cheDo: 'LLM', ghiChu: 'Khách ngủ đông > 30 ngày (doMoi = 0)' },
+        ],
+        historyDrafts: [],
+      },
+      'lead-4': {
+        id: 28,
+        hoTen: 'Anh Phạm Minh Khoa',
+        tenNgan: 'anh Khoa',
+        sdtMasked: '0988 *** 301',
+        emailMasked: 'khoa***@***',
+        khuVucQuanTam: 'Cẩm Lệ',
+        nganSachText: null,
+        nganSachMinTy: null,
+        nganSachMaxTy: null,
+        thoiGianMuaDuKien: null,
+        soLanTuongTac: 0,
+        soNgayTuLanCuoi: null,
+        nguon: 'FACEBOOK',
+        trangThai: 'MOI',
+        ghiChu: 'Lead mới nhận từ Facebook, chưa cập nhật nhu cầu cụ thể.',
+        defaultGoal: 'TIEP_CAN_LAN_DAU',
+        updated: false,
+        aiReasons: [],
+        aiAction: 'Cập nhật thêm ngân sách và thời gian mua sau cuộc gọi đầu, rồi bấm "Chấm lại" để thấy điểm tăng lên 75/100 (NONG).',
+        historyScores: [
+          { time: '19/12/2026 18:00', diem: 6, mucDo: 'LANH', cheDo: 'QUY_TAC', ghiChu: 'Lần đầu — thiếu ngân sách & thời gian mua' },
+        ],
+        historyDrafts: [],
+      },
+    };
+
+    const appState = {
+      leadKey: 'lead-1',
+      uiState: 'normal', // normal | loading | empty | error403
+      forceFallback: false,
+      activeTab: 'scores', // scores | drafts
+      currentDraftCheDo: 'LLM',
+      currentDraftCanNhanVien: false,
+    };
+
+    const el = (id) => document.getElementById(id);
+
+    function esc(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function nowVN() {
+      const d = new Date();
+      const p = (n) => String(n).padStart(2, '0');
+      return `${p(d.getDate())}/${p(d.getMonth() + 1)}/${d.getFullYear()} ${p(d.getHours())}:${p(d.getMinutes())}`;
+    }
+
+    let toastTimer = null;
+    function showToast(msg, isError = false) {
+      const t = el('toast');
+      el('toast-text').textContent = msg;
+      t.className = `${isError ? 'bao-loi' : 'bao-ok'} toast hien`;
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.remove('hien'), 3600);
+    }
+
+    function getActiveLead() {
+      return DEMO_LEADS[appState.leadKey];
+    }
+
+    function buildReasonsQuyTac(lead, kq) {
+      const out = [
+        kq.bangDiem.nganSach > 0
+          ? `Ngân sách ${lead.nganSachText} (${kq.bangDiem.nganSach}/25 điểm).`
+          : 'Chưa có thông tin ngân sách dự kiến (0/25 điểm).',
+        kq.bangDiem.mucDoGap > 0
+          ? `Thời gian dự kiến mua: ${NHAN_THOI_GIAN[lead.thoiGianMuaDuKien]} (${kq.bangDiem.mucDoGap}/25 điểm).`
+          : 'Chưa rõ thời gian dự kiến mua (0/25 điểm).',
+        `Tương tác ${lead.soLanTuongTac} lần (${kq.bangDiem.tuongTac}/20đ), nguồn ${lead.nguon} (${kq.bangDiem.nguon}/15đ).`,
+      ];
+      if (kq.khachNguDong) out.push(`Đã ${lead.soNgayTuLanCuoi} ngày chưa tương tác lại (độ mới = 0/15 điểm).`);
+      return out;
+    }
+
+    function buildQuestions(kq) {
+      const q = [];
+      if (kq.phanThieu.includes('Ngân sách dự kiến')) q.push('Anh/chị đang dự kiến ngân sách khoảng bao nhiêu cho căn hộ/nhà đất?');
+      if (kq.phanThieu.includes('Thời gian dự kiến mua')) q.push('Anh/chị dự định mua/nhận nhà trong khoảng thời gian nào ạ?');
+      if (q.length === 1) q.push('Anh/chị có ưu tiên loại căn (vd 2PN/3PN) hay khu vực cụ thể nào khác không ạ?');
+      return q;
+    }
+
+    function buildSafeDraft(lead, goal, kenh) {
+      const ten = lead.tenNgan || 'anh/chị';
+      const kv = lead.khuVucQuanTam ? `khu vực ${lead.khuVucQuanTam}` : 'các dự án phù hợp';
+      if (phatHienKhieuNai(lead.ghiChu)) {
+        const msg = kenh === 'SMS'
+          ? `Em xin loi ${ten} vi da lam phien. LeadPro se tam dung goi va chi gui thong tin khi ${ten} dong y.`
+          : `Em chào ${ten} ạ. Em rất xin lỗi vì những lần liên hệ trước đã làm phiền ${ten}. Em đã ghi nhận yêu cầu và sẽ báo trưởng nhóm hỗ trợ trực tiếp; em chỉ gửi bảng giá chính thức khi ${ten} đồng ý ạ.`;
+        return { text: msg.slice(0, kenh === 'SMS' ? 200 : 450), canNhanVien: true };
+      }
+      if (goal === 'NHAC_HEN') {
+        const msg = kenh === 'SMS'
+          ? `Em chao ${ten}, em nhac lich hen xem can 2PN ${kv} luc 09:30 ngay mai. Neu can doi gio ${ten} nhan lai giup em nhe.`
+          : `Em chào ${ten} ạ. Em nhắn nhắc lịch hẹn xem căn 2PN ${kv} vào lúc 09:30 ngày mai. Nếu cần điều chỉnh giờ hẹn, ${ten} cứ báo lại để em sắp xếp chu đáo nhé ạ!`;
+        return { text: msg, canNhanVien: false };
+      }
+      if (goal === 'SAU_XEM_NHA') {
+        return {
+          text: `Em chào ${ten} ạ. Cảm ơn ${ten} đã dành thời gian tham khảo ${kv}. Không biết cảm nhận của ${ten} sau khi xem nhà thế nào ạ? Em xin phép cập nhật bảng giá và chính sách chính thức mới nhất rồi gửi ${ten} sớm nhất ạ.`,
+          canNhanVien: false,
+        };
+      }
+      if (goal === 'TAI_TIEP_CAN') {
+        return {
+          text: `Em chào ${ten} ạ. Lâu rồi em chưa có dịp hỏi thăm nhu cầu tìm hiểu BĐS tại ${kv}. Không biết hiện tại ${ten} còn quan tâm không ạ? Khi nào tiện em rất sẵn sàng hỗ trợ thông tin mới nhất cho mình nhé.`,
+          canNhanVien: false,
+        };
+      }
+      const ns = lead.nganSachText ? ` với tầm ngân sách ${lead.nganSachText}` : '';
+      return {
+        text: `Em chào ${ten} ạ. Em là nhân viên tư vấn của LeadPro, liên hệ hỗ trợ thông tin ${kv}${ns}. Anh/chị cho em xin phép trao đổi nhanh nhu cầu để chọn giúp mình sản phẩm phù hợp nhất nhé ạ!`,
+        canNhanVien: false,
+      };
+    }
+
+    function renderProfile(lead) {
+      el('crumb-id').textContent = `/quan-ly/lead/${lead.id}`;
+      el('lead-title').textContent = lead.hoTen;
+      const lc = el('lead-lifecycle');
+      lc.textContent = lead.trangThai;
+      lc.className = `nhan tt-${lead.trangThai}`;
+
+      const rows = [
+        ['Mã khách', `#${lead.id}`],
+        ['Khu vực quan tâm', lead.khuVucQuanTam || 'Chưa cập nhật'],
+        ['Ngân sách', lead.nganSachText || 'Chưa có thông tin'],
+        ['Thời gian dự kiến mua', lead.thoiGianMuaDuKien ? NHAN_THOI_GIAN[lead.thoiGianMuaDuKien] : 'Chưa rõ'],
+        ['Số lần tương tác', `${lead.soLanTuongTac} lần${lead.soNgayTuLanCuoi !== null && lead.soNgayTuLanCuoi !== undefined ? ` (gần nhất: ${lead.soNgayTuLanCuoi === 0 ? 'hôm nay' : `${lead.soNgayTuLanCuoi} ngày trước`})` : ''}`],
+        ['Nguồn khách', NHAN_NGUON[lead.nguon] || lead.nguon],
+      ];
+
+      el('lead-profile').innerHTML = rows.map(([k, v]) => `
+        <div class="ho-so-row">
+          <dt>${esc(k)}</dt>
+          <dd>${esc(v)}</dd>
+        </div>
+      `).join('') + `
+        <div class="ho-so-row">
+          <dt>Liên hệ (ẩn khi gửi AI)</dt>
+          <dd>${esc(lead.sdtMasked)} · ${esc(lead.emailMasked)}</dd>
+          <span class="rieng-tu-tag">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            Không gửi SĐT/email thật sang Gemini API
+          </span>
+        </div>
+        <div class="ho-so-row">
+          <dt>Ghi chú chăm sóc</dt>
+          <dd class="ghi-chu-box">${esc(lead.ghiChu || 'Chưa có ghi chú')}</dd>
+        </div>
+      `;
+
+      const updateWrap = el('lead4-update-wrap');
+      const btnUpd = el('btn-update-lead4');
+      if (appState.leadKey === 'lead-4') {
+        updateWrap.classList.remove('an');
+        btnUpd.disabled = !!lead.updated;
+        btnUpd.textContent = lead.updated
+          ? 'Đã cập nhật hồ sơ — Hãy bấm "Chấm lại"!'
+          : 'Giả lập NV cập nhật hồ sơ (NS 3 tỷ, <30 ngày, 1 TT hôm nay)';
+      } else {
+        updateWrap.classList.add('an');
+      }
+    }
+
+    function renderScorePanel(lead) {
+      const body = el('score-panel-body');
+      const badge = el('score-mode-badge');
+      const btnScore = el('btn-score');
+      const btnDraft = el('btn-open-draft');
+
+      btnScore.disabled = false;
+      btnDraft.disabled = false;
+      el('btn-score-text').textContent = lead.historyScores.length > 0 ? 'Chấm lại' : 'Chấm điểm AI';
+
+      if (appState.uiState === 'loading') {
+        btnScore.disabled = true;
+        btnDraft.disabled = true;
+        badge.className = 'nhan che-do-ai';
+        badge.textContent = 'Đang xử lý...';
+        body.innerHTML = `
+          <div class="dang-tai-box" role="status" aria-live="polite">
+            <div class="spinner" aria-hidden="true"></div>
+            <strong>Đang phân tích dữ liệu khách hàng...</strong>
+            <span style="font-size:13px; color:var(--mau-chu-phu);">Các nút đã tạm khóa để tránh bấm lặp yêu cầu AI.</span>
+          </div>
+        `;
+        return;
+      }
+
+      if (appState.uiState === 'empty') {
+        badge.className = 'nhan tt-BO';
+        badge.textContent = 'Chưa có đánh giá';
+        body.innerHTML = `
+          <div class="rong">
+            <svg class="icon" style="width:28px;height:28px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2z"/></svg>
+            <strong>Chưa có đánh giá AI nào</strong>
+            <span>Bấm &ldquo;Chấm điểm AI&rdquo; để tính điểm 0–100 và xem giải thích ưu tiên.</span>
+          </div>
+        `;
+        return;
+      }
+
+      if (appState.uiState === 'error403') {
+        btnDraft.disabled = true;
+        badge.className = 'nhan muc-NONG';
+        badge.textContent = 'HTTP 403 · Bị chặn';
+        body.innerHTML = `
+          <div class="bao-loi" role="alert">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15 9l-6 6M9 9l6 6"/></svg>
+            <div>
+              <strong>Bạn không có quyền thao tác trên khách tiềm năng này</strong><br />
+              Hệ thống đã chặn kiểm tra quyền (BR-02) ở server trước khi gọi LLM (<code>0</code> lần gọi Gemini API).
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      const kq = tinhDiemLead(lead);
+      const skipLlm = kq.thieuDuLieu && lead.soLanTuongTac === 0;
+      const isQuyTac = appState.forceFallback || skipLlm;
+
+      badge.className = `nhan ${isQuyTac ? 'che-do-quy-tac' : 'che-do-ai'}`;
+      badge.textContent = isQuyTac ? 'Chế độ: Quy tắc (dự phòng)' : 'Chế độ: AI';
+
+      const criteria = [
+        ['1. Ngân sách & phù hợp phân khúc', kq.bangDiem.nganSach, 25],
+        ['2. Thời gian dự kiến mua', kq.bangDiem.mucDoGap, 25],
+        ['3. Số lần tương tác / phản hồi', kq.bangDiem.tuongTac, 20],
+        ['4. Độ mới tương tác gần nhất', kq.bangDiem.doMoi, 15],
+        ['5. Chất lượng nguồn khách', kq.bangDiem.nguon, 15],
+      ];
+
+      const reasons = (!isQuyTac && lead.aiReasons.length > 0 && !(appState.leadKey === 'lead-4' && lead.updated))
+        ? lead.aiReasons
+        : buildReasonsQuyTac(lead, kq);
+
+      const actionText = (appState.leadKey === 'lead-4' && lead.updated)
+        ? 'Lead vừa vượt ngưỡng NÓNG (75/100)! Ưu tiên gọi lại trong 2 giờ tới để chốt lịch xem nhà.'
+        : (lead.aiAction || 'Liên hệ lại sớm để tư vấn sản phẩm phù hợp.');
+
+      const missingHtml = kq.thieuDuLieu ? `
+        <div class="bao-canh-bao" style="margin-bottom:16px;">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg>
+          <div>
+            <strong>Thiếu dữ liệu quan trọng (${esc(kq.phanThieu.join(', '))})</strong><br />
+            Không để AI suy đoán. Gợi ý câu hỏi cần khai thác thêm:
+            <ul class="ds-ly-do" style="margin-top:6px;">
+              ${buildQuestions(kq).map((q) => `<li>${esc(q)}</li>`).join('')}
+            </ul>
+          </div>
+        </div>
+      ` : '';
+
+      const fallbackNote = appState.forceFallback ? `
+        <div class="bao-canh-bao" style="margin-bottom:16px;">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/></svg>
+          <div><strong>Đường lùi an toàn đang bật:</strong> Giả lập Gemini API timeout 15s / HTTP 503 → hệ thống vẫn giữ chính xác điểm server <strong>${kq.diem}/100</strong> ở chế độ <code>QUY_TAC</code>.</div>
+        </div>
+      ` : '';
+
+      body.innerHTML = `
+        <div class="diem-hero">
+          <div class="diem-so-wrap">
+            <span class="diem-so">${kq.diem}</span>
+            <span class="diem-mau">/ 100 điểm</span>
+          </div>
+          <span class="nhan muc-${kq.mucDo}" style="font-size:15px; padding:6px 14px;">
+            ${kq.mucDo === 'NONG' ? 'NÓNG · Ưu tiên gọi ngay' : kq.mucDo === 'AM' ? 'ẤM · Chăm sóc đều' : 'LẠNH · Khai thác thêm'}
+          </span>
+        </div>
+
+        ${fallbackNote}
+        ${missingHtml}
+
+        <div class="tieu-chi-list">
+          ${criteria.map(([ten, val, max]) => `
+            <div class="tieu-chi-row">
+              <div class="tieu-chi-head">
+                <span>${esc(ten)}</span>
+                <span>${val}/${max}đ</span>
+              </div>
+              <div class="thanh-tien-do" role="progressbar" aria-valuenow="${val}" aria-valuemin="0" aria-valuemax="${max}">
+                <div style="width:${Math.round((val / max) * 100)}%"></div>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+
+        <div class="khoi-muc">
+          <h3>Lý do giải thích</h3>
+          <ul class="ds-ly-do">
+            ${reasons.map((r) => `<li>${esc(r)}</li>`).join('')}
+          </ul>
+        </div>
+
+        <div class="khoi-muc" style="margin-bottom:0;">
+          <h3>Hành động gợi ý tiếp theo</h3>
+          <div class="hanh-dong-box">${esc(actionText)}</div>
+        </div>
+      `;
+    }
+
+    function renderHistory(lead) {
+      el('tab-score-btn').textContent = `Chấm điểm (${appState.uiState === 'empty' ? 0 : lead.historyScores.length})`;
+      el('tab-draft-btn').textContent = `Tin nhắn nháp (${appState.uiState === 'empty' ? 0 : lead.historyDrafts.length})`;
+
+      const body = el('history-panel-body');
+      if (appState.uiState === 'empty') {
+        body.innerHTML = `<div class="rong"><strong>Chưa có lịch sử AI nào</strong><span>Lịch sử chấm điểm và bản nháp sẽ hiển thị từ mới nhất đến cũ nhất.</span></div>`;
+        return;
+      }
+
+      if (appState.activeTab === 'scores') {
+        if (lead.historyScores.length === 0) {
+          body.innerHTML = `<div class="rong"><strong>Chưa có lần chấm điểm nào</strong><span>Bấm &ldquo;Chấm điểm AI&rdquo; để tạo bản ghi đầu tiên.</span></div>`;
+          return;
+        }
+        body.innerHTML = `
+          <div class="bang-wrap">
+            <table>
+              <thead>
+                <tr><th>Thời gian</th><th>Điểm</th><th>Mức độ</th><th>Chế độ</th><th>Ghi chú</th></tr>
+              </thead>
+              <tbody>
+                ${lead.historyScores.map((h) => `
+                  <tr>
+                    <td>${esc(h.time)}</td>
+                    <td><strong>${h.diem}/100</strong></td>
+                    <td><span class="nhan muc-${h.mucDo}">${h.mucDo}</span></td>
+                    <td><span class="nhan ${h.cheDo === 'LLM' ? 'che-do-ai' : 'che-do-quy-tac'}">${h.cheDo === 'LLM' ? 'AI' : 'Quy tắc'}</span></td>
+                    <td>${esc(h.ghiChu)}</td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        `;
+        return;
+      }
+
+      if (lead.historyDrafts.length === 0) {
+        body.innerHTML = `<div class="rong"><strong>Chưa có bản nháp tin nhắn nào</strong><span>Bấm &ldquo;Soạn tin nhắn AI&rdquo; để tạo bản nháp đầu tiên.</span></div>`;
+        return;
+      }
+
+      body.innerHTML = `
+        <div class="bang-wrap">
+          <table>
+            <thead>
+              <tr><th>Thời gian</th><th>Mục tiêu / Kênh</th><th>Trạng thái</th><th>Chế độ</th><th>Nội dung</th></tr>
+            </thead>
+            <tbody>
+              ${lead.historyDrafts.map((d) => `
+                <tr>
+                  <td>${esc(d.time)}</td>
+                  <td><strong>${esc(d.goal)}</strong><br /><span style="color:var(--mau-chu-phu);font-size:13px;">${esc(d.kenh)}</span></td>
+                  <td><span class="nhan tt-${d.trangThai}">${esc(d.trangThai)}</span></td>
+                  <td><span class="nhan ${d.cheDo === 'LLM' ? 'che-do-ai' : 'che-do-quy-tac'}">${d.cheDo === 'LLM' ? 'AI' : 'Quy tắc'}</span></td>
+                  <td>${esc(d.noiDung)}</td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    function renderAll() {
+      const lead = getActiveLead();
+      renderProfile(lead);
+      renderScorePanel(lead);
+      renderHistory(lead);
+    }
+
+    // Event bindings: Demo control bar
+    document.querySelectorAll('[data-lead]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-lead]').forEach((b) => b.classList.remove('dang-chon'));
+        btn.classList.add('dang-chon');
+        appState.leadKey = btn.dataset.lead;
+        appState.uiState = 'normal';
+        document.querySelectorAll('[data-state]').forEach((b) => b.classList.toggle('dang-chon', b.dataset.state === 'normal'));
+        renderAll();
+      });
+    });
+
+    document.querySelectorAll('[data-state]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-state]').forEach((b) => b.classList.remove('dang-chon'));
+        btn.classList.add('dang-chon');
+        appState.uiState = btn.dataset.state;
+        renderAll();
+      });
+    });
+
+    el('toggle-fallback').addEventListener('change', (e) => {
+      appState.forceFallback = e.target.checked;
+      renderAll();
+      showToast(e.target.checked ? 'Đã bật giả lập Fallback Quy tắc (timeout 15s / 503).' : 'Đã tắt giả lập Fallback — quay lại chế độ AI.');
+    });
+
+    // Update lead-4 helper
+    el('btn-update-lead4').addEventListener('click', () => {
+      const lead = DEMO_LEADS['lead-4'];
+      lead.nganSachText = '3 tỷ';
+      lead.nganSachMinTy = 3.0;
+      lead.nganSachMaxTy = 3.0;
+      lead.thoiGianMuaDuKien = 'DUOI_30_NGAY';
+      lead.soLanTuongTac = 1;
+      lead.soNgayTuLanCuoi = 0;
+      lead.trangThai = 'CO_NHU_CAU';
+      lead.ghiChu = 'Vừa gọi trao đổi: khách cần mua trong 30 ngày, ngân sách 3 tỷ.';
+      lead.updated = true;
+      renderAll();
+      showToast('Đã cập nhật hồ sơ anh Minh Khoa. Hãy bấm "Chấm lại" để xem điểm nhảy từ 6 → 75 (NÓNG)!');
+    });
+
+    // Score button
+    el('btn-score').addEventListener('click', () => {
+      const lead = getActiveLead();
+      appState.uiState = 'loading';
+      renderAll();
+      const delay = appState.forceFallback ? 250 : 650;
+      setTimeout(() => {
+        const kq = tinhDiemLead(lead);
+        const skipLlm = kq.thieuDuLieu && lead.soLanTuongTac === 0;
+        const cheDo = (appState.forceFallback || skipLlm) ? 'QUY_TAC' : 'LLM';
+        lead.historyScores.unshift({
+          time: nowVN(),
+          diem: kq.diem,
+          mucDo: kq.mucDo,
+          cheDo,
+          ghiChu: skipLlm ? 'Thiếu dữ liệu — dùng thẳng QUY_TAC' : (appState.forceFallback ? 'Fallback do timeout 15s / 503' : 'Chấm điểm & giải thích thành công'),
+        });
+        appState.uiState = 'normal';
+        document.querySelectorAll('[data-state]').forEach((b) => b.classList.toggle('dang-chon', b.dataset.state === 'normal'));
+        renderAll();
+        showToast(`Đã chấm xong: ${kq.diem}/100 (${kq.mucDo}) · Chế độ ${cheDo === 'LLM' ? 'AI' : 'Quy tắc'}.`);
+      }, delay);
+    });
+
+    // History tabs
+    document.querySelectorAll('[data-tab]').forEach((tab) => {
+      tab.addEventListener('click', () => {
+        appState.activeTab = tab.dataset.tab;
+        document.querySelectorAll('[data-tab]').forEach((t) => {
+          const active = t === tab;
+          t.classList.toggle('active', active);
+          t.setAttribute('aria-selected', String(active));
+        });
+        renderHistory(getActiveLead());
+      });
+    });
+
+    // Draft Modal
+    function updateCounters() {
+      const noteLen = el('inp-note').value.length;
+      el('note-counter').textContent = `${noteLen}/200`;
+      el('note-counter').classList.toggle('vuot', noteLen > 200);
+      el('note-error').classList.toggle('an', noteLen <= 200);
+
+      const kenh = el('sel-channel').value;
+      const max = kenh === 'SMS' ? 200 : 450;
+      const dLen = el('txt-draft').value.length;
+      el('draft-counter').textContent = `${dLen}/${max} ký tự`;
+      el('draft-counter').classList.toggle('vuot', dLen > max);
+    }
+
+    function openModal() {
+      const lead = getActiveLead();
+      el('sel-goal').value = lead.defaultGoal || 'TIEP_CAN_LAN_DAU';
+      el('draft-alert-area').innerHTML = '';
+      el('draft-result-area').classList.add('an');
+      el('inp-note').value = '';
+      updateCounters();
+      el('draft-modal').classList.add('mo');
+      el('sel-goal').focus();
+    }
+
+    function closeModal() {
+      el('draft-modal').classList.remove('mo');
+    }
+
+    el('btn-open-draft').addEventListener('click', openModal);
+    el('btn-close-modal').addEventListener('click', closeModal);
+    el('draft-modal').addEventListener('click', (e) => { if (e.target === el('draft-modal')) closeModal(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && el('draft-modal').classList.contains('mo')) closeModal(); });
+
+    el('inp-note').addEventListener('input', updateCounters);
+    el('sel-channel').addEventListener('change', updateCounters);
+    el('txt-draft').addEventListener('input', updateCounters);
+
+    function generateDraft(simulateHallucination) {
+      const note = el('inp-note').value.trim();
+      if (note.length > 200) {
+        updateCounters();
+        showToast('Ghi chú vượt quá 200 ký tự — chưa gọi LLM.', true);
+        return;
+      }
+      const lead = getActiveLead();
+      const goal = el('sel-goal').value;
+      const kenh = el('sel-channel').value;
+      const alertArea = el('draft-alert-area');
+      alertArea.innerHTML = '';
+
+      const safe = buildSafeDraft(lead, goal, kenh);
+      let finalText = safe.text;
+      let cheDo = appState.forceFallback ? 'QUY_TAC' : 'LLM';
+      const canNhanVien = safe.canNhanVien || phatHienKhieuNai(note);
+
+      if (simulateHallucination) {
+        const fakeBadOutput = `Chào ${lead.tenNgan}, căn 2PN bên em giá chỉ 2,4 tỷ giảm 10% trong tuần này ạ!`;
+        const allowedData = `${lead.nganSachText || ''} ${lead.khuVucQuanTam || ''}`;
+        const check = kiemTraGuardrailSoanTin(fakeBadOutput, allowedData, kenh);
+        if (!check.hopLe) {
+          cheDo = 'QUY_TAC';
+          alertArea.innerHTML += `
+            <div class="bao-loi" role="alert">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/></svg>
+              <div>
+                <strong>Guardrail BR-08 đã chặn bản nháp LLM giả lập:</strong> ${esc(check.lyDoLoi)}<br />
+                Đã tự động hủy bản lỗi và chuyển về mẫu an toàn <code>QUY_TAC</code>.
+              </div>
+            </div>
+          `;
+        }
+      }
+
+      if (canNhanVien) {
+        alertArea.innerHTML += `
+          <div class="bao-loi" role="alert">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg>
+            <div><strong>Cảnh báo khiếu nại (<code>canNhanVien = true</code>):</strong> Phát hiện khách khó chịu / yêu cầu ngừng làm phiền — hệ thống khóa cờ cần nhân viên/trưởng nhóm xử lý trực tiếp.</div>
+          </div>
+        `;
+      }
+
+      appState.currentDraftCheDo = cheDo;
+      appState.currentDraftCanNhanVien = canNhanVien;
+      el('txt-draft').value = finalText;
+      const mb = el('draft-mode-badge');
+      mb.className = `nhan ${cheDo === 'LLM' ? 'che-do-ai' : 'che-do-quy-tac'}`;
+      mb.textContent = cheDo === 'LLM' ? 'Chế độ: AI' : 'Chế độ: Quy tắc (dự phòng)';
+      el('draft-result-area').classList.remove('an');
+      updateCounters();
+    }
+
+    el('btn-generate').addEventListener('click', () => generateDraft(false));
+    el('btn-simulate-hallucination').addEventListener('click', () => generateDraft(true));
+
+    function saveDraftToHistory(trangThai) {
+      const lead = getActiveLead();
+      const noiDung = el('txt-draft').value.trim();
+      const kenh = el('sel-channel').value;
+      const max = kenh === 'SMS' ? 200 : 450;
+      if (trangThai === 'DA_DUYET' && (!noiDung || noiDung.length > max)) {
+        showToast(`Nội dung phải từ 1 đến ${max} ký tự cho kênh ${kenh}.`, true);
+        return false;
+      }
+      lead.historyDrafts.unshift({
+        time: nowVN(),
+        goal: el('sel-goal').value,
+        kenh,
+        trangThai,
+        cheDo: appState.currentDraftCheDo,
+        noiDung: noiDung || '(Trống)',
+      });
+      appState.activeTab = 'drafts';
+      document.querySelectorAll('[data-tab]').forEach((t) => {
+        const active = t.dataset.tab === 'drafts';
+        t.classList.toggle('active', active);
+        t.setAttribute('aria-selected', String(active));
+      });
+      renderHistory(lead);
+      return true;
+    }
+
+    el('btn-approve-draft').addEventListener('click', async () => {
+      if (!saveDraftToHistory('DA_DUYET')) return;
+      try {
+        if (navigator.clipboard) await navigator.clipboard.writeText(el('txt-draft').value.trim());
+      } catch (_) {}
+      closeModal();
+      showToast('Đã duyệt bản nháp (DA_DUYET) và sao chép vào clipboard.');
+    });
+
+    el('btn-discard-draft').addEventListener('click', () => {
+      saveDraftToHistory('BO');
+      closeModal();
+      showToast('Đã bỏ bản nháp (BO) — không gửi tin ra ngoài.');
+    });
+
+    // Initial render
+    renderAll();
+  </script>
+</body>
+</html>
