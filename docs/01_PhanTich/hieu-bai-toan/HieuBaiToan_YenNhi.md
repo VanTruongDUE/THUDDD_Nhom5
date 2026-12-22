@@ -6,7 +6,7 @@
 | **Môn học / Phòng** | `MIS3032_1 – Thực hành Lập trình ứng dụng doanh nghiệp với AI` (Kỳ 2, năm học 2026–2027) · Phòng `C202` |
 | **Nhóm & Đề tài** | **Nhóm 5** (6 thành viên) — **Đề tài #5: LeadPro – CRM bất động sản** |
 | **Vai trò & Phần phụ trách** | **VT3 – UI/UX Designer + Frontend** · **Module M3 – Cơ hội bán hàng và lịch hẹn** |
-| **Liên kết tài liệu nhóm** | Điểm đau `P-04` · Yêu cầu `REQ-05`, `REQ-06` · Quy tắc nghiệp vụ `BR-02`, `BR-04` · User Stories `US-M3-01..03` (trong đó `US-M3-02..03` do VT3 bổ sung) |
+| **Liên kết tài liệu nhóm** | Điểm đau `P-04` · Yêu cầu `REQ-05`, `REQ-06` · Quy tắc nghiệp vụ `BR-02`, `BR-04` · User Stories `US-M3-01..03` (trong đó `US-M3-02..03 – phần User Stories do VT3 phụ trách hoàn thiện.) |
 | **Lịch báo cáo cá nhân** | **Báo cáo lần 1:** `02/01/2027` (`14:15`, hạn nộp `31/12/2026 23:59`) · **Báo cáo lần 2:** `23/01/2027` (`14:15`, hạn nộp `21/01/2027 23:59`) |
 
 ---
