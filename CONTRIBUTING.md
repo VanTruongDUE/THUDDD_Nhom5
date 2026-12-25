@@ -41,17 +41,11 @@ Tài liệu thống nhất cách làm việc của **6 thành viên Nhóm 5** tr
 
 ---
 
-## 3. Quy chuẩn Git, Nhánh, Commit & Pull Request
+## 3. Quy chuẩn Git & Pull Request
 
-- **Tài khoản cá nhân (BẮT BUỘC):** Mỗi thành viên cấu hình `user.name` và `user.email` GitHub của riêng mình. Thiếu commit cá nhân ở BC2 ⇒ **Điểm 3 tối đa `5`**.
-- **Nhánh:** `feature/M1-dang-nhap`, `feature/M2-khach-tiem-nang`, `feature/M5-ai-lead-scoring`, `fix/M5-guardrail-gia`, `docs/02-kien-truc`, `test/M6-api`. Không push thẳng lên `main`.
-- **Conventional Commits:** `<loại>(<phạm-vi>): <mô tả ngắn bằng tiếng Việt>`
-  - `feat(M2): thêm API tạo khách tiềm năng và chặn trùng SĐT (BR-01)`
-  - `fix(M5): chặn LLM bịa chiết khấu BĐS ngoài dữ liệu (BR-08)`
-  - `docs(02_ThietKe): bổ sung sơ đồ kiến trúc LeadPro`
-  - `test(M5): thêm bộ đánh giá 20 tình huống AI`
-  - `chore: cập nhật .gitignore và .env.example`
-- **PR Review:** Kéo `main` mới nhất → điền [`.github/PULL_REQUEST_TEMPLATE.md`](.github/PULL_REQUEST_TEMPLATE.md) → chạy skill `git-commit-guard` → nhờ 1 bạn review (theo `project-review`) trước khi merge.
+- **Quy tắc chính:** Tạo nhánh riêng và mở **Pull Request** trước khi đưa thay đổi vào `main` (không commit/push trực tiếp lên `main`).
+- **Tài khoản cá nhân:** Cấu hình `user.name` và `user.email` GitHub của riêng mình khi commit.
+- Xem hướng dẫn ngắn tại [`docs/00_QuanLy/git-workflow.md`](docs/00_QuanLy/git-workflow.md).
 
 ---
 
