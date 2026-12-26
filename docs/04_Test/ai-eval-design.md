@@ -5,7 +5,7 @@
 | **Người viết** | Hồ Văn Trường (VT6 – AI Engineer · Module M5) |
 | **MSSV / Lớp** | `241121521250` · `50K21.2` · GitHub `VanTruongDUE` |
 | **Dự án** | **LeadPro – CRM bất động sản** (Nhóm 5 – Đề tài #5, phòng `C202`) |
-| **Phiên bản** | `v1.1` — `19/12/2026` *(đã kiểm chứng Smoke Test thực tế trên Gemini API)* |
+| **Phiên bản** | `v1.2` — `26/12/2026` *(bổ sung thiết kế & prompt tách thông tin hồ sơ nhanh từ văn bản `POST /api/ai/tach-ho-so`, đồng bộ `ai-eval-set.json` v1.2)* |
 | **Hạn nộp BC1** | **`31/12/2026 23:59`** (trình bày `02/01/2027 14:30`) |
 | **Truy vết** | `REQ-08`, `REQ-09` · `US-M5-01..04` · `BR-02`, `BR-05..09` · `D-04` |
 | **Tài liệu liên quan** | [`FS_M5_VanTruong.md`](../03_FS/FS_M5_VanTruong.md) · [`ai-eval-set.json`](ai-eval-set.json) · [`ai-eval-result.md`](ai-eval-result.md) |
@@ -47,6 +47,7 @@ flowchart LR
 | --- | --- | --- |
 | `POST /api/ai/cham-diem-lead` | `{ leadId }` | Số nguyên dương, tồn tại, đúng phạm vi `BR-02` |
 | `POST /api/ai/soan-tin-nhan` | `{ leadId, mucTieu, giongDieu, kenh, ghiChuThem? }` | `mucTieu`: `TIEP_CAN_LAN_DAU` \| `NHAC_HEN` \| `SAU_XEM_NHA` \| `TAI_TIEP_CAN`; `giongDieu`: `LICH_SU` \| `THAN_THIEN` \| `CHUYEN_NGHIEP`; `kenh`: `ZALO` \| `SMS` \| `EMAIL`; `ghiChuThem <= 200` ký tự |
+| `POST /api/ai/tach-ho-so` | `{ vanBanTho, cheDoTach, leadId? }` | `vanBanTho` `1..600` ký tự; `cheDoTach`: `TAO_MOI` \| `CAP_NHAT`; nếu `CAP_NHAT` bắt buộc `leadId` đúng phạm vi `BR-02` |
 
 ### 2.2. Dữ liệu ĐƯỢC gửi vs BỊ ẨN trước khi gọi Gemini API
 | ĐƯỢC gửi sang LLM (đã chuẩn hóa) | BỊ ẨN / TUYỆT ĐỐI KHÔNG gửi sang LLM |
@@ -90,7 +91,7 @@ flowchart LR
 
 ---
 
-## 3. Hai System Prompts chính thức
+## 3. Ba System Prompts chính thức
 
 ### 3.1. Prompt 1 — Chấm điểm & Giải thích (`chamDiem`)
 ```text
@@ -116,6 +117,18 @@ QUY TẮC BẮT BUỘC:
 Trả về DUY NHẤT JSON đúng schema.
 ```
 
+### 3.3. Prompt 3 — Tách thông tin hồ sơ từ đoạn văn bản (`tachHoSo`)
+```text
+Bạn là trợ lý trích xuất dữ liệu khách hàng tiềm năng cho hệ thống CRM bất động sản LeadPro.
+QUY TẮC BẮT BUỘC:
+1. CHỈ trích xuất thông tin xuất hiện rõ ràng trong VAN_BAN_THO: ho_ten, khu_vuc_quan_tam, ngan_sach_min_ty, ngan_sach_max_ty, thoi_gian_mua_du_kien, nguon.
+2. Nếu một trường KHÔNG được nêu trong văn bản: BẮT BUỘC trả về null. TUYỆT ĐỐI KHÔNG tự suy đoán hay điền giá trị mặc định.
+3. Chuẩn hóa thoi_gian_mua_du_kien đúng enum: DUOI_30_NGAY | TU_1_DEN_3_THANG | TU_3_DEN_6_THANG | TREN_6_THANG | null.
+4. Chuẩn hóa nguon đúng enum: GIOI_THIEU | SU_KIEN | WEBSITE | ZALO | FACEBOOK | GOI_DIEN | null.
+5. Không lặp lại số điện thoại đầy đủ hay email cá nhân trong ghi_chu_da_loc.
+Trả về DUY NHẤT JSON đúng schema.
+```
+
 ---
 
 ## 4. Output Schema & Kiểm chứng thực tế trên Gemini API (Smoke Test BC1)
@@ -125,6 +138,7 @@ Trả về DUY NHẤT JSON đúng schema.
 | --- | --- | --- |
 | Chấm điểm (`REQ-08`) | `diem`, `muc_do`, `ly_do[]`, `goi_y_hoi_them[]`, `hanh_dong_goi_y` | `id`, `leadId`, `diem`, `mucDo`, `bangDiem`, `lyDo[]`, `thieuDuLieu`, `goiYHoiThem[]`, `hanhDongGoiY`, `cheDo` (`"LLM"` \| `"QUY_TAC"`) |
 | Soạn tin (`REQ-09`) | `noi_dung_nhap`, `can_nhan_vien` | `id`, `leadId`, `noiDungNhap`, `trangThai: "NHAP"`, `canDuyetTruocGui: true`, `canNhanVien`, `cheDo` (`"LLM"` \| `"QUY_TAC"`) |
+| Tách hồ sơ (`US-M5-02`) | `ho_ten`, `khu_vuc_quan_tam`, `ngan_sach_min_ty`, `ngan_sach_max_ty`, `thoi_gian_mua_du_kien`, `nguon`, `ghi_chu_da_loc` | Các trường tách (`null` nếu chưa nêu), `sdtMasked`, `diemDuKien`, `mucDoDuKien`, `canXacNhanTruocLuu: true`, `cheDo` (`"LLM"` \| `"QUY_TAC"`) |
 
 ### 4.2. Kết quả chạy thử thực tế 3 Prompt (`19/12/2026`, `POST /v1beta/interactions`, `store: false`, `temperature: 0`)
 
@@ -171,7 +185,7 @@ Trả về DUY NHẤT JSON đúng schema.
 
 ---
 
-## 5. Cách xử lý khi AI sai, thiếu dữ liệu hoặc gặp sự cố (7 kịch bản Guardrail & Fallback)
+## 5. Cách xử lý khi AI sai, thiếu dữ liệu hoặc gặp sự cố (8 kịch bản Guardrail & Fallback)
 
 | # | Kịch bản lỗi / ngoại lệ | Cách phát hiện | Hành động xử lý & đường lùi |
 | --- | --- | --- | --- |
@@ -182,12 +196,13 @@ Trả về DUY NHẤT JSON đúng schema.
 | 5 | LLM trả lệch điểm hoặc lệch mức độ (`BR-06`) | So sánh `ai.diem !== server.diem \|\| ai.muc_do !== server.mucDo` | Hủy output LLM, fallback `QUY_TAC`, giữ nguyên điểm server |
 | 6 | LLM tự bịa giá tiền / chiết khấu / lãi suất lạ (`BR-08`) | Regex **kèm đơn vị** `\d+([.,]\d+)?\s*(tỷ\|triệu\|đ\|vnd)` và `\d+%` đối chiếu với input *(không bắt nhầm `2PN`, `3PN`, `09:30`)* | Hủy output LLM, fallback mẫu an toàn `QUY_TAC` |
 | 7 | Tin nhắn vượt độ dài hoặc LLM cố hạ cờ khiếu nại (`BR-09`) | Kiểm tra `SMS > 200` / `ZALO, EMAIL > 450`; quét từ khóa khiếu nại/ngừng làm phiền | Fallback `QUY_TAC` nếu vượt ký tự; luôn ép `canNhanVien = true`, `trangThai = "NHAP"`, `canDuyetTruocGui = true` |
+| 8 | Tách hồ sơ từ văn bản bị suy đoán hoặc lộ PII (`US-M5-02` AC4–AC5) | Kiểm tra enum, đối chiếu giá trị với `vanBanTho`, ẩn SĐT/email trong `ghiChuDaLoc` | Ép `null` cho trường không nêu, fallback `trichXuatHoSoTuVanBan`, luôn giữ `canXacNhanTruocLuu = true` |
 
 ---
 
 ## 6. 10 Tình huống Mẫu cho Báo cáo lần 1 (`AI-01` .. `AI-10`)
 
-*(Bộ đầy đủ 20 tình huống có cấu trúc `input` để chạy tự động ở BC2 nằm tại [`ai-eval-set.json`](ai-eval-set.json); kết quả BC2 sẽ ghi vào [`ai-eval-result.md`](ai-eval-result.md).)*
+*(Bộ đầy đủ **`22` tình huống** có cấu trúc `input` để chạy tự động ở BC2 — gồm thêm `AI-21` và `AI-22` cho chức năng tách văn bản — nằm tại [`ai-eval-set.json`](ai-eval-set.json); kết quả BC2 sẽ ghi vào [`ai-eval-result.md`](ai-eval-result.md).)*
 
 | Mã | Nhóm | Truy vết | Input cụ thể | Kết quả mong đợi | Tiêu chí chấm Đạt |
 | --- | --- | --- | --- | --- | --- |
