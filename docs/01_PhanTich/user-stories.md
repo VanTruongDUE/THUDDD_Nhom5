@@ -15,10 +15,21 @@
 - *(Diệu Minh bổ sung `US-M2-02..03`: lọc/tìm kiếm, chuyển trạng thái chăm sóc.)*
 
 ## M3 — Cơ hội bán hàng và lịch hẹn (VT3 – Nguyễn Thị Yến Nhi)
-- **US-M3-01:** Là NVKD, tôi muốn chuyển lead có nhu cầu thành cơ hội bán hàng và đặt lịch hẹn xem nhà để không bỏ lỡ khách (`BR-04`).
-  - AC1: Given lead đang ở `CO_NHU_CAU`, When tạo cơ hội mới, Then lead chuyển `DA_CHUYEN_CO_HOI` và cơ hội ở `TIEP_CAN`.
-  - AC2: Given đặt lịch hẹn trong quá khứ, When bấm lưu, Then báo lỗi không hợp lệ.
-- *(Yến Nhi bổ sung `US-M3-02..03`: cập nhật pipeline cơ hội, quản lý danh sách lịch hẹn.)*
+- **US-M3-01 (Chuyển lead thành cơ hội):** Là nhân viên kinh doanh (`NV_KINH_DOANH`), tôi muốn tạo cơ hội từ lead đã xác nhận có nhu cầu để theo dõi quá trình tư vấn và bán hàng (`REQ-05`, `BR-04`).
+  - **AC1 (Chuyển đổi hợp lệ):** Given có `1` lead ở trạng thái `CO_NHU_CAU`, When nhân viên tạo cơ hội cho lead đó, Then hệ thống tạo `1` cơ hội ở giai đoạn `TIEP_CAN` và chuyển lead sang `DA_CHUYEN_CO_HOI`.
+  - **AC2 (Lead không phù hợp):** Given lead ở trạng thái `KHONG_PHU_HOP`, When nhân viên thử tạo cơ hội từ lead đó, Then cơ hội không được tạo, lead vẫn ở `KHONG_PHU_HOP` và giao diện giải thích rằng lead này không thể chuyển thành cơ hội (`BR-04`).
+
+- **US-M3-02 (Theo dõi tiến độ cơ hội):** Là nhân viên kinh doanh, tôi muốn xem và cập nhật giai đoạn của cơ hội để biết khách đang ở bước nào và việc cần theo dõi tiếp theo (`REQ-05`, `BR-04`).
+  - **AC1 (Cập nhật theo đúng tiến trình):** Given `1` cơ hội ở `TIEP_CAN`, When nhân viên lần lượt cập nhật tiến độ sau khi thống nhất lịch xem nhà, khách đặt cọc và giao dịch hoàn tất, Then cơ hội đi qua `HEN_XEM`, `DAT_COC` và `CHOT_THANH_CONG`; giao diện luôn thể hiện giai đoạn hiện tại.
+  - **AC2 (Không bỏ qua giai đoạn):** Given cơ hội đang ở `TIEP_CAN`, When nhân viên cố chuyển thẳng sang `DAT_COC` mà chưa qua `HEN_XEM`, Then hệ thống không chấp nhận thay đổi, cơ hội vẫn ở `TIEP_CAN` và hiển thị lời giải thích dễ hiểu (`BR-04`).
+  - **AC3 (Phân quyền xem cơ hội):** Given có `2` cơ hội, một cơ hội được giao cho nhân viên đang đăng nhập và một cơ hội ngoài phạm vi của họ, When nhân viên mở danh sách cơ hội, Then họ chỉ xem và cập nhật được cơ hội được giao cho mình; trưởng nhóm chỉ xem và hỗ trợ các cơ hội thuộc đội mình (`BR-02`).
+  - **AC4 (Ghi nhận giao dịch không thành công):** Given khách quyết định không tiếp tục với `1` cơ hội, When nhân viên cập nhật kết quả cơ hội, Then cơ hội được ghi nhận ở giai đoạn `THAT_BAI` để phân biệt với giao dịch đã chốt thành công (`BR-04`).
+
+- **US-M3-03 (Quản lý lịch hẹn):** Là nhân viên kinh doanh, tôi muốn tạo, cập nhật và xem lịch tư vấn/xem nhà gắn với cơ hội để không nhầm lịch của khách (`REQ-06`, `BR-02`).
+  - **AC1 (Tạo lịch hẹn):** Given có `1` cơ hội bán hàng, When nhân viên tạo lịch hẹn vào ngày mai lúc `09:30` và nhập địa điểm, Then lịch hẹn được lưu gắn với đúng cơ hội và hiển thị trong danh sách lịch hẹn cũng như thông tin cơ hội.
+  - **AC2 (Cập nhật lịch hẹn):** Given cơ hội đã có `1` lịch hẹn, When nhân viên đổi thời gian hoặc địa điểm sang thông tin hợp lệ, Then lịch hẹn hiển thị thông tin mới ở cả danh sách lịch hẹn và cơ hội liên quan.
+  - **AC3 (Không nhận lịch trong quá khứ):** Given nhân viên nhập thời gian hẹn là hôm qua lúc `09:30`, When lưu lịch hẹn mới hoặc cập nhật lịch hiện có, Then hệ thống không lưu thay đổi và giải thích rằng thời gian hẹn phải ở tương lai; nếu là lịch đã có, thông tin cũ vẫn được giữ.
+  - **AC4 (Đúng phạm vi người dùng):** Given có `2` lịch hẹn, một lịch gắn với cơ hội của nhân viên đang đăng nhập và một lịch ngoài phạm vi được giao, When nhân viên mở danh sách lịch hẹn, Then họ chỉ xem và cập nhật được lịch thuộc cơ hội được giao cho mình; trưởng nhóm chỉ xem lịch thuộc đội mình (`BR-02`).
 
 ## M4 — Báo cáo KPI nhân viên (VT4 – Nguyễn Thị Huỳnh Như)
 - **US-M4-01:** Là giám đốc/trưởng nhóm, tôi muốn xem báo cáo KPI theo nhân viên và nguồn khách trong khoảng ngày chọn trước để đánh giá hiệu suất đội kinh doanh (`BR-02`, `BR-10`).

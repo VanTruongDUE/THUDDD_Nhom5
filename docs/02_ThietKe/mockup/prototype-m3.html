@@ -1,0 +1,951 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light" />
+  <title>LeadPro — Cơ hội và lịch hẹn</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      color-scheme: light;
+      --mau-chinh: #1565C0;
+      --mau-chinh-dam: #0D47A1;
+      --mau-chinh-nhat: #EBF3FC;
+      --mau-nen: #F7F9FC;
+      --mau-trang: #FFFFFF;
+      --mau-chu: #1F2937;
+      --mau-chu-phu: #526071;
+      --mau-vien: #E5E9F0;
+      --mau-vien-dam: #CFD6E0;
+      --mau-thanh-cong: #2E7D32;
+      --mau-thanh-cong-nhat: #EEF7EE;
+      --mau-canh-bao: #C25900;
+      --mau-canh-bao-nhat: #FFF6EB;
+      --mau-loi: #C62828;
+      --mau-loi-nhat: #FDF0EF;
+      --mau-lanh: #475569;
+      --mau-lanh-nhat: #F1F5F9;
+      --bo-goc: 8px;
+      --bo-goc-nho: 6px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      min-height: 100%;
+      font-family: 'Be Vietnam Pro', 'Inter', 'Segoe UI', system-ui, Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.55;
+      color: var(--mau-chu);
+      background: var(--mau-trang);
+      -webkit-font-smoothing: antialiased;
+    }
+    body { overflow-x: hidden; }
+    button, input, select, textarea { font: inherit; color: inherit; }
+    button, select { cursor: pointer; }
+    button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+      outline: 2px solid var(--mau-chinh);
+      outline-offset: 2px;
+    }
+    button:disabled { cursor: not-allowed; opacity: .58; }
+    .an { display: none !important; }
+    .icon { width: 18px; height: 18px; flex: 0 0 auto; vertical-align: middle; }
+    .num { font-variant-numeric: tabular-nums; }
+
+    .ung-dung { display: grid; grid-template-columns: 232px minmax(0, 1fr); min-height: 100vh; }
+    .sidebar {
+      position: sticky; top: 0; height: 100vh; overflow-y: auto;
+      padding: 20px 14px; display: flex; flex-direction: column; gap: 28px;
+      background: var(--mau-nen); border-right: 1px solid var(--mau-vien);
+    }
+    .brand { display: flex; align-items: center; gap: 10px; padding: 2px 10px; font-size: 17px; font-weight: 700; }
+    .brand-mark {
+      width: 28px; height: 28px; border-radius: 6px; display: grid; place-items: center;
+      background: var(--mau-chinh); color: white; font-size: 13px; font-weight: 700;
+    }
+    .nav-list { display: flex; flex-direction: column; gap: 3px; list-style: none; margin: 0; padding: 0; }
+    .nav-item {
+      min-height: 44px; width: 100%; padding: 0 10px; display: flex; align-items: center; gap: 10px;
+      border: 1px solid transparent; border-radius: var(--bo-goc-nho); background: transparent;
+      color: var(--mau-chu-phu); text-align: left; font-size: 14px; font-weight: 500;
+      transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+    }
+    .nav-item:hover { background: #ECF1F7; color: var(--mau-chu); }
+    .nav-item.active { background: white; color: var(--mau-chinh-dam); border-color: var(--mau-vien); font-weight: 600; }
+    .sidebar-foot { margin-top: auto; padding: 12px 10px 2px; border-top: 1px solid var(--mau-vien); color: var(--mau-chu-phu); font-size: 13px; }
+    .khung-chinh { min-width: 0; display: flex; flex-direction: column; }
+    .topbar {
+      position: sticky; top: 0; z-index: 10; height: 60px; padding: 0 32px;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      border-bottom: 1px solid var(--mau-vien); background: rgba(255,255,255,.96); backdrop-filter: blur(8px);
+    }
+    .duong-dan { display: flex; align-items: center; gap: 8px; color: var(--mau-chu-phu); font-size: 14px; }
+    .duong-dan strong { color: var(--mau-chu); font-weight: 600; }
+    .link-crumb { padding: 4px 0; border: 0; background: transparent; color: var(--mau-chu-phu); font-size: 14px; }
+    .link-crumb:hover { color: var(--mau-chinh-dam); text-decoration: underline; }
+    .topbar-phai { display: flex; align-items: center; gap: 16px; }
+    .nut-tuy-chon {
+      min-height: 40px; padding: 0 12px; display: inline-flex; align-items: center; gap: 7px;
+      border: 1px solid var(--mau-vien-dam); border-radius: var(--bo-goc-nho); background: white;
+      color: var(--mau-chu-phu); font-size: 13px; font-weight: 500;
+    }
+    .nut-tuy-chon:hover, .nut-tuy-chon.mo { border-color: var(--mau-chinh); color: var(--mau-chinh-dam); background: var(--mau-chinh-nhat); }
+    .nguoi-dung { display: flex; align-items: center; gap: 9px; color: var(--mau-chu-phu); font-size: 13px; white-space: nowrap; }
+    .nguoi-dung strong { color: var(--mau-chu); font-weight: 600; }
+    .avatar { width: 32px; height: 32px; display: grid; place-items: center; flex: 0 0 auto; border-radius: 50%; background: #E2E8F0; color: var(--mau-chu); font-size: 12px; font-weight: 700; }
+
+    .ngan-trang-thai { padding: 10px 32px; border-bottom: 1px solid var(--mau-vien); background: var(--mau-nen); }
+    .ngan-trang-thai-inner { max-width: 1200px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+    .ngan-label { font-size: 13px; font-weight: 600; }
+    .chip-btn {
+      min-height: 36px; padding: 0 12px; border: 1px solid var(--mau-vien-dam); border-radius: var(--bo-goc-nho);
+      background: white; color: var(--mau-chu); font-size: 13px; font-weight: 500;
+    }
+    .chip-btn:hover { border-color: var(--mau-chinh); }
+    .chip-btn.dang-chon { border-color: var(--mau-chinh); background: var(--mau-chinh); color: white; }
+    .role-switch { margin-left: auto; display: flex; align-items: center; gap: 8px; color: var(--mau-chu-phu); font-size: 13px; }
+    .role-switch select { min-height: 36px; max-width: 250px; padding: 5px 28px 5px 9px; border: 1px solid var(--mau-vien-dam); border-radius: var(--bo-goc-nho); background: white; font-size: 13px; }
+
+    .noi-dung { width: 100%; max-width: 1320px; margin: 0 auto; padding: 28px 32px 48px; }
+    .dau-trang { margin-bottom: 22px; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 14px; }
+    .dau-trang h1 { margin: 0; font-size: 24px; line-height: 1.25; letter-spacing: -.02em; font-weight: 700; }
+    .mo-ta-trang { max-width: 66ch; margin: 5px 0 0; color: var(--mau-chu-phu); font-size: 14px; }
+    .nut {
+      min-height: 44px; padding: 0 15px; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      border: 1px solid var(--mau-chinh); border-radius: var(--bo-goc-nho); background: var(--mau-chinh);
+      color: white; font-size: 14px; font-weight: 600; transition: background-color 140ms ease, border-color 140ms ease;
+    }
+    .nut:hover:not(:disabled) { border-color: var(--mau-chinh-dam); background: var(--mau-chinh-dam); }
+    .nut-phu { border-color: var(--mau-vien-dam); background: white; color: var(--mau-chu); }
+    .nut-phu:hover:not(:disabled) { border-color: var(--mau-chinh); background: var(--mau-chinh-nhat); color: var(--mau-chinh-dam); }
+    .nut-chu { min-height: 36px; padding: 0 8px; border: 0; background: transparent; color: var(--mau-chinh-dam); font-size: 13px; font-weight: 600; }
+    .nut-chu:hover:not(:disabled) { background: var(--mau-chinh-nhat); }
+    .nut-nguy { border-color: var(--mau-loi); background: white; color: var(--mau-loi); }
+    .nut-nguy:hover:not(:disabled) { background: var(--mau-loi-nhat); }
+    .nut-nho { min-height: 36px; padding: 0 10px; font-size: 13px; }
+
+    .summary-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-bottom: 20px; overflow: hidden; border: 1px solid var(--mau-vien); border-radius: var(--bo-goc); }
+    .stat-btn {
+      min-height: 92px; padding: 14px 18px; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 2px;
+      border: 0; border-right: 1px solid var(--mau-vien); background: white; text-align: left;
+    }
+    .stat-btn:last-child { border-right: 0; }
+    .stat-btn:hover, .stat-btn.active { background: var(--mau-chinh-nhat); }
+    .stat-label { color: var(--mau-chu-phu); font-size: 13px; font-weight: 500; }
+    .stat-val { font-size: 24px; line-height: 1.3; font-weight: 700; }
+    .stat-val.am { color: var(--mau-canh-bao); }
+    .stat-val.ok { color: var(--mau-thanh-cong); }
+
+    .thanh-loc { display: grid; grid-template-columns: minmax(220px, 1fr) minmax(180px, 240px); gap: 10px; margin-bottom: 14px; }
+    .o-tim { position: relative; }
+    .o-tim .icon { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--mau-chu-phu); }
+    .o-input, .o-select, .truong input, .truong select, .truong textarea {
+      width: 100%; min-height: 44px; padding: 9px 12px; border: 1px solid var(--mau-vien-dam);
+      border-radius: var(--bo-goc-nho); background: white; font-size: 14px;
+    }
+    .o-input { padding-left: 40px; }
+    .o-input::placeholder, textarea::placeholder { color: #788596; }
+
+    .board { display: grid; grid-template-columns: repeat(4, minmax(210px, 1fr)); align-items: start; gap: 12px; }
+    .board-col { min-width: 0; padding: 12px; border: 1px solid var(--mau-vien); border-radius: var(--bo-goc); background: var(--mau-nen); }
+    .board-head { min-height: 38px; margin-bottom: 10px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .board-head h2 { margin: 0; font-size: 14px; font-weight: 600; }
+    .board-count { min-width: 26px; height: 26px; display: grid; place-items: center; border-radius: 50%; background: white; color: var(--mau-chu-phu); font-size: 12px; font-weight: 600; }
+    .opp-list { display: flex; flex-direction: column; gap: 9px; }
+    .opp-card {
+      width: 100%; padding: 13px; border: 1px solid var(--mau-vien); border-radius: var(--bo-goc);
+      background: white; text-align: left; transition: border-color 140ms ease, box-shadow 140ms ease, transform 140ms ease;
+    }
+    .opp-card:hover { border-color: #A9C7E8; box-shadow: 0 3px 10px rgba(31,41,55,.06); transform: translateY(-1px); }
+    .opp-card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+    .opp-card strong { display: block; font-size: 14px; line-height: 1.4; }
+    .opp-card-sub { display: block; margin-top: 3px; color: var(--mau-chu-phu); font-size: 13px; }
+    .opp-value { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 12px; padding-top: 9px; border-top: 1px solid #EEF0F4; font-size: 13px; }
+    .opp-value span:first-child { color: var(--mau-chu-phu); }
+    .opp-value strong { font-size: 13px; font-weight: 600; white-space: nowrap; }
+    .opp-card-foot { margin-top: 8px; display: flex; align-items: center; gap: 7px; color: var(--mau-chu-phu); font-size: 12px; }
+    .cham { width: 7px; height: 7px; flex: 0 0 auto; border-radius: 50%; background: var(--mau-chinh); }
+    .stage-dot-TIEP_CAN { background: #64748B; }
+    .stage-dot-HEN_XEM { background: var(--mau-chinh); }
+    .stage-dot-DAT_COC { background: var(--mau-canh-bao); }
+    .stage-dot-CHOT_THANH_CONG { background: var(--mau-thanh-cong); }
+    .stage-dot-THAT_BAI { background: var(--mau-loi); }
+    .stage-tag { padding: 3px 7px; border-radius: 999px; background: var(--mau-chinh-nhat); color: var(--mau-chinh-dam); font-size: 11px; font-weight: 600; white-space: nowrap; }
+    .stage-tag-TIEP_CAN { background: var(--mau-lanh-nhat); color: var(--mau-lanh); }
+    .stage-tag-HEN_XEM { background: var(--mau-chinh-nhat); color: var(--mau-chinh-dam); }
+    .stage-tag-DAT_COC { background: var(--mau-canh-bao-nhat); color: var(--mau-canh-bao); }
+    .stage-tag-CHOT_THANH_CONG { background: var(--mau-thanh-cong-nhat); color: var(--mau-thanh-cong); }
+    .stage-tag-THAT_BAI { background: var(--mau-loi-nhat); color: var(--mau-loi); }
+    .failed-section { margin-top: 16px; border: 1px solid var(--mau-vien); border-radius: var(--bo-goc); background: white; }
+    .failed-section summary { padding: 13px 16px; color: var(--mau-chu-phu); font-size: 14px; font-weight: 600; cursor: pointer; }
+    .failed-list { padding: 0 16px 12px; display: flex; flex-wrap: wrap; gap: 8px; }
+    .failed-item { display: inline-flex; align-items: center; gap: 7px; padding: 7px 10px; border: 1px solid var(--mau-vien); border-radius: var(--bo-goc-nho); font-size: 13px; }
+
+    .back-btn { margin: 0 0 18px; padding: 4px 0; display: inline-flex; align-items: center; gap: 7px; border: 0; background: transparent; color: var(--mau-chu-phu); font-size: 14px; }
+    .back-btn:hover { color: var(--mau-chinh-dam); }
+    .detail-grid { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(280px, .8fr); align-items: start; gap: 18px; }
+    .the { padding: 20px; border: 1px solid var(--mau-vien); border-radius: var(--bo-goc); background: white; }
+    .the + .the { margin-top: 14px; }
+    .the-title { margin: 0; font-size: 16px; font-weight: 600; }
+    .the-subtitle { margin: 4px 0 0; color: var(--mau-chu-phu); font-size: 13px; }
+    .detail-title-row { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 14px; }
+    .detail-title-row h1 { margin: 0; font-size: 22px; line-height: 1.3; }
+    .detail-meta { margin-top: 5px; color: var(--mau-chu-phu); font-size: 14px; }
+    .detail-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .info-grid { margin: 18px 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 15px 22px; }
+    .info-grid div { min-width: 0; }
+    .info-grid dt { color: var(--mau-chu-phu); font-size: 12px; }
+    .info-grid dd { margin: 3px 0 0; font-size: 14px; font-weight: 500; overflow-wrap: anywhere; }
+    .pipeline-track { margin: 20px 0 18px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 7px; }
+    .pipeline-step { min-width: 0; padding-top: 10px; border-top: 3px solid var(--mau-vien); color: var(--mau-chu-phu); font-size: 12px; line-height: 1.4; }
+    .pipeline-step.done { border-color: var(--mau-thanh-cong); color: var(--mau-chu); }
+    .pipeline-step.current { border-color: var(--mau-chinh); color: var(--mau-chinh-dam); font-weight: 600; }
+    .pipeline-step.failed { border-color: var(--mau-loi); color: var(--mau-loi); }
+    .detail-section-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+    .appointment-list { margin-top: 14px; display: flex; flex-direction: column; gap: 9px; }
+    .appointment-row { padding: 12px; display: grid; grid-template-columns: 72px minmax(0, 1fr) auto; align-items: center; gap: 12px; border: 1px solid var(--mau-vien); border-radius: var(--bo-goc-nho); }
+    .appointment-date { color: var(--mau-chinh-dam); font-size: 13px; font-weight: 600; }
+    .appointment-date strong { display: block; font-size: 17px; }
+    .appointment-info strong { display: block; font-size: 13px; }
+    .appointment-info span { display: block; color: var(--mau-chu-phu); font-size: 12px; }
+    .empty-inline { padding: 14px; border: 1px dashed var(--mau-vien-dam); border-radius: var(--bo-goc); color: var(--mau-chu-phu); font-size: 13px; }
+
+    .agenda-summary { margin-bottom: 14px; color: var(--mau-chu-phu); font-size: 14px; }
+    .agenda-group { margin-top: 18px; }
+    .agenda-group h2 { margin: 0 0 9px; font-size: 15px; font-weight: 600; }
+    .agenda-table-wrap { overflow-x: auto; border: 1px solid var(--mau-vien); border-radius: var(--bo-goc); background: white; }
+    .agenda-table { width: 100%; border-collapse: collapse; text-align: left; }
+    .agenda-table th { padding: 11px 14px; background: var(--mau-nen); color: var(--mau-chu-phu); font-size: 12px; font-weight: 600; white-space: nowrap; }
+    .agenda-table td { padding: 12px 14px; border-top: 1px solid var(--mau-vien); font-size: 13px; vertical-align: middle; }
+    .agenda-table td strong { display: block; font-weight: 600; }
+    .table-sub { color: var(--mau-chu-phu); font-size: 12px; }
+    .state-panel { max-width: 620px; margin: 34px auto; padding: 28px; border: 1px solid var(--mau-vien); border-radius: var(--bo-goc); text-align: center; }
+    .state-panel .icon-state { width: 42px; height: 42px; margin: 0 auto 12px; display: grid; place-items: center; border-radius: 50%; background: var(--mau-chinh-nhat); color: var(--mau-chinh-dam); }
+    .state-panel.error .icon-state { background: var(--mau-loi-nhat); color: var(--mau-loi); }
+    .state-panel h2 { margin: 0; font-size: 17px; }
+    .state-panel p { margin: 6px 0 16px; color: var(--mau-chu-phu); font-size: 14px; }
+    .spinner { width: 28px; height: 28px; margin: 0 auto 14px; border: 3px solid var(--mau-vien); border-top-color: var(--mau-chinh); border-radius: 50%; animation: quay .8s linear infinite; }
+    @keyframes quay { to { transform: rotate(360deg); } }
+    .skeleton { height: 90px; margin-top: 10px; border-radius: var(--bo-goc); background: linear-gradient(90deg,#F0F3F7 25%,#E7ECF2 40%,#F0F3F7 65%); background-size: 300% 100%; animation: shimmer 1.2s ease-in-out infinite; }
+    @keyframes shimmer { to { background-position-x: -150%; } }
+    .bao-loi { padding: 12px 14px; border: 1px solid #F3C8C4; border-radius: var(--bo-goc); background: var(--mau-loi-nhat); color: #8F1D18; font-size: 14px; }
+    .loi-truong { min-height: 20px; margin-top: 5px; color: var(--mau-loi); font-size: 12px; }
+    .bao-canh-bao { padding: 11px 13px; border: 1px solid #F1D2A8; border-radius: var(--bo-goc); background: var(--mau-canh-bao-nhat); color: #7A3A00; font-size: 13px; }
+    .toast {
+      position: fixed; right: 22px; bottom: 22px; z-index: 50; max-width: min(420px, calc(100vw - 32px));
+      padding: 12px 16px; border: 1px solid #B8D9BA; border-radius: var(--bo-goc);
+      background: var(--mau-thanh-cong-nhat); color: #1E5B23; box-shadow: 0 8px 24px rgba(31,41,55,.12);
+      font-size: 14px; opacity: 0; pointer-events: none; transform: translateY(8px); transition: opacity 160ms ease, transform 160ms ease;
+    }
+    .toast.hien { opacity: 1; transform: translateY(0); }
+    .toast.error { border-color: #F3C8C4; background: var(--mau-loi-nhat); color: #8F1D18; }
+
+    .modal-nen { position: fixed; inset: 0; z-index: 40; padding: 20px; display: grid; place-items: center; background: rgba(15,23,42,.45); }
+    .modal { width: min(560px, 100%); max-height: min(90vh, 820px); overflow-y: auto; padding: 22px; border-radius: 10px; background: white; box-shadow: 0 18px 60px rgba(15,23,42,.25); }
+    .modal-head { margin-bottom: 18px; display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+    .modal-head h2 { margin: 0; font-size: 18px; }
+    .modal-head p { margin: 4px 0 0; color: var(--mau-chu-phu); font-size: 13px; }
+    .close-btn { width: 36px; height: 36px; display: grid; place-items: center; border: 1px solid var(--mau-vien); border-radius: var(--bo-goc-nho); background: white; color: var(--mau-chu-phu); }
+    .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px; }
+    .truong { min-width: 0; margin-bottom: 13px; }
+    .truong label { display: block; margin-bottom: 5px; font-size: 13px; font-weight: 600; }
+    .truong textarea { min-height: 84px; resize: vertical; }
+    .truong-hint { margin-top: 5px; color: var(--mau-chu-phu); font-size: 12px; }
+    .modal-actions { margin-top: 18px; display: flex; justify-content: flex-end; gap: 8px; }
+    .modal-error { margin-top: 8px; }
+
+    @media (max-width: 1100px) {
+      .board { grid-template-columns: repeat(2, minmax(220px, 1fr)); }
+      .detail-grid { grid-template-columns: minmax(0, 1fr); }
+    }
+    @media (max-width: 760px) {
+      .ung-dung { grid-template-columns: 1fr; }
+      .sidebar { position: static; height: auto; padding: 12px 14px; gap: 12px; border-right: 0; border-bottom: 1px solid var(--mau-vien); }
+      .nav-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .sidebar-foot { display: none; }
+      .topbar { height: auto; min-height: 58px; padding: 9px 16px; }
+      .nguoi-dung { display: none; }
+      .topbar-phai { gap: 0; }
+      .nut-tuy-chon { min-height: 38px; }
+      .ngan-trang-thai { padding: 10px 16px; }
+      .noi-dung { padding: 22px 16px 36px; }
+      .dau-trang h1 { font-size: 21px; }
+      .summary-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .stat-btn:nth-child(2) { border-right: 0; }
+      .stat-btn:nth-child(n+3) { border-top: 1px solid var(--mau-vien); }
+      .thanh-loc { grid-template-columns: 1fr; }
+      .board { grid-template-columns: 1fr; }
+      .board-col { padding: 10px; }
+      .appointment-row { grid-template-columns: 60px minmax(0, 1fr); }
+      .appointment-row > button { grid-column: 2; justify-self: start; }
+      .pipeline-track { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 12px; }
+      .info-grid { gap: 12px; }
+    }
+    @media (max-width: 460px) {
+      .nav-item { padding: 0 8px; font-size: 13px; }
+      .dau-trang { align-items: stretch; }
+      .dau-trang > .nut { width: 100%; }
+      .detail-title-row { flex-direction: column; }
+      .detail-actions { width: 100%; }
+      .detail-actions .nut { flex: 1 1 auto; }
+      .the { padding: 15px; }
+      .form-grid { grid-template-columns: 1fr; gap: 0; }
+      .modal { padding: 18px; }
+      .modal-actions { flex-direction: column-reverse; }
+      .modal-actions .nut { width: 100%; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="ung-dung">
+    <aside class="sidebar" aria-label="Điều hướng LeadPro">
+      <div class="brand"><span class="brand-mark" aria-hidden="true">L</span>LeadPro</div>
+      <nav aria-label="Các phân hệ">
+        <ul class="nav-list">
+          <li><button type="button" class="nav-item active" id="nav-opps" aria-current="page">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M7 14h3M7 17h6"/></svg>
+            Cơ hội bán hàng
+          </button></li>
+          <li><button type="button" class="nav-item" id="nav-appointments">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M8 14h.01M12 14h.01M16 14h.01M8 17h.01M12 17h.01"/></svg>
+            Lịch hẹn
+          </button></li>
+        </ul>
+      </nav>
+      <div class="sidebar-foot">Bản mẫu tương tác với dữ liệu minh họa, không chứa hồ sơ khách hàng thật.</div>
+    </aside>
+
+    <div class="khung-chinh">
+      <header class="topbar">
+        <div class="duong-dan" id="breadcrumb"><strong>Cơ hội bán hàng</strong></div>
+        <div class="topbar-phai">
+          <button type="button" class="nut-tuy-chon" id="btn-toggle-drawer" aria-expanded="false" aria-controls="state-drawer">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg>
+            Xem thử trạng thái
+          </button>
+          <div class="nguoi-dung"><span class="avatar" aria-hidden="true">YN</span><span><strong>Nguyễn Thị Yến Nhi</strong>, <span id="current-role-label">Nhân viên kinh doanh · Đội 1</span></span></div>
+        </div>
+      </header>
+
+      <div class="ngan-trang-thai an" id="state-drawer" role="region" aria-label="Tùy chọn trạng thái prototype">
+        <div class="ngan-trang-thai-inner">
+          <span class="ngan-label">Trạng thái màn hình:</span>
+          <button type="button" class="chip-btn dang-chon" data-state="auto">Mặc định</button>
+          <button type="button" class="chip-btn" data-state="loading">Đang tải</button>
+          <button type="button" class="chip-btn" data-state="empty">Chưa có dữ liệu</button>
+          <button type="button" class="chip-btn" data-state="error403">Không có quyền</button>
+          <label class="role-switch" for="role-mode">Mô phỏng quyền:
+            <select id="role-mode" aria-label="Chọn vai trò mô phỏng">
+              <option value="NV_KINH_DOANH">Nhân viên kinh doanh · cá nhân</option>
+              <option value="TRUONG_NHOM">Trưởng nhóm · Đội 1</option>
+            </select>
+          </label>
+        </div>
+      </div>
+
+      <main class="noi-dung" id="main-content"></main>
+    </div>
+  </div>
+
+  <div class="modal-nen an" id="opportunity-modal" role="dialog" aria-modal="true" aria-labelledby="opportunity-modal-title">
+    <form class="modal" id="opportunity-form" novalidate>
+      <div class="modal-head">
+        <div><h2 id="opportunity-modal-title">Tạo cơ hội bán hàng</h2><p>Chọn lead đã xác nhận có nhu cầu để bắt đầu theo dõi giao dịch.</p></div>
+        <button type="button" class="close-btn" data-close aria-label="Đóng hộp thoại">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="truong">
+        <label for="lead-select">Khách hàng tiềm năng</label>
+        <select id="lead-select" required></select>
+        <div class="truong-hint" id="lead-hint"></div>
+      </div>
+      <div class="truong">
+        <label for="project-name">Dự án / sản phẩm quan tâm</label>
+        <input id="project-name" required maxlength="100" placeholder="Ví dụ: Căn hộ ven sông — Hải Châu" />
+      </div>
+      <div class="form-grid">
+        <div class="truong">
+          <label for="expected-value">Giá trị dự kiến (tỷ đồng)</label>
+          <input id="expected-value" type="number" min="0.1" step="0.1" required value="2.5" />
+        </div>
+        <div class="truong">
+          <label for="expected-close">Ngày chốt dự kiến</label>
+          <input id="expected-close" type="date" />
+        </div>
+      </div>
+      <div class="bao-loi modal-error an" id="opportunity-error" role="alert"></div>
+      <div class="modal-actions">
+        <button type="button" class="nut nut-phu" data-close>Hủy</button>
+        <button type="submit" class="nut">Tạo cơ hội</button>
+      </div>
+    </form>
+  </div>
+
+  <div class="modal-nen an" id="stage-modal" role="dialog" aria-modal="true" aria-labelledby="stage-modal-title">
+    <form class="modal" id="stage-form" novalidate>
+      <div class="modal-head">
+        <div><h2 id="stage-modal-title">Cập nhật giai đoạn</h2><p id="stage-modal-sub"></p></div>
+        <button type="button" class="close-btn" data-close aria-label="Đóng hộp thoại">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="truong">
+        <label for="stage-select">Giai đoạn mới</label>
+        <select id="stage-select"></select>
+        <div class="truong-hint">Cơ hội thường đi theo thứ tự: Tiếp cận → Hẹn xem → Đặt cọc → Chốt thành công. Có thể ghi nhận giao dịch không thành công.</div>
+      </div>
+      <div class="bao-loi modal-error an" id="stage-error" role="alert"></div>
+      <div class="modal-actions">
+        <button type="button" class="nut nut-phu" data-close>Hủy</button>
+        <button type="submit" class="nut">Lưu giai đoạn</button>
+      </div>
+    </form>
+  </div>
+
+  <div class="modal-nen an" id="appointment-modal" role="dialog" aria-modal="true" aria-labelledby="appointment-modal-title">
+    <form class="modal" id="appointment-form" novalidate>
+      <div class="modal-head">
+        <div><h2 id="appointment-modal-title">Tạo lịch hẹn</h2><p id="appointment-modal-sub">Lịch hẹn tư vấn hoặc xem nhà gắn với một cơ hội.</p></div>
+        <button type="button" class="close-btn" data-close aria-label="Đóng hộp thoại">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="truong">
+        <label for="appointment-opportunity">Cơ hội bán hàng</label>
+        <select id="appointment-opportunity" required></select>
+      </div>
+      <div class="form-grid">
+        <div class="truong">
+          <label for="appointment-time">Thời gian hẹn</label>
+          <input id="appointment-time" type="datetime-local" required />
+        </div>
+        <div class="truong">
+          <label for="appointment-place">Địa điểm</label>
+          <input id="appointment-place" maxlength="120" required placeholder="Ví dụ: Nhà mẫu dự án" />
+        </div>
+      </div>
+      <div class="truong">
+        <label for="appointment-note">Ghi chú</label>
+        <textarea id="appointment-note" maxlength="300" placeholder="Nội dung cần chuẩn bị hoặc lưu ý"></textarea>
+      </div>
+      <div class="bao-loi modal-error an" id="appointment-error" role="alert"></div>
+      <div class="modal-actions">
+        <button type="button" class="nut nut-phu" data-close>Hủy</button>
+        <button type="submit" class="nut" id="appointment-submit">Lưu lịch hẹn</button>
+      </div>
+    </form>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (() => {
+      const STAGES = [
+        { id: 'TIEP_CAN', label: 'Tiếp cận' },
+        { id: 'HEN_XEM', label: 'Hẹn xem' },
+        { id: 'DAT_COC', label: 'Đặt cọc' },
+        { id: 'CHOT_THANH_CONG', label: 'Chốt thành công' },
+        { id: 'THAT_BAI', label: 'Thất bại' },
+      ];
+      const ACTIVE_STAGES = STAGES.slice(0, 4);
+      const STAGE_INDEX = Object.fromEntries(ACTIVE_STAGES.map((stage, index) => [stage.id, index]));
+      const STAGE_LABEL = Object.fromEntries(STAGES.map((stage) => [stage.id, stage.label]));
+      const pad = (value) => String(value).padStart(2, '0');
+      const addDays = (amount) => {
+        const date = new Date();
+        date.setDate(date.getDate() + amount);
+        return date;
+      };
+      const dateAt = (days, hour, minute) => {
+        const date = addDays(days);
+        date.setHours(hour, minute, 0, 0);
+        return date.toISOString();
+      };
+      const toLocalValue = (iso) => {
+        const date = new Date(iso);
+        return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}T${pad(date.getHours())}:${pad(date.getMinutes())}`;
+      };
+      const formatDate = (iso) => new Intl.DateTimeFormat('vi-VN', { day: '2-digit', month: '2-digit', year: 'numeric' }).format(new Date(iso));
+      const formatTime = (iso) => new Intl.DateTimeFormat('vi-VN', { hour: '2-digit', minute: '2-digit' }).format(new Date(iso));
+      const formatMoney = (value) => `${Number(value).toLocaleString('vi-VN', { maximumFractionDigits: 1 })} tỷ`;
+      const esc = (value) => String(value ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+      const data = {
+        leads: [
+          { id: 'lead-available-1', name: 'Trần Khánh An', state: 'CO_NHU_CAU', area: 'Hải Châu', owner: 'Nguyễn Thị Yến Nhi' },
+          { id: 'lead-available-2', name: 'Lê Minh Tân', state: 'KHONG_PHU_HOP', area: 'Sơn Trà', owner: 'Nguyễn Thị Yến Nhi' },
+        ],
+        opportunities: [
+          { id: 'OP-2401', lead: 'Nguyễn Minh Anh', project: 'Căn hộ ven sông — Hải Châu', value: 3.2, stage: 'HEN_XEM', closeDate: dateAt(20, 12, 0), owner: 'Nguyễn Thị Yến Nhi', team: 'Đội 1', note: 'Khách muốn xem căn 2 phòng ngủ.' },
+          { id: 'OP-2402', lead: 'Lê Quốc Đạt', project: 'Nhà phố — Sơn Trà', value: 2.6, stage: 'TIEP_CAN', closeDate: dateAt(35, 12, 0), owner: 'Nguyễn Thị Yến Nhi', team: 'Đội 1', note: 'Đang trao đổi nhu cầu và ngân sách.' },
+          { id: 'OP-2403', lead: 'Nguyễn Văn Tuấn', project: 'Căn hộ — Ngũ Hành Sơn', value: 1.9, stage: 'DAT_COC', closeDate: dateAt(8, 12, 0), owner: 'Nguyễn Thị Yến Nhi', team: 'Đội 1', note: 'Đã thống nhất căn hộ phù hợp.' },
+          { id: 'OP-2404', lead: 'Phạm Minh Khoa', project: 'Căn hộ — Hải Châu', value: 3.0, stage: 'TIEP_CAN', closeDate: dateAt(45, 12, 0), owner: 'Nguyễn Thị Yến Nhi', team: 'Đội 1', note: 'Cần xác nhận thời gian mua.' },
+          { id: 'OP-2405', lead: 'Trần Thu Thảo', project: 'Nhà phố — Liên Chiểu', value: 2.2, stage: 'CHOT_THANH_CONG', closeDate: dateAt(-1, 12, 0), owner: 'Nguyễn Thị Yến Nhi', team: 'Đội 1', note: 'Giao dịch đã hoàn tất.' },
+          { id: 'OP-2406', lead: 'Hoàng Mỹ Linh', project: 'Căn hộ — Sơn Trà', value: 2.8, stage: 'THAT_BAI', closeDate: dateAt(-4, 12, 0), owner: 'Nguyễn Diệu Minh', team: 'Đội 1', note: 'Khách tạm dừng kế hoạch mua.' },
+          { id: 'OP-2407', lead: 'Đặng Hải Nam', project: 'Căn hộ — Ngũ Hành Sơn', value: 2.4, stage: 'HEN_XEM', closeDate: dateAt(18, 12, 0), owner: 'Trần Thị Mai', team: 'Đội 1', note: 'Dữ liệu mẫu ngoài phạm vi nhân viên đang đăng nhập.' },
+        ],
+        appointments: [
+          { id: 'AP-501', opportunityId: 'OP-2401', time: dateAt(1, 9, 30), place: 'Nhà mẫu dự án — Hải Châu', note: 'Xem căn hộ 2 phòng ngủ.' },
+          { id: 'AP-502', opportunityId: 'OP-2402', time: dateAt(3, 14, 0), place: 'Văn phòng giao dịch', note: 'Tư vấn phương án thanh toán.' },
+          { id: 'AP-503', opportunityId: 'OP-2403', time: dateAt(5, 10, 0), place: 'Quán cà phê gần dự án', note: 'Trao đổi hồ sơ đặt cọc.' },
+          { id: 'AP-504', opportunityId: 'OP-2407', time: dateAt(2, 15, 0), place: 'Nhà mẫu dự án — Sơn Trà', note: 'Lịch mẫu ngoài phạm vi nhân viên đang đăng nhập.' },
+        ],
+      };
+      const state = { view: 'opportunities', selectedId: null, role: 'NV_KINH_DOANH', override: 'auto', search: '', stageFilter: 'ALL', dialog: null, editAppointmentId: null, toastTimer: null };
+      const $ = (id) => document.getElementById(id);
+      const main = $('main-content');
+
+      function toast(message, isError = false) {
+        const node = $('toast');
+        node.textContent = message;
+        node.className = `toast hien${isError ? ' error' : ''}`;
+        clearTimeout(state.toastTimer);
+        state.toastTimer = setTimeout(() => node.classList.remove('hien'), 3200);
+      }
+
+      function opportunity(id) { return data.opportunities.find((item) => item.id === id); }
+      function appointmentOpportunity(item) { return opportunity(item.opportunityId); }
+      function visibleOpportunities() {
+        return data.opportunities.filter((item) => state.role === 'TRUONG_NHOM'
+          ? item.team === 'Đội 1'
+          : item.owner === 'Nguyễn Thị Yến Nhi');
+      }
+      function visibleAppointments() {
+        const visibleIds = new Set(visibleOpportunities().map((item) => item.id));
+        return data.appointments.filter((item) => visibleIds.has(item.opportunityId));
+      }
+      function setView(view) {
+        state.view = view;
+        state.selectedId = null;
+        state.override = 'auto';
+        state.search = '';
+        state.stageFilter = 'ALL';
+        syncStateChips();
+        updateNav();
+        render();
+      }
+      function updateNav() {
+        $('nav-opps').classList.toggle('active', state.view !== 'appointments');
+        $('nav-appointments').classList.toggle('active', state.view === 'appointments');
+        $('nav-opps').setAttribute('aria-current', state.view !== 'appointments' ? 'page' : 'false');
+        $('nav-appointments').setAttribute('aria-current', state.view === 'appointments' ? 'page' : 'false');
+      }
+      function updateBreadcrumb() {
+        const crumb = $('breadcrumb');
+        if (state.view === 'detail') {
+          const item = opportunity(state.selectedId);
+          crumb.innerHTML = `<button class="link-crumb" type="button" data-back> Cơ hội bán hàng </button><span aria-hidden="true">/</span><strong>${esc(item?.id || 'Chi tiết cơ hội')}</strong>`;
+          crumb.querySelector('[data-back]').addEventListener('click', () => { state.view = 'opportunities'; state.selectedId = null; render(); });
+        } else {
+          crumb.innerHTML = `<strong>${state.view === 'appointments' ? 'Lịch hẹn' : 'Cơ hội bán hàng'}</strong>`;
+        }
+      }
+      function stageTag(stage) {
+        return `<span class="stage-tag stage-tag-${stage}">${esc(STAGE_LABEL[stage] || stage)}</span>`;
+      }
+      function renderStateOverride() {
+        if (state.override === 'loading') {
+          return `<div class="state-panel" aria-live="polite"><div class="spinner" aria-hidden="true"></div><h2>Đang tải dữ liệu...</h2><p>Đang lấy danh sách cơ hội và lịch hẹn.</p><div class="skeleton"></div><div class="skeleton"></div></div>`;
+        }
+        if (state.override === 'empty') {
+          const isAgenda = state.view === 'appointments';
+          return `<div class="state-panel"><div class="icon-state" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M12 14v4M10 16h4"/></svg></div><h2>${isAgenda ? 'Chưa có lịch hẹn nào' : 'Chưa có cơ hội nào'}</h2><p>${isAgenda ? 'Tạo lịch tư vấn hoặc xem nhà để bắt đầu theo dõi.' : 'Tạo cơ hội từ một khách đã xác nhận có nhu cầu.'}</p><button type="button" class="nut" data-empty-create>${isAgenda ? 'Tạo lịch hẹn' : 'Tạo cơ hội'}</button></div>`;
+        }
+        if (state.override === 'error403') {
+          return `<div class="state-panel error"><div class="icon-state" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/></svg></div><h2>Không có quyền xem dữ liệu này</h2><p>Bạn chỉ xem và thao tác trên cơ hội, lịch hẹn thuộc phạm vi được giao. Hãy quay lại danh sách hoặc liên hệ trưởng nhóm nếu cần hỗ trợ.</p><button type="button" class="nut nut-phu" data-state="auto">Quay về trạng thái mặc định</button></div>`;
+        }
+        return '';
+      }
+      function renderOpportunities() {
+        const matchesSearch = (item) => `${item.lead} ${item.project} ${item.id}`.toLocaleLowerCase('vi').includes(state.search.toLocaleLowerCase('vi'));
+        const items = visibleOpportunities().filter((item) => matchesSearch(item) && (state.stageFilter === 'ALL' || item.stage === state.stageFilter));
+        const active = visibleOpportunities().filter((item) => ['TIEP_CAN', 'HEN_XEM', 'DAT_COC'].includes(item.stage));
+        const stats = [
+          { label: 'Cơ hội đang theo dõi', value: active.length, stage: 'ALL' },
+          { label: 'Đang hẹn xem', value: active.filter((item) => item.stage === 'HEN_XEM').length, stage: 'HEN_XEM' },
+          { label: 'Đã đặt cọc', value: active.filter((item) => item.stage === 'DAT_COC').length, stage: 'DAT_COC' },
+          { label: 'Đã chốt thành công', value: visibleOpportunities().filter((item) => item.stage === 'CHOT_THANH_CONG').length, stage: 'CHOT_THANH_CONG' },
+        ];
+        const columns = ACTIVE_STAGES.map((stage) => {
+          const columnItems = items.filter((item) => item.stage === stage.id);
+          return `<section class="board-col" aria-labelledby="column-${stage.id}">
+            <div class="board-head"><h2 id="column-${stage.id}">${esc(stage.label)}</h2><span class="board-count">${columnItems.length}</span></div>
+            <div class="opp-list">${columnItems.length ? columnItems.map((item) => `
+              <button type="button" class="opp-card" data-open-opportunity="${esc(item.id)}" aria-label="Mở cơ hội ${esc(item.lead)}">
+                <span class="opp-card-head"><span><strong>${esc(item.lead)}</strong><span class="opp-card-sub">${esc(item.project)}</span></span>${stageTag(item.stage)}</span>
+                <span class="opp-value"><span>Giá trị dự kiến</span><strong>${esc(formatMoney(item.value))}</strong></span>
+                <span class="opp-card-foot"><span class="cham stage-dot-${item.stage}" aria-hidden="true"></span> Dự kiến chốt ${esc(formatDate(item.closeDate))}</span>
+              </button>`).join('') : '<div class="empty-inline">Chưa có cơ hội ở giai đoạn này.</div>'}</div>
+          </section>`;
+        }).join('');
+        const failed = visibleOpportunities().filter((item) => item.stage === 'THAT_BAI' && matchesSearch(item));
+        const failedSection = state.stageFilter === 'ALL' || state.stageFilter === 'THAT_BAI'
+          ? `<details class="failed-section" ${state.stageFilter === 'THAT_BAI' ? 'open' : ''}><summary>Giao dịch không thành công (${failed.length})</summary><div class="failed-list">${failed.length ? failed.map((item) => `<button type="button" class="failed-item" data-open-opportunity="${esc(item.id)}">${stageTag(item.stage)} ${esc(item.lead)} · ${esc(item.project)}</button>`).join('') : '<span class="table-sub">Chưa có cơ hội được ghi nhận thất bại.</span>'}</div></details>`
+          : '';
+        return `<div class="dau-trang">
+          <div><h1>Cơ hội bán hàng</h1><p class="mo-ta-trang">Theo dõi tiến độ từ lúc tiếp cận đến khi chốt giao dịch hoặc ghi nhận kết quả không thành công.</p></div>
+          <button type="button" class="nut" id="btn-create-opportunity"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Tạo cơ hội</button>
+        </div>
+        <section class="summary-strip" aria-label="Tóm tắt cơ hội">${stats.map((item) => `<button type="button" class="stat-btn ${state.stageFilter === item.stage ? 'active' : ''}" data-filter-stage="${item.stage}" aria-pressed="${state.stageFilter === item.stage}"><span class="stat-label">${esc(item.label)}</span><span class="stat-val num">${item.value}</span></button>`).join('')}</section>
+        <div class="thanh-loc">
+          <div class="o-tim"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input class="o-input" id="opp-search" type="search" value="${esc(state.search)}" placeholder="Tìm khách hàng, dự án hoặc mã cơ hội..." aria-label="Tìm cơ hội" /></div>
+          <select class="o-select" id="stage-filter" aria-label="Lọc theo giai đoạn">
+            <option value="ALL" ${state.stageFilter === 'ALL' ? 'selected' : ''}>Tất cả giai đoạn</option>
+            ${STAGES.map((stage) => `<option value="${stage.id}" ${state.stageFilter === stage.id ? 'selected' : ''}>${esc(stage.label)}</option>`).join('')}
+          </select>
+        </div>
+        ${state.stageFilter === 'THAT_BAI' ? '' : `<div class="board" aria-label="Pipeline cơ hội">${columns}</div>`}
+        ${failedSection}`;
+      }
+      function renderAppointments() {
+        const items = visibleAppointments().slice().sort((a, b) => new Date(a.time) - new Date(b.time)).filter((item) => {
+          const opp = appointmentOpportunity(item);
+          return `${opp?.lead || ''} ${opp?.project || ''} ${item.place}`.toLocaleLowerCase('vi').includes(state.search.toLocaleLowerCase('vi'));
+        });
+        const now = new Date();
+        const future = items.filter((item) => new Date(item.time) >= now);
+        const past = items.filter((item) => new Date(item.time) < now);
+        const row = (item) => {
+          const opp = appointmentOpportunity(item);
+          return `<tr>
+            <td class="num"><strong>${esc(formatDate(item.time))}</strong><span class="table-sub">${esc(formatTime(item.time))}</span></td>
+            <td><strong>${esc(opp?.lead || 'Không rõ khách hàng')}</strong><span class="table-sub">${esc(opp?.id || '')} · ${esc(opp?.project || '')}</span></td>
+            <td>${esc(item.place)}${item.note ? `<span class="table-sub">${esc(item.note)}</span>` : ''}</td>
+            <td>${stageTag(opp?.stage || 'TIEP_CAN')}</td>
+            <td><button type="button" class="nut nut-phu nut-nho" data-edit-appointment="${esc(item.id)}">Sửa lịch</button></td>
+          </tr>`;
+        };
+        const table = (rows) => rows.length ? `<div class="agenda-table-wrap"><table class="agenda-table"><thead><tr><th>Thời gian</th><th>Khách hàng / cơ hội</th><th>Địa điểm / ghi chú</th><th>Giai đoạn</th><th>Thao tác</th></tr></thead><tbody>${rows.map(row).join('')}</tbody></table></div>` : '<div class="empty-inline">Không có lịch hẹn trong mục này.</div>';
+        return `<div class="dau-trang">
+          <div><h1>Lịch hẹn</h1><p class="mo-ta-trang">Các buổi tư vấn và xem nhà được gắn với cơ hội bán hàng để bạn tiện theo dõi.</p></div>
+          <button type="button" class="nut" id="btn-create-appointment"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Tạo lịch hẹn</button>
+        </div>
+        <p class="agenda-summary">Hiển thị <strong>${items.length}</strong> lịch hẹn trong phạm vi bạn được giao.</p>
+        <div class="thanh-loc"><div class="o-tim"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input class="o-input" id="appointment-search" type="search" value="${esc(state.search)}" placeholder="Tìm khách hàng, dự án hoặc địa điểm..." aria-label="Tìm lịch hẹn" /></div></div>
+        <section class="agenda-group"><h2>Sắp tới (${future.length})</h2>${table(future)}</section>
+        <section class="agenda-group"><h2>Đã qua (${past.length})</h2>${table(past)}</section>`;
+      }
+      function renderDetail() {
+        const item = opportunity(state.selectedId);
+        if (!item || !visibleOpportunities().some((visible) => visible.id === item.id)) {
+          return `<div class="state-panel error"><div class="icon-state" aria-hidden="true">!</div><h2>Không có quyền xem cơ hội này</h2><p>Chỉ xem được cơ hội trong phạm vi được giao.</p><button type="button" class="nut nut-phu" data-back>Quay lại danh sách</button></div>`;
+        }
+        const items = visibleAppointments().filter((appointment) => appointment.opportunityId === item.id).sort((a, b) => new Date(a.time) - new Date(b.time));
+        const currentIndex = STAGE_INDEX[item.stage];
+        const progress = item.stage === 'THAT_BAI'
+          ? `<div class="pipeline-step failed">Thất bại<br />Giao dịch không thành công</div>`
+          : ACTIVE_STAGES.map((stage, index) => `<div class="pipeline-step ${index < currentIndex ? 'done' : ''} ${index === currentIndex ? 'current' : ''}">${esc(stage.label)}</div>`).join('');
+        return `<button type="button" class="back-btn" data-back><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>Quay lại cơ hội</button>
+          <div class="detail-grid">
+            <div>
+              <section class="the">
+                <div class="detail-title-row"><div><h1>${esc(item.lead)}</h1><div class="detail-meta">${esc(item.id)} · ${esc(item.project)}</div><div style="margin-top:9px">${stageTag(item.stage)}</div></div>
+                  <div class="detail-actions"><button type="button" class="nut nut-phu" data-open-stage="${esc(item.id)}">Cập nhật giai đoạn</button><button type="button" class="nut" data-create-appointment-for="${esc(item.id)}">Tạo lịch hẹn</button></div>
+                </div>
+                <dl class="info-grid">
+                  <div><dt>Khách hàng</dt><dd>${esc(item.lead)}</dd></div>
+                  <div><dt>Nhân viên phụ trách</dt><dd>${esc(item.owner)}</dd></div>
+                  <div><dt>Giá trị dự kiến</dt><dd>${esc(formatMoney(item.value))}</dd></div>
+                  <div><dt>Ngày chốt dự kiến</dt><dd>${esc(formatDate(item.closeDate))}</dd></div>
+                  <div><dt>Đội kinh doanh</dt><dd>${esc(item.team)}</dd></div>
+                  <div><dt>Ghi chú</dt><dd>${esc(item.note || 'Chưa có ghi chú')}</dd></div>
+                </dl>
+                <div class="pipeline-track" aria-label="Tiến độ cơ hội">${progress}</div>
+              </section>
+              <section class="the">
+                <div class="detail-section-head"><div><h2 class="the-title">Lịch hẹn của cơ hội</h2><p class="the-subtitle">Các buổi tư vấn hoặc xem nhà đã thống nhất với khách.</p></div><button type="button" class="nut nut-phu nut-nho" data-create-appointment-for="${esc(item.id)}">Thêm lịch hẹn</button></div>
+                <div class="appointment-list">${items.length ? items.map((appointment) => `
+                  <div class="appointment-row">
+                    <div class="appointment-date"><strong>${esc(formatTime(appointment.time))}</strong>${esc(formatDate(appointment.time))}</div>
+                    <div class="appointment-info"><strong>${esc(appointment.place)}</strong><span>${esc(appointment.note || 'Không có ghi chú')}</span></div>
+                    <button type="button" class="nut nut-phu nut-nho" data-edit-appointment="${esc(appointment.id)}">Sửa</button>
+                  </div>`).join('') : '<div class="empty-inline">Chưa có lịch hẹn cho cơ hội này. Hãy tạo lịch sau khi thống nhất với khách.</div>'}</div>
+              </section>
+            </div>
+            <aside>
+              <section class="the"><h2 class="the-title">Thông tin theo dõi</h2><p class="the-subtitle">Dữ liệu minh họa của nhân viên kinh doanh thuộc Đội 1.</p>
+                <dl class="info-grid" style="grid-template-columns:1fr">
+                  <div><dt>Giai đoạn hiện tại</dt><dd>${esc(STAGE_LABEL[item.stage])}</dd></div>
+                  <div><dt>Số lịch hẹn</dt><dd>${items.length}</dd></div>
+                  <div><dt>Ngày dự kiến hoàn tất</dt><dd>${esc(formatDate(item.closeDate))}</dd></div>
+                </dl>
+              </section>
+            </aside>
+          </div>`;
+      }
+      function bindRenderedActions() {
+        main.querySelectorAll('[data-open-opportunity]').forEach((button) => button.addEventListener('click', () => {
+          state.selectedId = button.dataset.openOpportunity;
+          state.view = 'detail';
+          state.override = 'auto';
+          render();
+          window.scrollTo({ top: 0 });
+        }));
+        main.querySelectorAll('[data-back]').forEach((button) => button.addEventListener('click', () => {
+          state.view = 'opportunities';
+          state.selectedId = null;
+          render();
+        }));
+        main.querySelectorAll('[data-create-appointment-for]').forEach((button) => button.addEventListener('click', () => openAppointmentDialog('', button.dataset.createAppointmentFor)));
+        main.querySelectorAll('[data-edit-appointment]').forEach((button) => button.addEventListener('click', () => openAppointmentDialog(button.dataset.editAppointment)));
+        main.querySelectorAll('[data-filter-stage]').forEach((button) => button.addEventListener('click', () => {
+          state.stageFilter = button.dataset.filterStage;
+          render();
+        }));
+        main.querySelectorAll('[data-empty-create]').forEach((button) => button.addEventListener('click', () => {
+          state.override = 'auto';
+          render();
+          if (state.view === 'appointments') openAppointmentDialog();
+          else openOpportunityDialog();
+        }));
+        main.querySelectorAll('[data-state="auto"]').forEach((button) => button.addEventListener('click', () => setPreviewState('auto')));
+        const createOpp = $('btn-create-opportunity');
+        if (createOpp) createOpp.addEventListener('click', openOpportunityDialog);
+        const createAppt = $('btn-create-appointment');
+        if (createAppt) createAppt.addEventListener('click', () => openAppointmentDialog());
+        const search = $('opp-search') || $('appointment-search');
+        if (search) search.addEventListener('input', (event) => {
+          state.search = event.target.value;
+          const start = event.target.selectionStart;
+          const end = event.target.selectionEnd;
+          render();
+          const next = $('opp-search') || $('appointment-search');
+          next?.focus();
+          next?.setSelectionRange(start, end);
+        });
+        const filter = $('stage-filter');
+        if (filter) filter.addEventListener('change', (event) => {
+          state.stageFilter = event.target.value;
+          render();
+        });
+        const stageButton = main.querySelector('[data-open-stage]');
+        if (stageButton) stageButton.addEventListener('click', () => openStageDialog(stageButton.dataset.openStage));
+      }
+      function render() {
+        updateBreadcrumb();
+        updateNav();
+        const overrideMarkup = renderStateOverride();
+        if (overrideMarkup) {
+          main.innerHTML = overrideMarkup;
+        } else if (state.view === 'detail') {
+          main.innerHTML = renderDetail();
+        } else if (state.view === 'appointments') {
+          main.innerHTML = renderAppointments();
+        } else {
+          main.innerHTML = renderOpportunities();
+        }
+        bindRenderedActions();
+      }
+      function syncStateChips() {
+        document.querySelectorAll('[data-state]').forEach((button) => button.classList.toggle('dang-chon', button.dataset.state === state.override));
+      }
+      function setPreviewState(value) {
+        state.override = value;
+        syncStateChips();
+        render();
+      }
+      function openDialog(id) {
+        const dialog = $(id);
+        state.dialog = id;
+        dialog.classList.remove('an');
+        document.body.style.overflow = 'hidden';
+        const focusable = dialog.querySelector('input:not([type="hidden"]), select, textarea, button:not([data-close])');
+        focusable?.focus();
+      }
+      function closeDialog() {
+        if (!state.dialog) return;
+        $(state.dialog).classList.add('an');
+        state.dialog = null;
+        state.editAppointmentId = null;
+        document.body.style.overflow = '';
+      }
+      function showFormError(id, message) {
+        const node = $(id);
+        node.textContent = message;
+        node.classList.toggle('an', !message);
+      }
+      function openOpportunityDialog() {
+        const select = $('lead-select');
+        select.innerHTML = data.leads.map((lead) => `<option value="${esc(lead.id)}">${esc(lead.name)} — ${lead.state === 'CO_NHU_CAU' ? 'Đã xác nhận có nhu cầu' : 'Không phù hợp'}</option>`).join('');
+        $('project-name').value = '';
+        $('expected-value').value = '2.5';
+        const date = addDays(30);
+        $('expected-close').value = `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
+        showFormError('opportunity-error', '');
+        updateLeadHint();
+        openDialog('opportunity-modal');
+      }
+      function updateLeadHint() {
+        const lead = data.leads.find((item) => item.id === $('lead-select').value);
+        const eligible = lead?.state === 'CO_NHU_CAU';
+        $('lead-hint').textContent = eligible
+          ? 'Lead đã có nhu cầu và có thể chuyển thành cơ hội.'
+          : 'Lead chưa đủ điều kiện chuyển thành cơ hội. Bạn có thể thử lưu để xem lý do.';
+        $('lead-hint').style.color = eligible ? 'var(--mau-thanh-cong)' : 'var(--mau-canh-bao)';
+      }
+      function openStageDialog(id) {
+        const item = opportunity(id);
+        if (!item) return;
+        $('stage-modal-sub').textContent = `${item.lead} · ${item.id} · hiện tại: ${STAGE_LABEL[item.stage]}`;
+        $('stage-select').innerHTML = STAGES.map((stage) => `<option value="${stage.id}" ${item.stage === stage.id ? 'selected' : ''}>${esc(stage.label)}</option>`).join('');
+        showFormError('stage-error', '');
+        openDialog('stage-modal');
+      }
+      function openAppointmentDialog(appointmentId = '', opportunityId = '') {
+        const appointment = appointmentId ? data.appointments.find((item) => item.id === appointmentId) : null;
+        state.editAppointmentId = appointment?.id || null;
+        const select = $('appointment-opportunity');
+        const eligibleOpportunities = visibleOpportunities().filter((item) => item.stage !== 'THAT_BAI');
+        select.innerHTML = eligibleOpportunities.map((item) => `<option value="${esc(item.id)}">${esc(item.lead)} — ${esc(item.project)}</option>`).join('');
+        if (appointment) {
+          select.value = appointment.opportunityId;
+          $('appointment-time').value = toLocalValue(appointment.time);
+          $('appointment-place').value = appointment.place;
+          $('appointment-note').value = appointment.note || '';
+        } else {
+          select.value = opportunityId || eligibleOpportunities[0]?.id || '';
+          $('appointment-time').value = toLocalValue(dateAt(1, 9, 30));
+          $('appointment-place').value = '';
+          $('appointment-note').value = '';
+        }
+        $('appointment-modal-title').textContent = appointment ? 'Cập nhật lịch hẹn' : 'Tạo lịch hẹn';
+        $('appointment-modal-sub').textContent = appointment ? 'Chỉnh sửa thời gian hoặc địa điểm của lịch đã thống nhất.' : 'Lịch hẹn tư vấn hoặc xem nhà gắn với một cơ hội.';
+        $('appointment-submit').textContent = appointment ? 'Lưu thay đổi' : 'Lưu lịch hẹn';
+        showFormError('appointment-error', '');
+        openDialog('appointment-modal');
+      }
+
+      document.querySelectorAll('[data-close]').forEach((button) => button.addEventListener('click', closeDialog));
+      document.querySelectorAll('.modal-nen').forEach((backdrop) => backdrop.addEventListener('click', (event) => {
+        if (event.target === backdrop) closeDialog();
+      }));
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && state.dialog) closeDialog();
+        if (event.key === 'Tab' && state.dialog) {
+          const dialog = $(state.dialog);
+          const focusable = [...dialog.querySelectorAll('button:not(:disabled), input:not(:disabled), select:not(:disabled), textarea:not(:disabled)')].filter((node) => !node.closest('.an'));
+          if (!focusable.length) return;
+          const first = focusable[0], last = focusable[focusable.length - 1];
+          if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+          else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+        }
+      });
+      $('nav-opps').addEventListener('click', () => setView('opportunities'));
+      $('nav-appointments').addEventListener('click', () => setView('appointments'));
+      $('btn-toggle-drawer').addEventListener('click', () => {
+        const drawer = $('state-drawer');
+        const open = drawer.classList.contains('an');
+        drawer.classList.toggle('an', !open);
+        $('btn-toggle-drawer').classList.toggle('mo', open);
+        $('btn-toggle-drawer').setAttribute('aria-expanded', String(open));
+      });
+      document.querySelectorAll('[data-state]').forEach((button) => button.addEventListener('click', () => setPreviewState(button.dataset.state)));
+      $('role-mode').addEventListener('change', (event) => {
+        state.role = event.target.value;
+        $('current-role-label').textContent = state.role === 'TRUONG_NHOM'
+          ? 'Trưởng nhóm · Đội 1'
+          : 'Nhân viên kinh doanh · Đội 1';
+        state.override = 'auto';
+        if (state.view === 'detail') {
+          state.view = 'opportunities';
+          state.selectedId = null;
+        }
+        syncStateChips();
+        render();
+        toast(state.role === 'TRUONG_NHOM'
+          ? 'Đang xem dữ liệu của Đội 1 với vai trò trưởng nhóm.'
+          : 'Đang xem các cơ hội được giao cho nhân viên.');
+      });
+      $('lead-select').addEventListener('change', updateLeadHint);
+      $('opportunity-form').addEventListener('submit', (event) => {
+        event.preventDefault();
+        const lead = data.leads.find((item) => item.id === $('lead-select').value);
+        const project = $('project-name').value.trim();
+        const value = Number($('expected-value').value);
+        if (!lead || lead.state !== 'CO_NHU_CAU') {
+          showFormError('opportunity-error', 'Chỉ có thể tạo cơ hội từ lead đã xác nhận có nhu cầu. Hãy trao đổi thêm với khách trước khi chuyển đổi.');
+          return;
+        }
+        if (!project || !Number.isFinite(value) || value <= 0) {
+          showFormError('opportunity-error', 'Vui lòng nhập dự án và giá trị dự kiến hợp lệ.');
+          return;
+        }
+        const id = `OP-${String(2408 + data.opportunities.length).padStart(4, '0')}`;
+        const dateText = $('expected-close').value;
+        const closeDate = dateText ? new Date(`${dateText}T12:00:00`).toISOString() : dateAt(30, 12, 0);
+        data.opportunities.unshift({
+          id, lead: lead.name, project, value, stage: 'TIEP_CAN', closeDate,
+          owner: lead.owner, team: 'Đội 1', note: 'Cơ hội mới được tạo từ lead đã xác nhận có nhu cầu.',
+        });
+        lead.state = 'DA_CHUYEN_CO_HOI';
+        closeDialog();
+        state.view = 'opportunities';
+        state.override = 'auto';
+        render();
+        toast(`Đã tạo cơ hội ${id}; khách được chuyển sang trạng thái Đã chuyển cơ hội.`);
+      });
+      $('stage-form').addEventListener('submit', (event) => {
+        event.preventDefault();
+        const item = opportunity(state.selectedId);
+        if (!item) return;
+        const target = $('stage-select').value;
+        const currentIndex = STAGE_INDEX[item.stage];
+        const targetIndex = STAGE_INDEX[target];
+        const allowed = target === 'THAT_BAI'
+          ? currentIndex !== undefined && currentIndex < ACTIVE_STAGES.length - 1
+          : currentIndex !== undefined && targetIndex === currentIndex + 1;
+        if (!allowed) {
+          showFormError('stage-error', 'Giai đoạn mới không theo bước tiếp theo của cơ hội. Hãy hoàn tất bước hiện tại trước.');
+          return;
+        }
+        const oldStage = item.stage;
+        item.stage = target;
+        closeDialog();
+        render();
+        toast(`Đã cập nhật giai đoạn từ ${STAGE_LABEL[oldStage]} sang ${STAGE_LABEL[target]}.`);
+      });
+      $('appointment-form').addEventListener('submit', (event) => {
+        event.preventDefault();
+        const opportunityId = $('appointment-opportunity').value;
+        const timeValue = $('appointment-time').value;
+        const place = $('appointment-place').value.trim();
+        const time = new Date(timeValue);
+        if (!opportunity(opportunityId) || !timeValue || !place) {
+          showFormError('appointment-error', 'Vui lòng chọn cơ hội, thời gian và địa điểm hẹn.');
+          return;
+        }
+        if (Number.isNaN(time.getTime()) || time <= new Date()) {
+          showFormError('appointment-error', 'Thời gian hẹn phải ở tương lai. Hãy chọn lại ngày và giờ.');
+          return;
+        }
+        if (state.editAppointmentId) {
+          const item = data.appointments.find((appointment) => appointment.id === state.editAppointmentId);
+          if (item) {
+            item.opportunityId = opportunityId;
+            item.time = time.toISOString();
+            item.place = place;
+            item.note = $('appointment-note').value.trim();
+          }
+        } else {
+          data.appointments.push({
+            id: `AP-${String(505 + data.appointments.length).padStart(3, '0')}`,
+            opportunityId, time: time.toISOString(), place,
+            note: $('appointment-note').value.trim(),
+          });
+        }
+        const edited = Boolean(state.editAppointmentId);
+        closeDialog();
+        render();
+        toast(edited ? 'Đã cập nhật lịch hẹn.' : 'Đã tạo lịch hẹn và gắn với cơ hội.');
+      });
+      render();
+    })();
+  </script>
+</body>
+</html>
