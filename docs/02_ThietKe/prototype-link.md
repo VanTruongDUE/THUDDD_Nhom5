@@ -10,7 +10,7 @@
 | --- | --- | --- | --- | --- | --- |
 | **M1** | Trà Mi | Đăng nhập, Người dùng, Đội kinh doanh | `[Dán link]` | `[ ]` | `[ ]` |
 | **M2** | Diệu Minh | Danh sách & Tạo khách tiềm năng (`Lead`), Nguồn | `[Dán link]` | `[ ]` | `[ ]` |
-| **M3** | Yến Nhi | Pipeline Cơ hội bán hàng & Lịch hẹn | `[Dán link]` | `[ ]` | `[ ]` |
+| **M3** | Yến Nhi | Pipeline Cơ hội bán hàng & Lịch hẹn ([Đặc tả](mockup/mockup_M3_YenNhi.md)) | [Prototype HTML](mockup/prototype-m3.html) | `[x]` | `[x]` |
 | **M4** | Huỳnh Như | Dashboard Báo cáo KPI nhân viên & nguồn | `[Dán link]` | `[ ]` | `[ ]` |
 | **M5 (AI)** | Văn Trường | Danh sách Khách tiềm năng, Chi tiết & Chấm điểm AI, Modal Soạn tin nháp & Lịch sử chăm sóc ([Đặc tả](mockup/mockup_M5_VanTruong.md) · [FS M5](../03_FS/FS_M5_VanTruong.md)) | [Prototype HTML](mockup/prototype-m5.html) · [Stitch Canvas](https://stitch.google.com/projects/14853549177319680174) | `[x]` | `[x]` |
 | **M6** | Lan Thảo | `[Module bổ sung sau khi GV duyệt]` | `[Dán link]` | `[ ]` | `[ ]` |
