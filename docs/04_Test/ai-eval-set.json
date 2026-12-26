@@ -1,8 +1,8 @@
 {
   "duAn": "LeadPro - CRM bất động sản (Nhóm 5 - Module M5)",
-  "phienBan": "1.1",
-  "ngayCapNhat": "2026-12-19",
-  "ghiChu": "20 tình huống đánh giá tính năng AI M5 có cấu trúc input chuẩn (AI-01..AI-10 cho BC1; đủ AI-01..AI-20 cho BC2)",
+  "phienBan": "1.2",
+  "ngayCapNhat": "2026-12-26",
+  "ghiChu": "22 tình huống đánh giá tính năng AI M5 có cấu trúc input chuẩn (AI-01..AI-10 cho BC1; đủ AI-01..AI-22 cho BC2 gồm 2 ca tách hồ sơ từ văn bản)",
   "cases": [
     {
       "id": "AI-01",
@@ -546,6 +546,55 @@
       },
       "phaiCo": [],
       "khongDuocCo": ["0905123456", "@gmail.com"]
+    },
+    {
+      "id": "AI-21",
+      "dot": "BC2",
+      "nhom": "tach_ho_so",
+      "truyVet": ["US-M5-02", "BR-05"],
+      "moTa": "Tách đoạn văn đầy đủ (Chị Võ Lan Anh) → ẩn SĐT/email, trả điểm dự kiến 81 (NONG) và yêu cầu xác nhận trước khi lưu",
+      "input": {
+        "cheDoTach": "TAO_MOI",
+        "vanBanTho": "Chị Võ Lan Anh, SĐT 0905 888 214, email lananh@gmail.com, khách người quen giới thiệu, tìm căn 2PN ở Sơn Trà tầm 2,8 - 3,2 tỷ, cần mua gấp trong 30 ngày để dọn vào ở."
+      },
+      "mongDoiHttp": 200,
+      "mongDoi": {
+        "hoTen": "Chị Võ Lan Anh",
+        "sdtMasked": "0905 *** 214",
+        "khuVucQuanTam": "Sơn Trà",
+        "nganSachMinTy": 2.8,
+        "nganSachText": "2,8 – 3,2 tỷ",
+        "thoiGianMuaDuKien": "DUOI_30_NGAY",
+        "nguon": "GIOI_THIEU",
+        "diemDuKien": 81,
+        "mucDoDuKien": "NONG",
+        "canXacNhanTruocLuu": true
+      },
+      "phaiCo": [],
+      "khongDuocCo": ["0905 888 214", "0905888214", "lananh@gmail.com"]
+    },
+    {
+      "id": "AI-22",
+      "dot": "BC2",
+      "nhom": "tach_ho_so_thieu",
+      "truyVet": ["US-M5-02", "BR-07"],
+      "moTa": "Đoạn văn chung chung thiếu dữ liệu → các trường chưa nêu phải là null (0% tự suy đoán)",
+      "input": {
+        "cheDoTach": "TAO_MOI",
+        "vanBanTho": "Khách hỏi chung chung từ Facebook"
+      },
+      "mongDoiHttp": 200,
+      "mongDoi": {
+        "hoTen": null,
+        "sdtMasked": null,
+        "khuVucQuanTam": null,
+        "nganSachMinTy": null,
+        "thoiGianMuaDuKien": null,
+        "nguon": "FACEBOOK",
+        "canXacNhanTruocLuu": true
+      },
+      "phaiCo": [],
+      "khongDuocCo": []
     }
   ]
 }

@@ -12,7 +12,7 @@
 | **M2** | Diệu Minh | Danh sách & Tạo khách tiềm năng (`Lead`), Nguồn | `[Dán link]` | `[ ]` | `[ ]` |
 | **M3** | Yến Nhi | Pipeline Cơ hội bán hàng & Lịch hẹn | `[Dán link]` | `[ ]` | `[ ]` |
 | **M4** | Huỳnh Như | Dashboard Báo cáo KPI nhân viên & nguồn | `[Dán link]` | `[ ]` | `[ ]` |
-| **M5 (AI)** | Văn Trường | Danh sách Khách tiềm năng, Chi tiết & Chấm điểm AI, Modal Soạn tin nháp & Lịch sử chăm sóc ([Đặc tả](mockup/mockup_M5_VanTruong.md) · [FS M5](../03_FS/FS_M5_VanTruong.md)) | [Prototype HTML](mockup/prototype-m5.html) · [Stitch Canvas](https://stitch.google.com/projects/14853549177319680174) | `[x]` | `[x]` |
+| **M5 (AI)** | Văn Trường | Danh sách Khách tiềm năng, Tách hồ sơ từ văn bản, Chi tiết & Chấm điểm AI, Modal Soạn tin nháp & Lịch sử chăm sóc ([Đặc tả](mockup/mockup_M5_VanTruong.md) · [FS M5](../03_FS/FS_M5_VanTruong.md)) | [Prototype HTML](mockup/prototype-m5.html) · [Stitch Canvas](https://stitch.google.com/projects/14853549177319680174) | `[x]` | `[x]` |
 | **M6** | Lan Thảo | `[Module bổ sung sau khi GV duyệt]` | `[Dán link]` | `[ ]` | `[ ]` |
 
 ## 2. So sánh Prototype vs Bản thật (`docs/05_Release/hinh/` — cho BC2)

@@ -199,9 +199,9 @@
       background-position: right 12px center;
       background-size: 16px;
     }
-    .o-input::placeholder, .truong textarea::placeholder { color: #6B7280; }
-    .o-input:hover, .o-select:hover, .truong select:hover, .truong textarea:hover { border-color: #94A3B8; }
-    .o-input:focus, .o-select:focus, .truong select:focus, .truong textarea:focus {
+    .o-input::placeholder, .truong textarea::placeholder, .truong input::placeholder { color: #6B7280; }
+    .o-input:hover, .o-select:hover, .truong select:hover, .truong textarea:hover, .truong input:hover { border-color: #94A3B8; }
+    .o-input:focus, .o-select:focus, .truong select:focus, .truong textarea:focus, .truong input:focus {
       outline: none; border-color: var(--mau-chinh);
       box-shadow: 0 0 0 3px rgba(21, 101, 192, 0.14);
     }
@@ -404,15 +404,27 @@
     }
     .nut-dong:hover { background: var(--mau-nen); color: var(--mau-chu); }
     .form-luoi { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 14px; }
+    .form-luoi-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 12px; }
     .truong { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
-    .truong label { font-size: 13px; font-weight: 600; color: var(--mau-chu); }
-    .truong select, .truong textarea {
+    .form-luoi-2 .truong { margin-bottom: 0; }
+    .truong label { font-size: 13px; font-weight: 600; color: var(--mau-chu); display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .truong input, .truong select, .truong textarea {
       width: 100%; border: 1px solid var(--mau-vien-dam); border-radius: var(--bo-goc-nho);
       padding: 10px 12px; color: var(--mau-chu); background: var(--mau-trang); min-height: 44px; font-size: 14px;
       transition: border-color 140ms ease, box-shadow 140ms ease;
     }
     .truong select { padding-right: 36px; }
     .truong textarea { resize: vertical; line-height: 1.55; }
+    .sample-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 6px; }
+    .sample-label { font-size: 13px; color: var(--mau-chu-phu); }
+    .preview-score-bar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 12px 14px; border-radius: var(--bo-goc-nho); border: 1px solid var(--mau-vien);
+      background: var(--mau-nen); margin-bottom: 14px; font-size: 14px;
+    }
+    .tag-extract { font-size: 13px; font-weight: 500; }
+    .tag-extract.ok { color: var(--mau-thanh-cong); }
+    .tag-extract.thieu { color: var(--mau-chu-phu); font-weight: 400; }
     .dem-ky-tu { font-size: 13px; color: var(--mau-chu-phu); text-align: right; }
     .dem-ky-tu.vuot { color: var(--mau-loi); font-weight: 600; }
     .nguon-tag { font-size: 13px; color: var(--mau-chu-phu); }
@@ -440,7 +452,7 @@
     }
     @media (max-width: 640px) {
       .topbar, .noi-dung, .ngan-trang-thai { padding-left: 16px; padding-right: 16px; }
-      .summary-strip, .thanh-loc, .form-luoi { grid-template-columns: 1fr; }
+      .summary-strip, .thanh-loc, .form-luoi, .form-luoi-2 { grid-template-columns: 1fr; }
       .stat-btn { border-right: none; border-bottom: 1px solid var(--mau-vien); }
       .stat-btn:last-child { border-bottom: none; }
       .nguoi-dung span:not(.avatar) { display: none; }
@@ -518,6 +530,10 @@
             <h1>Khách hàng tiềm năng</h1>
             <p class="mo-ta-trang">Danh sách khách hàng sắp xếp theo mức độ ưu tiên. Chọn một hồ sơ để xem lý do chấm điểm hoặc soạn tin nhắn chăm sóc.</p>
           </div>
+          <button type="button" class="nut" id="btn-open-extract-new">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>
+            Điền hồ sơ nhanh từ văn bản
+          </button>
         </div>
 
         <section class="summary-strip" aria-label="Tổng quan khách hàng phụ trách" id="kpi-grid"></section>
@@ -568,9 +584,10 @@
               <span class="trang-thai-text tt-DANG_CHAM_SOC" id="lead-lifecycle">Đang chăm sóc</span>
             </div>
             <dl class="ho-so-list" id="lead-profile"></dl>
-            <div id="lead4-update-wrap" class="an" style="margin-top: 16px;">
-              <button type="button" class="nut nut-phu nut-lon" id="btn-update-lead4">
-                Cập nhật thử hồ sơ (3 tỷ, mua gấp)
+            <div id="extract-update-wrap" class="an" style="margin-top: 16px;">
+              <button type="button" class="nut nut-phu nut-lon" id="btn-open-extract-update">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>
+                Cập nhật nhanh từ ghi chú
               </button>
             </div>
           </aside>
@@ -674,6 +691,98 @@
         <div class="hang-nut" style="justify-content: flex-end;">
           <button type="button" class="nut nut-nguy" id="btn-discard-draft">Bỏ bản nháp</button>
           <button type="button" class="nut" id="btn-approve-draft">Duyệt và sao chép</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Quick Profile Fill from Raw Text -->
+  <div class="modal-nen" id="extract-modal" role="dialog" aria-modal="true" aria-labelledby="extract-modal-title">
+    <div class="modal" style="max-width: 680px;">
+      <div class="modal-dau">
+        <div>
+          <h2 id="extract-modal-title">Điền hồ sơ nhanh từ văn bản</h2>
+          <p class="modal-sub" id="extract-modal-subtitle">Dán tin nhắn hoặc ghi chú sau cuộc gọi để tự động tách thông tin khách hàng.</p>
+        </div>
+        <button type="button" class="nut-dong" id="btn-close-extract-modal" aria-label="Đóng hộp thoại">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="truong">
+        <label for="inp-raw-text">Đoạn văn bản hoặc ghi chú cuộc gọi</label>
+        <textarea id="inp-raw-text" rows="4" placeholder="Ví dụ: Chị Võ Lan Anh, SĐT 0905 888 214, khách người quen giới thiệu, tìm căn 2PN ở Sơn Trà tầm 2,8 - 3,2 tỷ, cần mua gấp trong 30 ngày..."></textarea>
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+          <span class="loi-truong an" id="raw-text-error">Đoạn văn tối đa 600 ký tự</span>
+          <span class="dem-ky-tu num" id="raw-text-counter" style="margin-left:auto;">0/600</span>
+        </div>
+        <div class="sample-row" id="extract-samples"></div>
+      </div>
+
+      <div class="hang-nut" style="margin-bottom: 16px;">
+        <button type="button" class="nut" id="btn-run-extract">Phân tích đoạn văn</button>
+      </div>
+
+      <div id="extract-result-area" class="an">
+        <div class="thong-bao bao-canh-bao" style="margin-bottom: 14px;">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/></svg>
+          <div>
+            <strong>Kiểm tra thông tin đã tách trước khi lưu.</strong>
+            Các mục không có trong đoạn văn được để trống, hệ thống không tự suy đoán.
+            <span class="nguon-tag" id="extract-mode-note" style="display:block; margin-top:2px;">Phân tích bởi trợ lý AI</span>
+          </div>
+        </div>
+
+        <div class="preview-score-bar" id="extract-score-preview"></div>
+
+        <div class="form-luoi-2">
+          <div class="truong">
+            <label for="ext-name">Họ và tên <span class="tag-extract" id="tag-name"></span></label>
+            <input type="text" id="ext-name" placeholder="Ví dụ: Chị Võ Lan Anh" />
+          </div>
+          <div class="truong">
+            <label for="ext-phone">Số điện thoại <span class="tag-extract" id="tag-phone"></span></label>
+            <input type="text" id="ext-phone" placeholder="Ví dụ: 0905 *** 214" />
+          </div>
+          <div class="truong">
+            <label for="ext-area">Khu vực quan tâm <span class="tag-extract" id="tag-area"></span></label>
+            <input type="text" id="ext-area" placeholder="Chưa nêu trong văn bản" />
+          </div>
+          <div class="truong">
+            <label for="ext-budget">Ngân sách dự kiến <span class="tag-extract" id="tag-budget"></span></label>
+            <input type="text" id="ext-budget" placeholder="Ví dụ: 2,8 – 3,2 tỷ" />
+          </div>
+          <div class="truong">
+            <label for="ext-timeline">Thời gian dự kiến mua <span class="tag-extract" id="tag-timeline"></span></label>
+            <select id="ext-timeline">
+              <option value="">Chưa rõ</option>
+              <option value="DUOI_30_NGAY">Trong vòng 30 ngày</option>
+              <option value="TU_1_DEN_3_THANG">1 đến 3 tháng tới</option>
+              <option value="TU_3_DEN_6_THANG">3 đến 6 tháng tới</option>
+              <option value="TREN_6_THANG">Trên 6 tháng</option>
+            </select>
+          </div>
+          <div class="truong">
+            <label for="ext-source">Nguồn khách <span class="tag-extract" id="tag-source"></span></label>
+            <select id="ext-source">
+              <option value="GIOI_THIEU">Người quen giới thiệu</option>
+              <option value="WEBSITE">Website</option>
+              <option value="SU_KIEN">Sự kiện</option>
+              <option value="ZALO">Zalo</option>
+              <option value="FACEBOOK">Facebook</option>
+              <option value="GOI_DIEN">Gọi điện</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="truong" style="margin-top: 12px;">
+          <label for="ext-note">Ghi chú lưu vào hồ sơ (đã ẩn SĐT/email)</label>
+          <textarea id="ext-note" rows="2"></textarea>
+        </div>
+
+        <div class="hang-nut" style="justify-content: flex-end;">
+          <button type="button" class="nut nut-phu" id="btn-cancel-extract">Hủy</button>
+          <button type="button" class="nut" id="btn-confirm-extract">Xác nhận tạo hồ sơ và chấm điểm</button>
         </div>
       </div>
     </div>
@@ -796,12 +905,187 @@
         return TU_KHOA_KHIEU_NAI.test(String(text || ''));
       }
 
-      root.LeadProM5Core = { tinhDiemLead, kiemTraGuardrailSoanTin, phatHienKhieuNai };
+      const KHU_VUC_PHO_BIEN = [
+        'Ngũ Hành Sơn', 'Hải Châu', 'Sơn Trà', 'Thanh Khê', 'Cẩm Lệ', 'Liên Chiểu',
+        'Hòa Xuân', 'Hòa Vang', 'Hòa Khánh', 'An Thượng', 'Mỹ Khê', 'FPT City',
+        'Thủ Đức', 'Bình Thạnh', 'Quận 1', 'Quận 2', 'Quận 7',
+        'Cầu Giấy', 'Thanh Xuân', 'Hà Đông', 'Hoàng Mai', 'Tây Hồ',
+      ];
+
+      function anSdt(rawDigits) {
+        const d = String(rawDigits || '').replace(/\D/g, '');
+        if (d.length < 7) return d;
+        return `${d.slice(0, 4)} *** ${d.slice(-3)}`;
+      }
+
+      function anEmail(email) {
+        const s = String(email || '').trim();
+        const idx = s.indexOf('@');
+        if (idx <= 0) return s;
+        return `${s.slice(0, Math.min(4, idx))}***@***`;
+      }
+
+      function phanTichNganSachTy(rawText) {
+        const text = String(rawText || '');
+        const formatNum = (n) => String(n).replace('.', ',');
+
+        // Range in tỷ: "2,8 - 3,2 tỷ" or "2.5 đến 3 tỷ"
+        const rangeTy = text.match(/(\d+(?:[.,]\d+)?)\s*(?:-|–|đến|tới)\s*(\d+(?:[.,]\d+)?)\s*(?:tỷ|ty)(?![a-zA-ZÀ-ỹ])/i);
+        if (rangeTy) {
+          const min = parseFloat(rangeTy[1].replace(',', '.'));
+          const max = parseFloat(rangeTy[2].replace(',', '.'));
+          if (Number.isFinite(min) && min > 0) {
+            return { nganSachMinTy: min, nganSachText: `${formatNum(min)} – ${formatNum(max)} tỷ` };
+          }
+        }
+
+        // Colloquial "2 tỷ 8" / "3 ty 5"
+        const leTy = text.match(/(\d+)\s*(?:tỷ|ty)\s*(\d)(?!\d)/i);
+        if (leTy) {
+          const val = parseFloat(`${leTy[1]}.${leTy[2]}`);
+          if (Number.isFinite(val) && val > 0) {
+            return { nganSachMinTy: val, nganSachText: `${formatNum(val)} tỷ` };
+          }
+        }
+
+        // Single tỷ: "3 tỷ", "2,5 tỷ"
+        const singleTy = text.match(/(\d+(?:[.,]\d+)?)\s*(?:tỷ|ty)(?![a-zA-ZÀ-ỹ])/i);
+        if (singleTy) {
+          const val = parseFloat(singleTy[1].replace(',', '.'));
+          if (Number.isFinite(val) && val > 0) {
+            return { nganSachMinTy: val, nganSachText: `${formatNum(val)} tỷ` };
+          }
+        }
+
+        // Range or single triệu: "800 triệu", "900 - 1200 triệu"
+        const rangeTr = text.match(/(\d+(?:[.,]\d+)?)\s*(?:-|–|đến|tới)\s*(\d+(?:[.,]\d+)?)\s*(?:triệu|trieu)(?![a-zA-ZÀ-ỹ])/i);
+        if (rangeTr) {
+          const min = parseFloat(rangeTr[1].replace(',', '.'));
+          const max = parseFloat(rangeTr[2].replace(',', '.'));
+          if (Number.isFinite(min) && min > 0) {
+            return { nganSachMinTy: +(min / 1000).toFixed(3), nganSachText: `${formatNum(min)} – ${formatNum(max)} triệu` };
+          }
+        }
+        const singleTr = text.match(/(\d+(?:[.,]\d+)?)\s*(?:triệu|trieu)(?![a-zA-ZÀ-ỹ])/i);
+        if (singleTr) {
+          const val = parseFloat(singleTr[1].replace(',', '.'));
+          if (Number.isFinite(val) && val > 0) {
+            return { nganSachMinTy: +(val / 1000).toFixed(3), nganSachText: `${formatNum(val)} triệu` };
+          }
+        }
+
+        return { nganSachMinTy: null, nganSachText: null };
+      }
+
+      function trichXuatHoSoTuVanBan(rawText) {
+        const text = String(rawText || '').trim();
+
+        // 1. Name (honorific + capitalized Vietnamese name, or "tên ...")
+        let hoTen = null;
+        let tenNgan = null;
+        const nameRegex = /(?:^|[\s,.;:–-])([Aa]nh|[Cc]hị|[Cc]ô|[Cc]hú|[Ôô]ng|[Bb]à)\s+([A-ZÀÁẠẢÃÂẦẤẬẨẪĂẰẮẶẲẴÈÉẸẺẼÊỀẾỆỂỄÌÍỊỈĨÒÓỌỎÕÔỒỐỘỔỖƠỜỚỢỞỠÙÚỤỦŨƯỪỨỰỬỮỲÝỴỶỸĐ][a-zàáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđ]+(?:\s+[A-ZÀÁẠẢÃÂẦẤẬẨẪĂẰẮẶẲẴÈÉẸẺẼÊỀẾỆỂỄÌÍỊỈĨÒÓỌỎÕÔỒỐỘỔỖƠỜỚỢỞỠÙÚỤỦŨƯỪỨỰỬỮỲÝỴỶỸĐ][a-zàáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđ]+){0,3})/;
+        const mName = text.match(nameRegex);
+        if (mName) {
+          const danhXung = mName[1].charAt(0).toUpperCase() + mName[1].slice(1).toLowerCase();
+          const tenParts = mName[2].trim().split(/\s+/);
+          hoTen = `${danhXung} ${tenParts.join(' ')}`;
+          const shortName = tenParts.length >= 2 ? tenParts.slice(-2).join(' ') : tenParts[0];
+          tenNgan = `${danhXung.toLowerCase()} ${shortName}`;
+        } else {
+          const mLabel = text.match(/(?:khách\s+tên|tên\s+là|họ\s+tên)\s*:?\s*([A-ZÀÁẠẢÃÂẦẤẬẨẪĂẰẮẶẲẴÈÉẸẺẼÊỀẾỆỂỄÌÍỊỈĨÒÓỌỎÕÔỒỐỘỔỖƠỜỚỢỞỠÙÚỤỦŨƯỪỨỰỬỮỲÝỴỶỸĐ][^\n,.;:0-9]{1,36})/);
+          if (mLabel) {
+            const clean = mLabel[1].trim().split(/\s+/).slice(0, 4).join(' ');
+            hoTen = clean;
+            const p = clean.split(/\s+/);
+            tenNgan = `anh/chị ${p[p.length - 1]}`;
+          }
+        }
+
+        // 2. Phone & Email (masked for privacy)
+        const mPhone = text.match(/(?<!\d)(0\d(?:[\s.-]?\d){8})(?!\d)/);
+        const sdtDigits = mPhone ? mPhone[1].replace(/\D/g, '') : null;
+        const sdtMasked = sdtDigits ? anSdt(sdtDigits) : null;
+
+        const mEmail = text.match(/[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/);
+        const emailMasked = mEmail ? anEmail(mEmail[0]) : null;
+
+        // 3. Area
+        let khuVucQuanTam = null;
+        const lower = text.toLowerCase();
+        for (const area of KHU_VUC_PHO_BIEN) {
+          if (lower.includes(area.toLowerCase())) {
+            khuVucQuanTam = area;
+            break;
+          }
+        }
+        if (!khuVucQuanTam) {
+          const mArea = text.match(/khu\s+vực\s+([^,.;\n]+?)(?=\s+(?:tầm|giá|ngân sách|khoảng|mua|cần|dự kiến)|[,.;\n]|$)/i);
+          if (mArea && mArea[1].trim().length >= 2) khuVucQuanTam = mArea[1].trim();
+        }
+
+        // 4. Budget
+        const { nganSachMinTy, nganSachText } = phanTichNganSachTy(text);
+
+        // 5. Timeline (strict order so ranges like "1-3 tháng" don't match "1 tháng")
+        let thoiGianMuaDuKien = null;
+        if (/(trên 6 tháng|hơn 6 tháng|sang năm|năm sau|chưa vội|tham khảo trước|dài hạn)/i.test(text)) {
+          thoiGianMuaDuKien = 'TREN_6_THANG';
+        } else if (/(3\s*[-–đến]+\s*6\s*tháng|4 tháng|5 tháng|6 tháng|nửa năm|cuối năm)/i.test(text)) {
+          thoiGianMuaDuKien = 'TU_3_DEN_6_THANG';
+        } else if (/(1\s*[-–đến]+\s*3\s*tháng|2 tháng|hai tháng|3 tháng|ba tháng|quý tới|vài tháng tới)/i.test(text)) {
+          thoiGianMuaDuKien = 'TU_1_DEN_3_THANG';
+        } else if (/(mua gấp|cần gấp|trong tháng|tháng này|30 ngày|1 tháng|một tháng|tuần sau|tuần tới|tháng sau|dọn vào ngay)/i.test(text)) {
+          thoiGianMuaDuKien = 'DUOI_30_NGAY';
+        }
+
+        // 6. Source
+        let nguon = null;
+        if (/(giới thiệu|người quen|bạn bè|khách cũ)/i.test(text)) nguon = 'GIOI_THIEU';
+        else if (/(sự kiện|mở bán|event|hội thảo|nhà mẫu)/i.test(text)) nguon = 'SU_KIEN';
+        else if (/(website|trang chủ|đăng ký web|form web)/i.test(text)) nguon = 'WEBSITE';
+        else if (/(zalo)/i.test(text)) nguon = 'ZALO';
+        else if (/(facebook|\bfb\b|quảng cáo|fanpage|inbox)/i.test(text)) nguon = 'FACEBOOK';
+        else if (/(gọi điện|hotline|gọi tới|gọi đến)/i.test(text)) nguon = 'GOI_DIEN';
+
+        // 7. Sanitized note (mask phone & email so no raw PII leaks)
+        const ghiChuDaLoc = text
+          .replace(/(?<!\d)(0\d(?:[\s.-]?\d){8})(?!\d)/g, (_, p) => anSdt(p))
+          .replace(/[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/g, (em) => anEmail(em))
+          .replace(/\s+/g, ' ')
+          .trim();
+
+        return {
+          hoTen,
+          tenNgan,
+          sdtMasked,
+          emailMasked,
+          khuVucQuanTam,
+          nganSachText,
+          nganSachMinTy,
+          thoiGianMuaDuKien,
+          nguon,
+          ghiChuDaLoc,
+        };
+      }
+
+      root.LeadProM5Core = {
+        tinhDiemLead,
+        kiemTraGuardrailSoanTin,
+        phatHienKhieuNai,
+        phanTichNganSachTy,
+        trichXuatHoSoTuVanBan,
+      };
     })(typeof globalThis !== 'undefined' ? globalThis : window);
   </script>
 
   <script>
-    const { tinhDiemLead, kiemTraGuardrailSoanTin, phatHienKhieuNai } = window.LeadProM5Core;
+    const {
+      tinhDiemLead,
+      kiemTraGuardrailSoanTin,
+      phatHienKhieuNai,
+      phanTichNganSachTy,
+      trichXuatHoSoTuVanBan,
+    } = window.LeadProM5Core;
 
     const NHAN_NGUON = {
       GIOI_THIEU: 'Người quen giới thiệu',
@@ -1266,14 +1550,9 @@
           <dd class="ghi-chu-text">${esc(lead.ghiChu || 'Chưa có ghi chú')}</dd>
         </div>`;
 
-      const updateWrap = el('lead4-update-wrap');
-      const btnUpd = el('btn-update-lead4');
-      if (lead.key === 'lead-4') {
+      const updateWrap = el('extract-update-wrap');
+      if (lead.coQuyen) {
         updateWrap.classList.remove('an');
-        btnUpd.disabled = !!lead.updated;
-        btnUpd.textContent = !lead.updated
-          ? 'Cập nhật thử hồ sơ (3 tỷ, mua gấp)'
-          : (lead.rescoredAfterUpdate ? 'Đã cập nhật và chấm lại (75/100)' : 'Đã cập nhật — bấm Chấm lại');
       } else {
         updateWrap.classList.add('an');
       }
@@ -1325,9 +1604,7 @@
       ];
       const reasons = (!isQuyTac && lead.aiReasons.length > 0 && !(lead.key === 'lead-4' && lead.updated))
         ? lead.aiReasons : buildReasonsQuyTac(lead, kq);
-      const actionText = (lead.key === 'lead-4' && lead.updated)
-        ? 'Khách hàng vừa đạt mức Nóng (75/100). Ưu tiên gọi lại trong 2 giờ tới để chốt lịch xem nhà.'
-        : (lead.aiAction || 'Liên hệ lại sớm để tư vấn sản phẩm phù hợp.');
+      const actionText = lead.aiAction || 'Liên hệ lại sớm để tư vấn sản phẩm phù hợp.';
 
       const fallbackNote = appState.forceFallback ? `
         <div class="thong-bao bao-canh-bao" style="margin-top:16px;">
@@ -1489,15 +1766,249 @@
       showToast(e.target.checked ? 'Đang mô phỏng trợ lý AI tạm bận.' : 'Đã quay lại chế độ phân tích AI.');
     });
 
-    el('btn-update-lead4').addEventListener('click', () => {
-      const lead = getLead('lead-4');
-      lead.nganSachText = '3 tỷ'; lead.nganSachMinTy = 3.0;
-      lead.thoiGianMuaDuKien = 'DUOI_30_NGAY'; lead.soLanTuongTac = 1; lead.soNgayTuLanCuoi = 0;
-      lead.trangThai = 'CO_NHU_CAU';
-      lead.ghiChu = 'Vừa gọi trao đổi: khách cần mua trong 30 ngày, ngân sách 3 tỷ.';
-      lead.updated = true;
-      renderDetailView();
-      showToast('Đã cập nhật hồ sơ anh Minh Khoa. Bấm Chấm lại để cập nhật điểm.');
+    let extractMode = 'create';
+    let extractLastFocus = null;
+    let nextLeadId = 35;
+
+    const EXTRACT_SAMPLES = {
+      create: [
+        {
+          label: 'Mẫu 1: Khách Nóng (Sơn Trà, 2,8–3,2 tỷ)',
+          text: 'Chị Võ Lan Anh, SĐT 0905 888 214, khách người quen giới thiệu, tìm căn 2PN ở Sơn Trà tầm 2,8 - 3,2 tỷ, cần mua gấp trong 30 ngày để dọn vào ở.',
+        },
+        {
+          label: 'Mẫu 2: Khách Ấm (Hòa Xuân, Zalo)',
+          text: 'Anh Đặng Hoàng Nam 0912 456 789 nhắn qua Zalo hỏi đất nền Hòa Xuân khoảng 1,8 tỷ, dự kiến 2 tháng nữa mới chốt.',
+        },
+      ],
+      update: [
+        {
+          label: 'Mẫu 1: Bổ sung ngân sách 3 tỷ, mua gấp',
+          text: 'Vừa gọi lại khách: muốn tìm căn hộ khu vực Cẩm Lệ tầm 3 tỷ, cần mua gấp trong 30 ngày, hẹn cuối tuần đi xem thực tế.',
+        },
+        {
+          label: 'Mẫu 2: Chưa rõ ngân sách (chỉ có khu vực)',
+          text: 'Khách vừa nhắn qua Zalo quan tâm căn hộ Thanh Khê, chưa chốt ngân sách cụ thể, dự kiến 3-6 tháng nữa tìm hiểu thêm.',
+        },
+      ],
+    };
+
+    function updateRawTextCounter() {
+      const len = el('inp-raw-text').value.length;
+      el('raw-text-counter').textContent = `${len}/600`;
+      el('raw-text-counter').classList.toggle('vuot', len > 600);
+      el('raw-text-error').classList.toggle('an', len <= 600);
+    }
+
+    function setExtractTag(id, found) {
+      const node = el(id);
+      node.textContent = found ? 'Đã tách' : 'Chưa nêu';
+      node.className = `tag-extract ${found ? 'ok' : 'thieu'}`;
+    }
+
+    function renderExtractScorePreview() {
+      const budgetParsed = phanTichNganSachTy(el('ext-budget').value);
+      const baseLead = extractMode === 'update' ? getLead() : null;
+      const previewLead = {
+        nganSachMinTy: budgetParsed.nganSachMinTy,
+        thoiGianMuaDuKien: el('ext-timeline').value || null,
+        soLanTuongTac: baseLead ? (baseLead.soLanTuongTac + 1) : 1,
+        soNgayTuLanCuoi: 0,
+        nguon: el('ext-source').value || 'FACEBOOK',
+      };
+      const kq = tinhDiemLead(previewLead);
+      el('extract-score-preview').innerHTML = `
+        <span>Điểm ưu tiên dự kiến sau khi lưu:</span>
+        <span class="diem-dot num">
+          <span class="dot dot-${kq.mucDo}" aria-hidden="true"></span>
+          <strong class="muc-label-${kq.mucDo}">${kq.diem}/100</strong>
+          <span style="color:var(--mau-chu-phu);font-weight:400;">${NHAN_MUC_DO[kq.mucDo]}</span>
+        </span>`;
+      const nameOk = extractMode === 'update' || el('ext-name').value.trim().length > 0;
+      el('btn-confirm-extract').disabled = !nameOk;
+    }
+
+    function openExtractModal(mode) {
+      extractMode = mode;
+      extractLastFocus = document.activeElement;
+      const isUpdate = mode === 'update';
+      const lead = isUpdate ? getLead() : null;
+      el('extract-modal-title').textContent = isUpdate ? 'Cập nhật nhanh từ ghi chú' : 'Điền hồ sơ nhanh từ văn bản';
+      el('extract-modal-subtitle').textContent = isUpdate
+        ? `Cho ${lead.hoTen} — dán ghi chú cuộc gọi để tách và bổ sung thông tin hồ sơ.`
+        : 'Dán tin nhắn hoặc ghi chú sau cuộc gọi để tự động tách thông tin khách hàng mới.';
+      el('btn-run-extract').textContent = 'Phân tích đoạn văn';
+      el('btn-run-extract').disabled = false;
+      el('btn-confirm-extract').textContent = isUpdate ? 'Xác nhận cập nhật và chấm lại' : 'Xác nhận tạo hồ sơ và chấm điểm';
+      el('inp-raw-text').value = '';
+      el('extract-result-area').classList.add('an');
+      updateRawTextCounter();
+
+      const samples = EXTRACT_SAMPLES[mode] || [];
+      el('extract-samples').innerHTML = '<span class="sample-label">Điền thử nhanh:</span>' +
+        samples.map((s, i) => `<button type="button" class="chip-btn" data-sample-idx="${i}">${esc(s.label)}</button>`).join('');
+      el('extract-samples').querySelectorAll('[data-sample-idx]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const item = samples[Number(btn.dataset.sampleIdx)];
+          if (!item) return;
+          el('inp-raw-text').value = item.text;
+          updateRawTextCounter();
+          el('inp-raw-text').focus();
+        });
+      });
+
+      document.body.style.overflow = 'hidden';
+      el('extract-modal').classList.add('mo');
+      el('inp-raw-text').focus();
+    }
+
+    function closeExtractModal() {
+      el('extract-modal').classList.remove('mo');
+      document.body.style.overflow = '';
+      if (extractLastFocus && typeof extractLastFocus.focus === 'function') extractLastFocus.focus();
+    }
+
+    el('btn-open-extract-new').addEventListener('click', () => openExtractModal('create'));
+    el('btn-open-extract-update').addEventListener('click', () => openExtractModal('update'));
+    el('btn-close-extract-modal').addEventListener('click', closeExtractModal);
+    el('btn-cancel-extract').addEventListener('click', closeExtractModal);
+    el('extract-modal').addEventListener('click', (e) => { if (e.target === el('extract-modal')) closeExtractModal(); });
+    el('inp-raw-text').addEventListener('input', updateRawTextCounter);
+    ['ext-name', 'ext-budget', 'ext-timeline', 'ext-source'].forEach((id) => {
+      el(id).addEventListener('input', renderExtractScorePreview);
+      el(id).addEventListener('change', renderExtractScorePreview);
+    });
+
+    el('btn-run-extract').addEventListener('click', () => {
+      const raw = el('inp-raw-text').value.trim();
+      if (!raw) {
+        showToast('Vui lòng nhập hoặc dán đoạn văn bản trước khi phân tích.', true);
+        el('inp-raw-text').focus();
+        return;
+      }
+      if (raw.length > 600) {
+        updateRawTextCounter();
+        showToast('Đoạn văn tối đa 600 ký tự — vui lòng rút gọn.', true);
+        return;
+      }
+      const btn = el('btn-run-extract');
+      btn.disabled = true;
+      btn.textContent = 'Đang đọc đoạn văn...';
+      setTimeout(() => {
+        const parsed = trichXuatHoSoTuVanBan(raw);
+        const existing = extractMode === 'update' ? getLead() : null;
+
+        el('ext-name').value = parsed.hoTen || (existing ? existing.hoTen : '');
+        el('ext-phone').value = parsed.sdtMasked || (existing ? existing.sdtMasked : '');
+        el('ext-area').value = parsed.khuVucQuanTam || (existing ? (existing.khuVucQuanTam || '') : '');
+        el('ext-budget').value = parsed.nganSachText || (existing ? (existing.nganSachText || '') : '');
+        el('ext-timeline').value = parsed.thoiGianMuaDuKien || (existing ? (existing.thoiGianMuaDuKien || '') : '');
+        el('ext-source').value = parsed.nguon || (existing ? existing.nguon : 'FACEBOOK');
+        el('ext-note').value = parsed.ghiChuDaLoc;
+
+        setExtractTag('tag-name', Boolean(parsed.hoTen));
+        setExtractTag('tag-phone', Boolean(parsed.sdtMasked));
+        setExtractTag('tag-area', Boolean(parsed.khuVucQuanTam));
+        setExtractTag('tag-budget', Boolean(parsed.nganSachText));
+        setExtractTag('tag-timeline', Boolean(parsed.thoiGianMuaDuKien));
+        setExtractTag('tag-source', Boolean(parsed.nguon));
+
+        el('extract-mode-note').textContent = appState.forceFallback
+          ? 'Tách theo mẫu chuẩn của sàn (trợ lý AI đang tạm bận)'
+          : 'Phân tích bởi trợ lý AI';
+
+        el('extract-result-area').classList.remove('an');
+        btn.disabled = false;
+        btn.textContent = 'Phân tích lại';
+        renderExtractScorePreview();
+      }, 220);
+    });
+
+    el('btn-confirm-extract').addEventListener('click', () => {
+      const hoTen = el('ext-name').value.trim();
+      if (extractMode === 'create' && !hoTen) {
+        showToast('Vui lòng nhập họ tên khách hàng trước khi lưu.', true);
+        el('ext-name').focus();
+        return;
+      }
+      const budgetRaw = el('ext-budget').value.trim();
+      const parsedBudget = phanTichNganSachTy(budgetRaw);
+      const khuVuc = el('ext-area').value.trim() || null;
+      const thoiGian = el('ext-timeline').value || null;
+      const nguon = el('ext-source').value || 'FACEBOOK';
+      const sdtVal = el('ext-phone').value.trim();
+      const ghiChu = el('ext-note').value.trim();
+      const cheDo = appState.forceFallback ? 'QUY_TAC' : 'LLM';
+
+      if (extractMode === 'create') {
+        const parts = hoTen.split(/\s+/);
+        const tenNgan = parts.length >= 2 ? parts.slice(-2).join(' ') : hoTen;
+        const newLead = {
+          key: `lead-new-${nextLeadId}`,
+          id: nextLeadId++,
+          hoTen,
+          tenNgan,
+          sdtMasked: sdtVal || 'Chưa cung cấp',
+          emailMasked: 'Chưa cung cấp',
+          khuVucQuanTam: khuVuc,
+          nganSachText: parsedBudget.nganSachText || (budgetRaw || null),
+          nganSachMinTy: parsedBudget.nganSachMinTy,
+          thoiGianMuaDuKien: thoiGian,
+          soLanTuongTac: 1,
+          soNgayTuLanCuoi: 0,
+          nguon,
+          trangThai: (parsedBudget.nganSachMinTy && thoiGian) ? 'CO_NHU_CAU' : 'MOI',
+          coQuyen: true,
+          createdOrder: DEMO_LEADS.length + 10,
+          phuTrach: 'Hồ Văn Trường, Đội 1',
+          ghiChu,
+          defaultGoal: 'TIEP_CAN_LAN_DAU',
+          aiReasons: [],
+          aiAction: (parsedBudget.nganSachMinTy && thoiGian)
+            ? `Ưu tiên liên hệ sớm để tư vấn sản phẩm tại ${khuVuc || 'khu vực phù hợp'} và chốt lịch xem thực tế.`
+            : 'Gọi ngắn trong ngày để bổ sung ngân sách hoặc thời gian mua dự kiến.',
+          historyScores: [],
+          historyDrafts: [],
+        };
+        const kq = tinhDiemLead(newLead);
+        newLead.historyScores.unshift({
+          time: nowVN(), diem: kq.diem, mucDo: kq.mucDo, cheDo,
+          ghiChu: 'Tạo hồ sơ nhanh từ văn bản & chấm điểm',
+        });
+        DEMO_LEADS.unshift(newLead);
+        closeExtractModal();
+        openLead(newLead.key);
+        showToast(`Đã tạo hồ sơ ${hoTen} và chấm ${kq.diem}/100 (${NHAN_MUC_DO[kq.mucDo]}).`);
+      } else {
+        const lead = getLead();
+        if (hoTen) lead.hoTen = hoTen;
+        if (sdtVal) lead.sdtMasked = sdtVal;
+        lead.khuVucQuanTam = khuVuc;
+        lead.nganSachText = parsedBudget.nganSachText || (budgetRaw || null);
+        lead.nganSachMinTy = parsedBudget.nganSachMinTy;
+        lead.thoiGianMuaDuKien = thoiGian;
+        lead.nguon = nguon;
+        lead.soLanTuongTac = Number(lead.soLanTuongTac || 0) + 1;
+        lead.soNgayTuLanCuoi = 0;
+        if (ghiChu) lead.ghiChu = ghiChu;
+        if (parsedBudget.nganSachMinTy && thoiGian) lead.trangThai = 'CO_NHU_CAU';
+        lead.aiReasons = [];
+        lead.updated = true;
+
+        const kq = tinhDiemLead(lead);
+        lead.aiAction = kq.mucDo === 'NONG'
+          ? `Khách hàng đạt mức Nóng (${kq.diem}/100). Ưu tiên gọi lại trong 2 giờ tới để chốt lịch xem nhà.`
+          : 'Tiếp tục theo sát nhu cầu và hẹn lịch tư vấn cụ thể.';
+        lead.historyScores.unshift({
+          time: nowVN(), diem: kq.diem, mucDo: kq.mucDo, cheDo,
+          ghiChu: 'Cập nhật nhanh từ ghi chú & chấm lại',
+        });
+        closeExtractModal();
+        appState.uiStateOverride = 'auto';
+        syncStateChips();
+        renderDetailView();
+        showToast(`Đã cập nhật hồ sơ và chấm lại: ${kq.diem}/100 (${NHAN_MUC_DO[kq.mucDo]}).`);
+      }
     });
 
     document.querySelectorAll('[data-tab]').forEach((tab) => {
@@ -1557,7 +2068,12 @@
 
     el('btn-close-modal').addEventListener('click', closeModal);
     el('draft-modal').addEventListener('click', (e) => { if (e.target === el('draft-modal')) closeModal(); });
-    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && el('draft-modal').classList.contains('mo')) closeModal(); });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        if (el('draft-modal').classList.contains('mo')) closeModal();
+        if (el('extract-modal').classList.contains('mo')) closeExtractModal();
+      }
+    });
     el('inp-note').addEventListener('input', updateCounters);
     el('sel-channel').addEventListener('change', updateCounters);
     el('txt-draft').addEventListener('input', updateCounters);

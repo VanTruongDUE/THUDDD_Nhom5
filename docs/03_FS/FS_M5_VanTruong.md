@@ -1,12 +1,12 @@
-# FS — M5: AI Chấm điểm Khách tiềm năng & Soạn Tin nhắn Chăm sóc (`LeadPro`)
+# FS — M5: AI Chấm điểm Khách tiềm năng, Tách Hồ sơ & Soạn Tin nhắn Chăm sóc (`LeadPro`)
 
 | Mục | Nội dung |
 | --- | --- |
 | Người viết | Hồ Văn Trường (VT6 – AI Engineer) |
-| Phiên bản | `v1.1` — `19/12/2026` *(đồng bộ 16 AC `US-M5-01..04`, `ai-eval-design.md` v1.1 & kết quả Smoke Test Gemini)* |
-| Màn hình & Route | Thẻ, modal & tab Lịch sử AI trong `/quan-ly/lead/[id]`; `POST /api/ai/cham-diem-lead`, `POST /api/ai/soan-tin-nhan`, `PATCH /api/ai/tin-nhan/[id]`, `GET /api/ai/lich-su` |
+| Phiên bản | `v1.2` — `26/12/2026` *(bổ sung chức năng tách thông tin hồ sơ nhanh từ văn bản `POST /api/ai/tach-ho-so`, đồng bộ `18` AC `US-M5-01..04`, `prototype-m5.html` & `ai-eval-design.md` v1.2)* |
+| Màn hình & Route | Danh sách lead (modal Tạo nhanh từ văn bản), Thẻ/modal/tab Lịch sử AI trong `/quan-ly/lead/[id]`; `POST /api/ai/cham-diem-lead`, `POST /api/ai/soan-tin-nhan`, `POST /api/ai/tach-ho-so`, `PATCH /api/ai/tin-nhan/[id]`, `GET /api/ai/lich-su` |
 | Truy vết | `REQ-08`, `REQ-09` · `US-M5-01..04` · `BR-02`, `BR-05..09` · `D-04` |
-| Code dự kiến | `src/lib/ai/chamDiem.ts`, `soanTin.ts`, `guardrail.ts`, `llm.ts`, `src/app/api/ai/*` |
+| Code dự kiến | `src/lib/ai/chamDiem.ts`, `soanTin.ts`, `tachHoSo.ts`, `guardrail.ts`, `llm.ts`, `src/app/api/ai/*` |
 
 ## 1. Bảng trường dữ liệu & Kiểm tra hợp lệ
 
@@ -17,6 +17,9 @@
 | `giongDieu` (soạn tin) | Enum | Có | `LICH_SU` \| `THAN_THIEN` \| `CHUYEN_NGHIEP` | `400` `"Giọng điệu không hợp lệ"` |
 | `kenh` (soạn tin) | Enum | Có | `ZALO` \| `SMS` \| `EMAIL` | `400` `"Kênh gửi không hợp lệ"` |
 | `ghiChuThem` (soạn tin) | String | Không | Tối đa `200` ký tự | `400` `"Ghi chú tối đa 200 ký tự"` |
+| `vanBanTho` (tách hồ sơ) | String | Có | Không rỗng, `1..600` ký tự | `400` `"Vui lòng nhập đoạn văn bản"` · `"Đoạn văn tối đa 600 ký tự"` |
+| `cheDoTach` (tách hồ sơ) | Enum | Có | `TAO_MOI` \| `CAP_NHAT` | `400` `"Chế độ tách không hợp lệ"` |
+| `leadId` (khi `cheDoTach = CAP_NHAT`) | Int | Có điều kiện | Số nguyên dương, tồn tại & đúng phạm vi quyền (`BR-02`) | `400` · `403` · `404` |
 | `id` (`PATCH /api/ai/tin-nhan/[id]`) | Int | Có | Số nguyên dương, tồn tại & đúng phạm vi lead liên kết | `400` `"Mã bản nháp không hợp lệ"` · `403` · `404` `"Không tìm thấy bản nháp tin nhắn"` |
 | `trangThai` (`PATCH`) | Enum | Có | `DA_DUYET` \| `BO` (không cho duyệt lại bản đã `BO`) | `400` `"Trạng thái bản nháp không hợp lệ"` · `409` `"Bản nháp đã bị bỏ, không thể duyệt lại"` |
 | `noiDungNhap` (`PATCH`) | String | Không | Không rỗng, `SMS <= 200`, `ZALO`/`EMAIL <= 450` ký tự | `400` `"Nội dung tin nhắn vượt quá giới hạn ký tự của kênh"` |
@@ -63,6 +66,14 @@
 2. Truy vấn song song `DanhGiaAILead` và `TinNhanAI` theo `khachTiemNangId`, sắp xếp **`createdAt DESC`** (mới nhất lên trên).
 3. Trả `200 OK`: `{ danhGia: [...], tinNhan: [...] }` (lead mới chưa dùng AI trả mảng rỗng `[]` để UI hiển thị `.rong`).
 
+### 2.5. Tách thông tin hồ sơ từ đoạn văn bản (`POST /api/ai/tach-ho-so`)
+1. Xác thực phiên (`yeuCau()` → `401`), validate Zod (`vanBanTho` `1..600` ký tự, `cheDoTach` = `TAO_MOI` | `CAP_NHAT` → `400`).
+2. Nếu `cheDoTach === "CAP_NHAT"`, kiểm tra `leadId` tồn tại và đúng phạm vi quyền (`BR-02` → `403`/`404`, không gọi LLM).
+3. Lọc/ẩn SĐT `10` số và email trong `ghiChuDaLoc` trước khi gửi sang LLM hoặc trả về giao diện.
+4. Gọi Gemini Interactions API (`POST /v1beta/interactions`, `store: false`, `temperature: 0`, JSON Schema, timeout `15s`) với chuỗi dự phòng 3 tầng: **`gemini-4-hydrogen` → `gemini-3.5-flash-lite` (`429`/`503`) → bộ tách quy chuẩn `trichXuatHoSoTuVanBan` (`QUY_TAC`)**.
+5. Guardrail hậu kỳ: validate Zod, chỉ chấp nhận giá trị có căn cứ trong `vanBanTho`, ép **`null`** cho mọi trường không nêu (không tự suy đoán); tính trước `diemDuKien` và `mucDoDuKien` bằng `tinhDiemLead`.
+6. Trả `200 OK` kèm **`canXacNhanTruocLuu: true`** (**không tự ghi CSDL**). Chỉ khi nhân viên kiểm tra, chỉnh sửa và bấm **Xác nhận**, giao diện mới gọi API tạo/cập nhật của M2 rồi gọi lại `POST /api/ai/cham-diem-lead`.
+
 ## 3. Phân quyền (`BR-02`)
 | Thao tác | `NV_KINH_DOANH` | `TRUONG_NHOM` | `GIAM_DOC` / `ADMIN` |
 | --- | --- | --- | --- |
@@ -99,8 +110,20 @@ QUY TẮC BẮT BUỘC:
 Trả về DUY NHẤT JSON đúng schema.
 ```
 
+### 5.3. Prompt 3 — Tách thông tin hồ sơ từ đoạn văn bản (`tachHoSo`)
+```text
+Bạn là trợ lý trích xuất dữ liệu khách hàng tiềm năng cho hệ thống CRM bất động sản LeadPro.
+QUY TẮC BẮT BUỘC:
+1. CHỈ trích xuất thông tin xuất hiện rõ ràng trong VAN_BAN_THO: ho_ten, khu_vuc_quan_tam, ngan_sach_min_ty, ngan_sach_max_ty, thoi_gian_mua_du_kien, nguon.
+2. Nếu một trường KHÔNG được nêu trong văn bản: BẮT BUỘC trả về null. TUYỆT ĐỐI KHÔNG tự suy đoán hay điền giá trị mặc định.
+3. Chuẩn hóa thoi_gian_mua_du_kien đúng enum: DUOI_30_NGAY | TU_1_DEN_3_THANG | TU_3_DEN_6_THANG | TREN_6_THANG | null.
+4. Chuẩn hóa nguon đúng enum: GIOI_THIEU | SU_KIEN | WEBSITE | ZALO | FACEBOOK | GOI_DIEN | null.
+5. Không lặp lại số điện thoại đầy đủ hay email cá nhân trong ghi_chu_da_loc.
+Trả về DUY NHẤT JSON đúng schema.
+```
+
 ## 6. Tài liệu Kiểm thử liên quan
 - Thiết kế AI & 10 tình huống mẫu BC1 (+ kết quả Smoke Test `19/12/2026`): [`../04_Test/ai-eval-design.md`](../04_Test/ai-eval-design.md)
-- Bộ 20 tình huống đánh giá tự động BC2: [`../04_Test/ai-eval-set.json`](../04_Test/ai-eval-set.json)
+- Bộ 22 tình huống đánh giá tự động BC2 (`AI-01..AI-22`, gồm thêm 2 ca tách văn bản): [`../04_Test/ai-eval-set.json`](../04_Test/ai-eval-set.json)
 - Báo cáo kết quả đánh giá BC2: [`../04_Test/ai-eval-result.md`](../04_Test/ai-eval-result.md)
 - Test cases cả nhóm: [`../04_Test/test-cases.md`](../04_Test/test-cases.md)

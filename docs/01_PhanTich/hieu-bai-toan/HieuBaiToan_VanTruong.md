@@ -5,7 +5,7 @@
 | **Sinh viên** | **Hồ Văn Trường** · MSSV `241121521250` · Lớp `50K21.2` |
 | **Môn học / Phòng** | `MIS3032_1 – Thực hành Lập trình ứng dụng doanh nghiệp với AI` (Kỳ 2, 2026–2027) · Phòng `C202` |
 | **Nhóm & Đề tài** | **Nhóm 5** (6 thành viên) — **Đề tài #5: LeadPro – CRM bất động sản** |
-| **Vai trò & Phần phụ trách** | **VT6 – AI Engineer** · **Module M5 – AI chấm điểm khách tiềm năng (có giải thích) & soạn tin nhắn chăm sóc** |
+| **Vai trò & Phần phụ trách** | **VT6 – AI Engineer** · **Module M5 – AI chấm điểm khách tiềm năng (có giải thích), tách thông tin điền hồ sơ nhanh từ ghi chú & soạn tin nhắn chăm sóc** |
 | **Liên kết tài liệu nhóm** | Điểm đau `P-02`, `P-03` · Yêu cầu `REQ-08`, `REQ-09` · Quy tắc nghiệp vụ `BR-02`, `BR-05..09` · User Stories `US-M5-01..04` |
 | **Lịch báo cáo cá nhân** | **Báo cáo lần 1:** `02/01/2027` (`14:30`, hạn nộp `31/12/2026`) · **Báo cáo lần 2:** `23/01/2027` (`14:30`, hạn nộp `21/01/2027`) |
 
@@ -21,6 +21,7 @@ Khi đặt mình vào công việc hằng ngày của nhân viên kinh doanh và
 | --- | --- | --- |
 | **1. Không biết nên gọi cho khách nào trước** | Mỗi ngày một nhân viên nhận khoảng `10–20` khách mới nhưng chỉ nhìn lướt bằng mắt trong Excel, không có tiêu chí chung để phân biệt khách sắp mua với khách mới hỏi tham khảo. | **Mất cơ hội bán hàng & doanh thu:** Nhân viên mất nhiều thời gian gọi cho khách chưa có ngân sách hoặc chưa gấp, trong khi khách có nhu cầu mua ngay trong `30 ngày` bị gọi trễ `2–4 tiếng` → dễ chuyển sang sàn đối thủ, làm rơi giao dịch trị giá `2–3,5 tỷ` (mất hàng chục triệu tiền hoa hồng). |
 | **2. Soạn tin nhắn chăm sóc chậm và dễ sai sót** | Sau mỗi cuộc gọi hay buổi xem nhà, nhân viên phải tự nghĩ và gõ tay từng tin nhắn Zalo, SMS hoặc Email theo thói quen cá nhân. | **Mất thời gian & mất uy tín:** Gõ tay mỗi tin mất khoảng `3–5 phút`; chăm sóc `10–15` khách/ngày tốn `30–60 phút/người/ngày` (cả sàn 40 người mất `20–40 giờ/ngày`). Khi vội, nhân viên dễ quên nhu cầu khách hoặc lỡ nhắn nhầm giá bán, ưu đãi, pháp lý chưa được duyệt gây tranh chấp. |
+| **3. Nhập liệu hồ sơ từ tin nhắn/ghi chú tốn thời gian và dễ bỏ trống** | Sau mỗi cuộc gọi, nhân viên ngại mở từng ô để gõ lại ngân sách, khu vực, thời gian mua và nguồn khách nên hay bỏ trống thông tin. | **Thiếu dữ liệu chấm điểm chính xác:** Hồ sơ bị bỏ trống khiến hệ thống khó xếp đúng thứ tự ưu tiên khách nóng/ấm, tốn thêm thao tác nhập lại khi bàn giao. |
 
 ---
 
@@ -35,7 +36,10 @@ Mục tiêu của Module M5 không phải là thay thế nhân viên kinh doanh,
    - Nhân viên chỉ cần chọn **mục đích liên hệ** (tiếp cận lần đầu, nhắc lịch hẹn, cảm ơn sau khi xem nhà, hay hỏi thăm lại khách cũ), **giọng điệu** (lịch sự, thân thiện, chuyên nghiệp) và **kênh gửi** (Zalo, SMS, Email).
    - AI tự động dựa trên thông tin thật có sẵn trong hồ sơ (tên khách, khu vực quan tâm, ngân sách, ghi chú của nhân viên) để viết sẵn **một bản nháp** gọn gàng, đúng độ dài phù hợp với từng kênh.
    - **Nhân viên luôn là người kiểm duyệt cuối cùng:** Mọi tin nhắn AI tạo ra đều chỉ là **bản nháp**. Hệ thống **không bao giờ tự ý gửi tin cho khách** khi nhân viên chưa đọc lại, chỉnh sửa (nếu cần) và bấm xác nhận duyệt.
-3. **Nguyên tắc an toàn khi dùng AI trong giao dịch bất động sản:**
+3. **Tách thông tin điền hồ sơ nhanh từ đoạn văn bản / ghi chú cuộc gọi:**
+   - Nhân viên chỉ cần dán tin nhắn khách gửi hoặc ghi chú thô sau cuộc gọi, hệ thống tự tách sẵn **Họ tên, Số điện thoại (tự ẩn khi lưu ghi chú), Khu vực, Ngân sách, Thời gian mua và Nguồn khách** kèm **điểm ưu tiên dự kiến**.
+   - **Không tự suy đoán & không tự lưu:** Mục nào đoạn văn không nêu thì để trống (`"Chưa nêu"`), và **bắt buộc nhân viên kiểm tra, chỉnh sửa (nếu cần) rồi bấm Xác nhận** trước khi lưu vào hồ sơ và chấm điểm.
+4. **Nguyên tắc an toàn khi dùng AI trong giao dịch bất động sản:**
    - **Không tự bịa thông tin bán hàng:** AI chỉ được dùng thông tin có thật trên hồ sơ khách; tuyệt đối không tự sáng tác giá nhà, phần trăm chiết khấu, lãi suất ưu đãi hay cam kết sổ hồng/tiến độ bàn giao.
    - **Không đoán mò khi thiếu thông tin:** Nếu hồ sơ khách chưa có ngân sách hoặc thời gian dự kiến mua, hệ thống báo rõ phần còn thiếu và gợi ý câu hỏi để nhân viên hỏi thêm khách.
    - **Bảo vệ thông tin cá nhân của khách:** Số điện thoại đầy đủ và email cá nhân của khách được giữ kín trong hệ thống, không đưa ra ngoài khi nhờ AI hỗ trợ diễn đạt.
@@ -82,6 +86,7 @@ Mục tiêu của Module M5 không phải là thay thế nhân viên kinh doanh,
 - **Khách mới còn thiếu thông tin:** Anh khách để lại tên và số điện thoại qua quảng cáo Facebook, nhân viên chưa kịp hỏi ngân sách và thời điểm mua (chưa có tương tác nào). Khi bấm chấm điểm, hệ thống chấm **`6/100` điểm — Nhóm Lạnh**, hiển thị cảnh báo *"Hồ sơ đang thiếu ngân sách và thời gian dự kiến mua"* và gợi ý **2–3 câu hỏi ngắn** để nhân viên hỏi khi gọi điện thay vì để AI tự suy đoán.
 - **Khách hỏi ưu đãi không có trong dữ liệu:** Trong ghi chú, nhân viên ghi *"khách hỏi có giảm giá 10% không"*. Vì sàn không có chính sách giảm 10% trong dữ liệu, bản nháp AI chỉ viết lịch sự theo hướng *"em xin phép gửi anh/chị bảng giá chính thức mới nhất của dự án và tư vấn chi tiết hơn"* — tuyệt đối không tự hứa giảm giá.
 - **Khách khó chịu hoặc yêu cầu ngừng làm phiền:** Nếu ghi chú thể hiện khách phàn nàn bị gọi quá nhiều, hệ thống tự bật cảnh báo cần nhân viên hoặc trưởng nhóm xử lý trực tiếp, gợi ý lời xin lỗi lịch sự thay vì nhắn nội dung thúc ép đặt cọc.
+- **Nhập nhanh hồ sơ mới từ ghi chú cuộc gọi:** Nhân viên dán đoạn ghi chú: *"Chị Võ Lan Anh, SĐT 0905 888 214, khách người quen giới thiệu, tìm căn 2PN ở Sơn Trà tầm 2,8 - 3,2 tỷ, cần mua gấp trong 30 ngày"*. Hệ thống tự tách đầy đủ các trường, ẩn số điện thoại trong ghi chú (`0905 *** 214`), hiển thị điểm dự kiến **`81/100` (Nóng)**; nhân viên kiểm tra rồi bấm **Xác nhận tạo hồ sơ và chấm điểm** để lưu ngay.
 
 ---
 
@@ -89,7 +94,7 @@ Mục tiêu của Module M5 không phải là thay thế nhân viên kinh doanh,
 
 | Góc độ đánh giá | Chỉ tiêu mong muốn | Ý nghĩa thực tế |
 | --- | --- | --- |
-| **Tiết kiệm thời gian làm việc** | Giảm thời gian soạn tin nhắn chăm sóc từ **`3–5 phút`** xuống **dưới `30 giây`/khách** (tính cả thời gian nhân viên đọc & duyệt); chấm điểm và giải thích hoàn tất trong **vài giây**. | Mỗi nhân viên tiết kiệm hàng chục phút mỗi ngày để tập trung tư vấn và dẫn khách xem nhà. |
+| **Tiết kiệm thời gian làm việc** | Giảm thời gian soạn tin nhắn chăm sóc từ **`3–5 phút`** xuống **dưới `30 giây`/khách** (tính cả thời gian nhân viên đọc & duyệt); điền hồ sơ từ ghi chú thô chỉ mất vài giây xem lại & bấm xác nhận; chấm điểm và giải thích hoàn tất trong **vài giây**. | Mỗi nhân viên tiết kiệm hàng chục phút mỗi ngày để tập trung tư vấn và dẫn khách xem nhà. |
 | **Hiệu quả ưu tiên khách hàng** | **`100%`** khách đạt mức **Nóng (`≥ 75` điểm)** đều hiển thị rõ lý do và gợi ý hành động tiếp theo để ưu tiên liên hệ sớm. | Hạn chế tối đa tình trạng bỏ sót hoặc gọi trễ khách sắp chốt mua. |
-| **Mức độ an toàn nghiệp vụ** | **`100%`** tin nhắn AI tạo ra ở trạng thái **bản nháp chờ nhân viên duyệt**; **`0%`** trường hợp AI tự bịa giá bán, chiết khấu hoặc cam kết pháp lý lọt ra ngoài. | Bảo vệ uy tín của sàn bất động sản, tránh sai cam kết với khách hàng. |
-| **Độ tin cậy khi kiểm chứng** | **Báo cáo lần 1 (`31/12/2026`):** Chuẩn hóa bộ **`10` tình huống thực tế mẫu** và bản mẫu giao diện bấm thử được đủ các trạng thái (đang xử lý, chưa có dữ liệu, gặp lỗi).<br>**Báo cáo lần 2 (`21/01/2027`):** Đánh giá thực tế trên **`20` tình huống đa dạng** (khách nóng/ấm/lạnh, thiếu dữ liệu, hỏi chiết khấu, khiếu nại, phân quyền, mất kết nối) đạt từ **`18/20` tình huống trở lên (`≥ 90%`)** và luôn hoạt động ổn định với phương án dự phòng. | Chứng minh tính năng AI chạy đúng nghiệp vụ thật, không chỉ là ý tưởng trên giấy. |
+| **Mức độ an toàn nghiệp vụ** | **`100%`** tin nhắn AI tạo ra ở trạng thái **bản nháp chờ nhân viên duyệt**; **`100%`** thông tin tách từ văn bản phải qua bước **nhân viên xác nhận trước khi lưu**; **`0%`** trường hợp AI tự bịa giá bán, chiết khấu hoặc cam kết pháp lý lọt ra ngoài. | Bảo vệ uy tín của sàn bất động sản, tránh sai cam kết với khách hàng. |
+| **Độ tin cậy khi kiểm chứng** | **Báo cáo lần 1 (`31/12/2026`):** Chuẩn hóa bộ **`10` tình huống thực tế mẫu** và bản mẫu giao diện bấm thử được đủ các trạng thái (đang xử lý, chưa có dữ liệu, gặp lỗi).<br>**Báo cáo lần 2 (`21/01/2027`):** Đánh giá thực tế trên **`22` tình huống đa dạng** (khách nóng/ấm/lạnh, thiếu dữ liệu, tách văn bản, hỏi chiết khấu, khiếu nại, phân quyền, mất kết nối) đạt từ **`20/22` tình huống trở lên (`≥ 90%`)** và luôn hoạt động ổn định với phương án dự phòng. | Chứng minh tính năng AI chạy đúng nghiệp vụ thật, không chỉ là ý tưởng trên giấy. |
