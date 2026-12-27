@@ -1,0 +1,2083 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light" />
+  <title>LeadPro — CRM Bất động sản</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      color-scheme: light;
+      --mau-nen: #FAF9F6;
+      --mau-trang: #FFFFFF;
+      --mau-nen-phu: #F3F1EC;
+      --mau-vien: #E6E3DC;
+      --mau-vien-dam: #D1CCC2;
+
+      --mau-chu: #18181B;
+      --mau-chu-phu: #52525B;
+      --mau-chu-nhe: #71717A;
+
+      --mau-chinh: #1446A0;
+      --mau-chinh-dam: #0E347A;
+      --mau-chinh-nhat: #EDF2FC;
+
+      --mau-thanh-cong: #15803D;
+      --mau-thanh-cong-nhat: #EEF8F1;
+      --mau-canh-bao: #B45309;
+      --mau-canh-bao-nhat: #FEF5E7;
+      --mau-loi: #B91C1C;
+      --mau-loi-nhat: #FDF1F1;
+
+      --bo-goc: 10px;
+      --bo-goc-nho: 8px;
+      --bong-nho: 0 1px 2px rgba(24, 24, 27, 0.04);
+      --bong-noi: 0 18px 40px rgba(24, 24, 27, 0.14), 0 2px 6px rgba(24, 24, 27, 0.05);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    ::selection { background: #DCE7FA; color: var(--mau-chinh-dam); }
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #D6D2C9; border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #B8B2A6; }
+
+    html, body {
+      margin: 0; padding: 0;
+      font-family: 'Be Vietnam Pro', 'Segoe UI', system-ui, sans-serif;
+      font-size: 16px; line-height: 1.55;
+      color: var(--mau-chu); background: var(--mau-nen);
+      -webkit-font-smoothing: antialiased;
+      caret-color: var(--mau-chinh);
+    }
+    h1, h2, h3 {
+      font-family: 'Plus Jakarta Sans', 'Be Vietnam Pro', sans-serif;
+      letter-spacing: -0.025em; margin: 0; color: var(--mau-chu);
+    }
+    button, input, select, textarea {
+      font-family: inherit; font-size: 14px; color: inherit;
+      -webkit-tap-highlight-color: transparent;
+    }
+    button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+      outline: 2px solid var(--mau-chinh); outline-offset: 2px;
+    }
+    .icon { width: 17px; height: 17px; flex-shrink: 0; vertical-align: middle; }
+    .num { font-variant-numeric: tabular-nums; }
+    .an { display: none !important; }
+
+    /* ===== TOP FLOATING COMMAND BAR (NO LEFT SIDEBAR) ===== */
+    .topbar {
+      position: sticky; top: 0; z-index: 30;
+      height: 64px; padding: 0 28px;
+      background: rgba(250, 249, 246, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--mau-vien);
+      display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 16px;
+    }
+    .brand {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 17px; font-weight: 800; letter-spacing: -0.03em; color: var(--mau-chu);
+      border: none; background: transparent; padding: 0; cursor: pointer;
+    }
+    .brand-mark {
+      width: 30px; height: 30px; border-radius: 8px;
+      background: var(--mau-chinh); color: #FFFFFF;
+      display: grid; place-items: center;
+    }
+
+    .nav-center { display: flex; justify-content: center; overflow-x: auto; }
+    .nav-dock {
+      display: inline-flex; align-items: center; gap: 2px;
+      padding: 4px; border-radius: 12px;
+      background: var(--mau-nen-phu); border: 1px solid var(--mau-vien);
+    }
+    .nav-pill {
+      display: inline-flex; align-items: center; gap: 7px;
+      min-height: 38px; padding: 0 13px; border-radius: 8px;
+      border: 1px solid transparent; background: transparent;
+      color: var(--mau-chu-phu); font-size: 14px; font-weight: 500;
+      cursor: pointer; white-space: nowrap;
+      transition: background-color 140ms ease, color 140ms ease, box-shadow 140ms ease;
+    }
+    .nav-pill:hover { color: var(--mau-chu); background: rgba(255, 255, 255, 0.65); }
+    .nav-pill.active {
+      background: var(--mau-trang); color: var(--mau-chinh-dam); font-weight: 600;
+      border-color: var(--mau-vien); box-shadow: var(--bong-nho);
+    }
+
+    .topbar-right { display: flex; align-items: center; gap: 8px; position: relative; }
+    .top-btn {
+      display: inline-flex; align-items: center; gap: 7px;
+      min-height: 38px; padding: 0 11px; border-radius: var(--bo-goc-nho);
+      border: 1px solid var(--mau-vien-dam); background: var(--mau-trang);
+      color: var(--mau-chu-phu); font-size: 13px; font-weight: 500; cursor: pointer;
+      transition: border-color 140ms ease, color 140ms ease, background-color 140ms ease;
+    }
+    .top-btn:hover, .top-btn.active {
+      border-color: var(--mau-chinh); background: var(--mau-chinh-nhat); color: var(--mau-chinh-dam);
+    }
+    .kbd {
+      font-size: 13px; font-weight: 600; color: var(--mau-chu-phu);
+      background: var(--mau-nen-phu); border: 1px solid var(--mau-vien);
+      padding: 0 6px; border-radius: 5px; line-height: 1.4;
+    }
+    .avatar-btn {
+      display: inline-flex; align-items: center; gap: 8px; padding: 3px 9px 3px 3px;
+      border-radius: 999px; border: 1px solid var(--mau-vien); background: var(--mau-trang);
+      cursor: pointer; font-size: 13px; color: var(--mau-chu);
+      transition: border-color 140ms ease;
+    }
+    .avatar-btn:hover { border-color: var(--mau-chinh); }
+    .avatar {
+      width: 32px; height: 32px; border-radius: 50%;
+      background: var(--mau-chinh-nhat); color: var(--mau-chinh-dam);
+      font-weight: 700; font-size: 13px; display: grid; place-items: center;
+    }
+    .user-popover {
+      position: absolute; top: 50px; right: 0; width: 240px;
+      background: var(--mau-trang); border: 1px solid var(--mau-vien-dam);
+      border-radius: var(--bo-goc); box-shadow: var(--bong-noi); padding: 12px; z-index: 40;
+    }
+    .user-pop-meta { padding-bottom: 10px; border-bottom: 1px solid var(--mau-vien); margin-bottom: 8px; }
+    .user-pop-meta strong { display: block; font-size: 14px; }
+    .user-pop-meta span { font-size: 13px; color: var(--mau-chu-phu); }
+
+    /* Collapsible State Preview Bar (for BC1 3-state & fallback demo) */
+    .state-drawer {
+      background: var(--mau-nen-phu); border-bottom: 1px solid var(--mau-vien); padding: 10px 28px;
+    }
+    .state-drawer-inner {
+      max-width: 1360px; margin: 0 auto;
+      display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px;
+    }
+    .state-label { font-size: 13px; font-weight: 600; color: var(--mau-chu); }
+    .chip-btn {
+      min-height: 36px; padding: 0 12px; border-radius: var(--bo-goc-nho);
+      border: 1px solid var(--mau-vien-dam); background: var(--mau-trang);
+      color: var(--mau-chu); font-size: 13px; font-weight: 500; cursor: pointer;
+      transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+    }
+    .chip-btn:hover { border-color: var(--mau-chinh); }
+    .chip-btn.active { background: var(--mau-chinh); color: #FFFFFF; border-color: var(--mau-chinh); }
+    .toggle-fallback {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 13px; color: var(--mau-chu); cursor: pointer; margin-left: auto;
+    }
+    .toggle-fallback input { width: 15px; height: 15px; accent-color: var(--mau-canh-bao); cursor: pointer; }
+
+    /* ===== MAIN WORKSPACE ===== */
+    .canvas { max-width: 1360px; margin: 0 auto; padding: 30px 28px 64px; }
+    .page-head {
+      display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between;
+      gap: 16px; margin-bottom: 24px;
+    }
+    .page-head h1 { font-size: 28px; font-weight: 800; line-height: 1.2; }
+    .page-desc { margin: 6px 0 0; font-size: 15px; color: var(--mau-chu-phu); max-width: 66ch; }
+
+    .metric-ribbon {
+      display: flex; flex-wrap: wrap; align-items: stretch;
+      background: var(--mau-trang); border: 1px solid var(--mau-vien);
+      border-radius: var(--bo-goc); margin-bottom: 20px; overflow: hidden;
+    }
+    .metric-cell {
+      flex: 1 1 180px; padding: 16px 22px; border: none; border-right: 1px solid var(--mau-vien);
+      background: transparent; text-align: left; cursor: pointer;
+      display: flex; flex-direction: column; gap: 2px;
+      transition: background-color 140ms ease;
+    }
+    .metric-cell:last-child { border-right: none; }
+    .metric-cell:hover { background: var(--mau-nen); }
+    .metric-cell.active { background: var(--mau-chinh-nhat); }
+    .metric-label { font-size: 13px; font-weight: 500; color: var(--mau-chu-phu); }
+    .metric-num { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 28px; font-weight: 800; line-height: 1.2; margin-top: 2px; }
+    .metric-sub { font-size: 13px; color: var(--mau-chu-nhe); }
+    .c-nong { color: var(--mau-loi); }
+    .c-am { color: var(--mau-canh-bao); }
+    .c-ok { color: var(--mau-thanh-cong); }
+    .c-chinh { color: var(--mau-chinh); }
+
+    /* Buttons & Inputs */
+    .nut {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      min-height: 44px; padding: 0 18px; border-radius: var(--bo-goc-nho);
+      border: 1px solid transparent; background: var(--mau-chinh); color: #FFFFFF;
+      font-size: 14px; font-weight: 600; cursor: pointer;
+      transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+    }
+    .nut:hover:not(:disabled) { background: var(--mau-chinh-dam); }
+    .nut:disabled { opacity: 0.45; cursor: not-allowed; }
+    .nut-phu { background: var(--mau-trang); color: var(--mau-chu); border-color: var(--mau-vien-dam); }
+    .nut-phu:hover:not(:disabled) { background: var(--mau-nen-phu); border-color: #B8B2A6; }
+    .nut-nguy { background: var(--mau-trang); color: var(--mau-loi); border-color: #E8C0C0; }
+    .nut-nguy:hover:not(:disabled) { background: var(--mau-loi-nhat); }
+    .nut-nho { min-height: 36px; padding: 0 12px; font-size: 13px; }
+    .nut-chu { background: transparent; color: var(--mau-chinh); min-height: 36px; padding: 0 10px; font-size: 13px; font-weight: 600; }
+    .nut-chu:hover { background: var(--mau-chinh-nhat); }
+    .nut-full { width: 100%; }
+
+    .toolbar {
+      display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr; gap: 10px; margin-bottom: 12px; align-items: center;
+    }
+    .o-tim { position: relative; display: flex; align-items: center; }
+    .o-tim .icon { position: absolute; left: 13px; color: var(--mau-chu-nhe); pointer-events: none; }
+    .o-input, .o-select, .truong input, .truong select, .truong textarea {
+      width: 100%; min-height: 44px; padding: 0 14px;
+      border: 1px solid var(--mau-vien-dam); border-radius: var(--bo-goc-nho);
+      background: var(--mau-trang); color: var(--mau-chu); font-size: 14px;
+      transition: border-color 140ms ease, box-shadow 140ms ease;
+    }
+    .o-tim .o-input { padding-left: 38px; }
+    .truong textarea { padding: 10px 14px; resize: vertical; line-height: 1.55; }
+    .o-select, .truong select {
+      appearance: none; -webkit-appearance: none; padding-right: 36px; cursor: pointer;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2352525B' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+      background-repeat: no-repeat; background-position: right 12px center; background-size: 16px;
+    }
+    .o-input:focus, .o-select:focus, .truong input:focus, .truong select:focus, .truong textarea:focus {
+      outline: none; border-color: var(--mau-chinh); box-shadow: 0 0 0 3px rgba(20, 70, 160, 0.14);
+    }
+
+    /* Tables & Panels */
+    .table-meta {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 8px; margin-bottom: 10px; font-size: 13px; color: var(--mau-chu-phu); min-height: 36px;
+    }
+    .surface { background: var(--mau-trang); border: 1px solid var(--mau-vien); border-radius: var(--bo-goc); overflow: hidden; }
+    .panel { background: var(--mau-trang); border: 1px solid var(--mau-vien); border-radius: var(--bo-goc); padding: 24px; }
+    .panel h2 { font-size: 17px; font-weight: 700; margin-bottom: 14px; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { text-align: left; padding: 14px 18px; border-bottom: 1px solid var(--mau-vien); vertical-align: middle; }
+    tbody tr:last-child td { border-bottom: none; }
+    th { background: var(--mau-nen-phu); color: var(--mau-chu-phu); font-weight: 600; font-size: 13px; white-space: nowrap; }
+    .row-item { cursor: pointer; }
+    .row-item td { transition: background-color 140ms ease; }
+    .row-item:hover td { background: #F7F6F2; }
+    .row-item.ngoai-pham-vi td { background: #FAF9F6; }
+    .row-item.ngoai-pham-vi .row-title { color: var(--mau-chu-phu); }
+    .row-title { font-weight: 600; color: var(--mau-chu); display: block; }
+    .row-sub { font-size: 13px; color: var(--mau-chu-phu); display: block; margin-top: 2px; }
+    .col-right { text-align: right; }
+
+    .dot-indicator { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; white-space: nowrap; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+    .dot-NONG { background: var(--mau-loi); }
+    .dot-AM { background: var(--mau-canh-bao); }
+    .dot-LANH { background: #64748B; }
+    .dot-NONE { background: #CBD5E1; }
+
+    .tag {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 3px 10px; border-radius: 6px; font-size: 13px; font-weight: 500; white-space: nowrap;
+    }
+    .tag-chinh { background: var(--mau-chinh-nhat); color: var(--mau-chinh-dam); }
+    .tag-ok { background: var(--mau-thanh-cong-nhat); color: var(--mau-thanh-cong); }
+    .tag-am { background: var(--mau-canh-bao-nhat); color: var(--mau-canh-bao); }
+    .tag-loi { background: var(--mau-loi-nhat); color: var(--mau-loi); }
+    .tag-trung { background: var(--mau-nen-phu); color: var(--mau-chu-phu); }
+
+    /* ===== DEDICATED FULL-PAGE LEAD DETAIL (/quan-ly/lead/[id]) ===== */
+    .detail-bar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 12px; margin-bottom: 20px; padding-bottom: 16px; border-bottom: 1px solid var(--mau-vien);
+    }
+    .back-btn {
+      display: inline-flex; align-items: center; gap: 8px; padding: 6px 0;
+      border: none; background: transparent; color: var(--mau-chu-phu);
+      font-size: 14px; font-weight: 600; cursor: pointer;
+    }
+    .back-btn:hover { color: var(--mau-chinh-dam); }
+    .detail-grid { display: grid; grid-template-columns: 340px minmax(0, 1fr); gap: 28px; align-items: start; }
+    .dossier { background: var(--mau-trang); border: 1px solid var(--mau-vien); border-radius: var(--bo-goc); padding: 22px; }
+    .dossier-head { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 16px; }
+    .dossier-head h1 { font-size: 22px; font-weight: 800; line-height: 1.25; }
+    .detail-dl { margin: 0 0 18px; }
+    .detail-row { padding: 10px 0; border-bottom: 1px solid var(--mau-vien); }
+    .detail-row:last-child { border-bottom: none; }
+    .detail-row dt { font-size: 13px; color: var(--mau-chu-phu); margin-bottom: 2px; }
+    .detail-row dd { margin: 0; font-size: 14px; font-weight: 500; color: var(--mau-chu); }
+    .privacy-note {
+      display: inline-flex; align-items: center; gap: 6px; margin-top: 6px;
+      font-size: 13px; color: var(--mau-thanh-cong); font-weight: 500;
+    }
+
+    .ops-col { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+    .score-banner {
+      background: var(--mau-trang); border: 1px solid var(--mau-vien);
+      border-radius: var(--bo-goc); padding: 22px 24px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px;
+    }
+    .score-left { display: flex; align-items: center; gap: 20px; }
+    .score-big { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 46px; font-weight: 800; line-height: 1; }
+    .score-denom { font-size: 15px; color: var(--mau-chu-phu); font-weight: 500; margin-left: 2px; }
+    .score-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+
+    .analysis-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .meter-list { display: flex; flex-direction: column; gap: 12px; }
+    .meter-row { display: flex; justify-content: space-between; font-size: 14px; margin-bottom: 5px; }
+    .meter { height: 6px; border-radius: 999px; background: var(--mau-nen-phu); overflow: hidden; }
+    .meter > div { height: 100%; border-radius: 999px; background: var(--mau-chinh); transition: width 220ms ease; }
+    .reason-list { margin: 0 0 16px; padding-left: 18px; font-size: 14px; display: flex; flex-direction: column; gap: 8px; }
+    .next-action {
+      padding: 13px 15px; border-radius: var(--bo-goc-nho);
+      background: var(--mau-chinh-nhat); border: 1px solid #CFDDF6;
+      font-size: 14px; color: var(--mau-chinh-dam);
+    }
+    .next-action strong { display: block; font-size: 13px; margin-bottom: 2px; }
+
+    .tab-bar { display: flex; gap: 20px; border-bottom: 1px solid var(--mau-vien); margin-bottom: 16px; }
+    .tab-btn {
+      min-height: 42px; padding: 0 2px; border: none; border-bottom: 2px solid transparent;
+      background: transparent; color: var(--mau-chu-phu); font-size: 14px; font-weight: 500;
+      cursor: pointer; margin-bottom: -1px;
+    }
+    .tab-btn.active { color: var(--mau-chinh-dam); border-bottom-color: var(--mau-chinh); font-weight: 600; }
+
+    /* ===== PIPELINE, KPI, TEAM, UIKIT ===== */
+    .pipeline-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; align-items: start; }
+    .stage-col { background: var(--mau-nen-phu); border: 1px solid var(--mau-vien); border-radius: var(--bo-goc); padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+    .stage-head { display: flex; align-items: center; justify-content: space-between; padding-bottom: 8px; border-bottom: 1px solid var(--mau-vien-dam); }
+    .stage-head h2 { font-size: 15px; font-weight: 700; }
+    .deal-item { background: var(--mau-trang); border: 1px solid var(--mau-vien); border-radius: var(--bo-goc-nho); padding: 14px; transition: border-color 140ms ease; }
+    .deal-item:hover { border-color: var(--mau-chinh); }
+    .deal-foot { display: flex; align-items: center; justify-content: space-between; margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--mau-vien); }
+    .deal-val { font-weight: 700; color: var(--mau-chinh-dam); }
+
+    .two-col { display: grid; grid-template-columns: 1.2fr 1fr; gap: 20px; align-items: start; }
+    .funnel-row { margin-bottom: 14px; }
+    .funnel-row:last-child { margin-bottom: 0; }
+    .funnel-top { display: flex; justify-content: space-between; font-size: 14px; margin-bottom: 6px; }
+    .swatch-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(145px, 1fr)); gap: 10px; }
+    .swatch { border: 1px solid var(--mau-vien); border-radius: var(--bo-goc-nho); overflow: hidden; background: var(--mau-trang); }
+    .swatch-color { height: 46px; border-bottom: 1px solid var(--mau-vien); }
+    .swatch-info { padding: 8px 10px; font-size: 13px; }
+    .swatch-info strong { display: block; }
+    .swatch-info span { color: var(--mau-chu-phu); }
+
+    /* States & Alerts */
+    .states-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 16px; }
+    .state-box {
+      background: var(--mau-trang); border: 1px solid var(--mau-vien); border-radius: var(--bo-goc);
+      padding: 28px 20px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px;
+    }
+    .state-empty { border-style: dashed; border-color: var(--mau-vien-dam); background: var(--mau-nen); }
+    .state-error { background: var(--mau-loi-nhat); border-color: #E8C0C0; color: var(--mau-loi); }
+    .spinner { width: 26px; height: 26px; border: 2.5px solid #D5E0F5; border-top-color: var(--mau-chinh); border-radius: 50%; animation: spin 0.75s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .alert-box {
+      padding: 12px 14px; border-radius: var(--bo-goc-nho); font-size: 14px;
+      border: 1px solid transparent; display: flex; align-items: flex-start; gap: 10px; line-height: 1.5;
+    }
+    .alert-ok { background: var(--mau-thanh-cong-nhat); color: var(--mau-thanh-cong); border-color: #BFE3C9; }
+    .alert-warn { background: var(--mau-canh-bao-nhat); color: var(--mau-canh-bao); border-color: #F3D5A8; }
+    .alert-err { background: var(--mau-loi-nhat); color: var(--mau-loi); border-color: #EBC2C2; }
+
+    /* ===== MODALS (DRAFT, EXTRACT, CMD+K) ===== */
+    .modal-nen {
+      position: fixed; inset: 0; z-index: 60;
+      background: rgba(24, 24, 27, 0.45); backdrop-filter: blur(4px);
+      display: flex; align-items: center; justify-content: center; padding: 16px;
+      opacity: 0; visibility: hidden; pointer-events: none;
+      transition: opacity 160ms ease, visibility 160ms ease;
+    }
+    .modal-nen.mo { opacity: 1; visibility: visible; pointer-events: auto; }
+    .modal {
+      width: 100%; max-width: 660px; max-height: 92vh; overflow-y: auto;
+      background: var(--mau-trang); border: 1px solid var(--mau-vien-dam);
+      border-radius: 14px; padding: 24px; box-shadow: var(--bong-noi);
+      transform: translateY(8px) scale(0.99);
+      transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .modal-nen.mo .modal { transform: translateY(0) scale(1); }
+    .modal-dau {
+      display: flex; justify-content: space-between; align-items: flex-start; gap: 12px;
+      padding-bottom: 14px; border-bottom: 1px solid var(--mau-vien); margin-bottom: 18px;
+    }
+    .modal-dau h2 { font-size: 19px; font-weight: 700; line-height: 1.3; }
+    .modal-sub { margin: 4px 0 0; font-size: 13px; color: var(--mau-chu-phu); }
+    .nut-dong {
+      width: 40px; height: 40px; flex-shrink: 0; border-radius: var(--bo-goc-nho);
+      border: 1px solid transparent; background: transparent; color: var(--mau-chu-phu);
+      cursor: pointer; display: grid; place-items: center;
+    }
+    .nut-dong:hover { background: var(--mau-nen-phu); color: var(--mau-chu); }
+
+    .form-luoi { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 14px; }
+    .form-luoi-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 12px; }
+    .truong { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+    .form-luoi-2 .truong { margin-bottom: 0; }
+    .truong label {
+      font-size: 13px; font-weight: 600; color: var(--mau-chu);
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
+    }
+    .dem-ky-tu { font-size: 13px; color: var(--mau-chu-phu); text-align: right; }
+    .dem-ky-tu.vuot, .loi-truong { color: var(--mau-loi); font-size: 13px; font-weight: 600; }
+    .sample-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 6px; }
+    .preview-score-bar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 12px 14px; border-radius: var(--bo-goc-nho); border: 1px solid var(--mau-vien);
+      background: var(--mau-nen); margin-bottom: 14px; font-size: 14px;
+    }
+    .tag-extract { font-size: 13px; font-weight: 500; }
+    .tag-extract.ok { color: var(--mau-thanh-cong); }
+    .tag-extract.thieu { color: var(--mau-chu-nhe); font-weight: 400; }
+    .hang-nut { display: flex; flex-wrap: wrap; gap: 10px; }
+
+    /* Cmd+K Box */
+    .cmd-box { padding: 0; max-width: 540px; align-self: flex-start; margin-top: 10vh; }
+    .cmd-input-wrap { display: flex; align-items: center; gap: 10px; padding: 14px 16px; border-bottom: 1px solid var(--mau-vien); }
+    .cmd-input { flex: 1; border: none; outline: none; font-size: 15px; background: transparent; color: var(--mau-chu); }
+    .cmd-list { list-style: none; margin: 0; padding: 8px; max-height: 320px; overflow-y: auto; }
+    .cmd-item {
+      width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 10px 12px; border: none; border-radius: 8px; background: transparent;
+      text-align: left; cursor: pointer; font-size: 14px; color: var(--mau-chu);
+    }
+    .cmd-item:hover { background: var(--mau-chinh-nhat); color: var(--mau-chinh-dam); }
+    .cmd-item span:last-child { font-size: 13px; color: var(--mau-chu-nhe); }
+
+    .toast {
+      position: fixed; right: 24px; bottom: 24px; z-index: 70; max-width: 390px;
+      padding: 12px 16px; border-radius: var(--bo-goc-nho); font-size: 14px; font-weight: 500;
+      box-shadow: var(--bong-noi); display: flex; align-items: center; gap: 10px;
+      opacity: 0; visibility: hidden; transform: translateY(10px);
+      transition: opacity 160ms ease, transform 180ms ease, visibility 160ms ease;
+    }
+    .toast.show { opacity: 1; visibility: visible; transform: translateY(0); }
+
+    @media (max-width: 1120px) {
+      .detail-grid, .analysis-grid, .two-col, .states-grid { grid-template-columns: 1fr; }
+      .pipeline-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .avatar-btn span:not(.avatar) { display: none; }
+      .toolbar { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 780px) {
+      .topbar { height: auto; padding: 10px 14px; grid-template-columns: 1fr auto; }
+      .nav-center { grid-column: 1 / -1; justify-content: flex-start; }
+      .canvas { padding: 20px 16px 48px; }
+      .toolbar, .pipeline-grid, .form-luoi, .form-luoi-2 { grid-template-columns: 1fr; }
+      .toggle-fallback { margin-left: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <!-- TOP FLOATING COMMAND BAR (ĐỦ 6 MODULE M1..M6, KHÔNG SIDEBAR) -->
+  <header class="topbar">
+    <button type="button" class="brand" id="btn-home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 20V6l8-3 8 3v14M9 20v-6h6v6"/></svg>
+      </span>
+      LeadPro
+    </button>
+
+    <div class="nav-center">
+      <nav class="nav-dock" aria-label="Điều hướng chính LeadPro">
+        <button type="button" class="nav-pill active" data-view="leads">Khách tiềm năng</button>
+        <button type="button" class="nav-pill" data-view="pipeline">Cơ hội &amp; Lịch hẹn</button>
+        <button type="button" class="nav-pill" data-view="inventory">Giỏ hàng BĐS</button>
+        <button type="button" class="nav-pill" data-view="kpi">Báo cáo KPI</button>
+        <button type="button" class="nav-pill" data-view="team">Đội ngũ</button>
+      </nav>
+    </div>
+
+    <div class="topbar-right">
+      <button type="button" class="top-btn" id="btn-toggle-state-drawer" aria-expanded="false" aria-controls="state-drawer">Trạng thái</button>
+      <button type="button" class="top-btn" id="btn-open-uikit" data-view="uikit">Xem DS</button>
+      <button type="button" class="top-btn" id="btn-open-cmd" aria-label="Mở thanh lệnh nhanh">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
+        <span class="kbd">⌘K</span>
+      </button>
+      <button type="button" class="avatar-btn" id="btn-user-menu" aria-expanded="false">
+        <span class="avatar" aria-hidden="true">HT</span>
+        <span>Văn Trường</span>
+      </button>
+      <div class="user-popover an" id="user-popover">
+        <div class="user-pop-meta">
+          <strong>Hồ Văn Trường</strong>
+          <span>NV Kinh doanh · Đội 1</span>
+        </div>
+        <button type="button" class="nut nut-nguy nut-nho nut-full" id="btn-logout">Đăng xuất</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Collapsible State Tester (BC1 3-state + Fallback Demo) -->
+  <div class="state-drawer an" id="state-drawer" role="region" aria-label="Xem thử trạng thái màn hình">
+    <div class="state-drawer-inner">
+      <span class="state-label">Trạng thái trang chi tiết:</span>
+      <button type="button" class="chip-btn active" data-ui-state="auto">Mặc định</button>
+      <button type="button" class="chip-btn" data-ui-state="loading">Đang tải</button>
+      <button type="button" class="chip-btn" data-ui-state="empty">Chưa có dữ liệu</button>
+      <button type="button" class="chip-btn" data-ui-state="error403">Không có quyền</button>
+      <label class="toggle-fallback">
+        <input type="checkbox" id="toggle-fallback" />
+        Giả lập trợ lý tạm bận (dùng quy chuẩn sàn)
+      </label>
+    </div>
+  </div>
+
+  <main class="canvas">
+    <!-- ===== VIEW 1: DANH SÁCH KHÁCH TIỀM NĂNG (M2 + M5) ===== -->
+    <section id="view-leads">
+      <div class="page-head">
+        <div>
+          <h1>Khách hàng tiềm năng</h1>
+          <p class="page-desc">Chọn một khách hàng để mở trang chi tiết riêng: xem phân bổ điểm AI, tách hồ sơ từ ghi chú, soạn tin nhắn chăm sóc và lịch sử tương tác.</p>
+        </div>
+        <button type="button" class="nut" id="btn-open-extract-new">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>
+          Điền hồ sơ nhanh từ văn bản
+        </button>
+      </div>
+
+      <div class="metric-ribbon" id="lead-metrics"></div>
+
+      <div class="toolbar">
+        <div class="o-tim">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
+          <input type="search" class="o-input" id="inp-search" placeholder="Tìm theo tên khách hàng hoặc khu vực..." />
+        </div>
+        <select class="o-select" id="sel-filter-level" aria-label="Lọc theo mức độ tiềm năng">
+          <option value="ALL">Tất cả mức độ</option>
+          <option value="NONG">Nóng (từ 75 điểm)</option>
+          <option value="AM">Ấm (45–74 điểm)</option>
+          <option value="LANH">Lạnh (dưới 45 điểm)</option>
+          <option value="LANH_CHUA_CHAM">Lạnh hoặc chưa chấm</option>
+          <option value="UNSCORED">Chưa chấm điểm</option>
+          <option value="NO_ACCESS">Ngoài phạm vi phụ trách</option>
+        </select>
+        <select class="o-select" id="sel-filter-source" aria-label="Lọc theo nguồn khách">
+          <option value="ALL">Tất cả nguồn khách</option>
+          <option value="GIOI_THIEU">Người quen giới thiệu</option>
+          <option value="WEBSITE">Website</option>
+          <option value="SU_KIEN">Sự kiện</option>
+          <option value="ZALO">Zalo</option>
+          <option value="FACEBOOK">Facebook</option>
+          <option value="GOI_DIEN">Gọi điện</option>
+        </select>
+        <select class="o-select" id="sel-sort" aria-label="Sắp xếp danh sách">
+          <option value="score_desc">Sắp xếp: Điểm cao nhất</option>
+          <option value="newest">Sắp xếp: Khách mới nhất</option>
+        </select>
+      </div>
+
+      <div id="list-table-wrap"></div>
+    </section>
+
+    <!-- ===== VIEW 1B: TRANG RIÊNG CHI TIẾT KHÁCH HÀNG & CHẤM ĐIỂM AI ===== -->
+    <section id="view-lead-detail" class="an">
+      <div class="detail-bar">
+        <button type="button" class="back-btn" id="btn-back-leads">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+          Quay lại danh sách khách tiềm năng
+        </button>
+        <div style="display:flex; align-items:center; gap:10px;">
+          <span class="row-sub" style="margin:0;">Chuyển nhanh hồ sơ:</span>
+          <select class="o-select" id="quick-lead-switch" style="width:auto; min-width:230px; min-height:38px;" aria-label="Chuyển nhanh khách hàng"></select>
+        </div>
+      </div>
+
+      <div class="detail-grid">
+        <aside class="dossier" id="lead-dossier" aria-label="Thông tin hồ sơ khách hàng"></aside>
+        <div class="ops-col">
+          <div id="score-panel-body"></div>
+          <div class="panel">
+            <h2>Lịch sử chăm sóc &amp; Liên kết</h2>
+            <div class="tab-bar" role="tablist">
+              <button type="button" class="tab-btn active" role="tab" aria-selected="true" id="tab-score-btn" data-tab="scores">Lần chấm điểm (0)</button>
+              <button type="button" class="tab-btn" role="tab" aria-selected="false" id="tab-draft-btn" data-tab="drafts">Tin nhắn nháp (0)</button>
+              <button type="button" class="tab-btn" role="tab" aria-selected="false" id="tab-deal-btn" data-tab="deals">Cơ hội liên kết (0)</button>
+            </div>
+            <div id="history-panel-body"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== VIEW 2: CƠ HỘI & LỊCH HẸN (M3) ===== -->
+    <section id="view-pipeline" class="an">
+      <div class="page-head">
+        <div>
+          <h1>Cơ hội bán hàng &amp; Lịch hẹn</h1>
+          <p class="page-desc">Bảng Pipeline 4 giai đoạn (BR-04) và lịch hẹn tư vấn / xem nhà sắp tới.</p>
+        </div>
+        <button type="button" class="nut" id="btn-add-appt">Đặt lịch xem nhà</button>
+      </div>
+      <div class="pipeline-grid" id="pipeline-board"></div>
+      <div style="margin-top:28px;">
+        <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:12px;">
+          <h2 style="font-size:18px;">Lịch hẹn tư vấn &amp; xem nhà sắp tới</h2>
+          <span class="tag tag-chinh num">3 lịch trong 48 giờ tới</span>
+        </div>
+        <div class="surface" style="overflow-x:auto;">
+          <table>
+            <thead><tr><th>Thời gian</th><th>Khách hàng &amp; Dự án</th><th>Địa điểm</th><th>Phụ trách</th><th class="col-right">Trạng thái</th></tr></thead>
+            <tbody>
+              <tr><td class="num"><strong>28/12 · 09:30</strong></td><td><span class="row-title">Chị Nguyễn Minh Anh</span><span class="row-sub">Căn hộ 2PN Hải Châu</span></td><td>Nhà mẫu Sun Cosmo, Hải Châu</td><td>Hồ Văn Trường</td><td class="col-right"><span class="tag tag-chinh">Đã xác nhận</span></td></tr>
+              <tr><td class="num"><strong>28/12 · 15:00</strong></td><td><span class="row-title">Anh Nguyễn Văn Tuấn</span><span class="row-sub">So sánh 2 dự án Thanh Khê</span></td><td>Văn phòng sàn LeadPro</td><td>Nguyễn Thị Yến Nhi</td><td class="col-right"><span class="tag tag-ok">Đã chuẩn bị hồ sơ</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== VIEW 3: GIỎ HÀNG BĐS (M6) ===== -->
+    <section id="view-inventory" class="an">
+      <div class="page-head">
+        <div>
+          <h1>Giỏ hàng Bất động sản</h1>
+          <p class="page-desc">Danh mục sản phẩm và giá niêm yết chính thức của sàn — làm căn cứ cho Cơ hội M3 và chống bịa giá cho AI M5.</p>
+        </div>
+        <button type="button" class="nut" id="btn-add-unit">Thêm sản phẩm</button>
+      </div>
+      <div class="surface" style="overflow-x:auto;">
+        <table>
+          <thead><tr><th>Mã căn / Dự án</th><th>Khu vực</th><th>Loại căn &amp; Diện tích</th><th>Giá niêm yết</th><th class="col-right">Trạng thái</th></tr></thead>
+          <tbody>
+            <tr><td><span class="row-title">SC-1208 · Sun Cosmo Residence</span><span class="row-sub">Tầng 12 · Hướng Đông Nam</span></td><td>Hải Châu</td><td>2PN · 68 m²</td><td class="num"><strong>3,25 tỷ</strong></td><td class="col-right"><span class="tag tag-ok">Còn hàng</span></td></tr>
+            <tr><td><span class="row-title">PN-0904 · Peninsula Đà Nẵng</span><span class="row-sub">Tầng 9 · View sông Hàn</span></td><td>Sơn Trà</td><td>2PN · 65 m²</td><td class="num"><strong>2,95 tỷ</strong></td><td class="col-right"><span class="tag tag-ok">Còn hàng</span></td></tr>
+            <tr><td><span class="row-title">HX-B2.14 · KĐT Nam Hòa Xuân</span><span class="row-sub">Đường 7,5m · Sổ đỏ sẵn</span></td><td>Cẩm Lệ</td><td>Đất nền · 100 m²</td><td class="num"><strong>2,80 tỷ</strong></td><td class="col-right"><span class="tag tag-am">Đang giữ chỗ</span></td></tr>
+            <tr><td><span class="row-title">OR-0712 · The Ori Garden</span><span class="row-sub">Tầng 7 · Nội thất cơ bản</span></td><td>Thanh Khê</td><td>2PN · 58 m²</td><td class="num"><strong>1,98 tỷ</strong></td><td class="col-right"><span class="tag tag-trung">Đã bán</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ===== VIEW 4: BÁO CÁO KPI (M4) ===== -->
+    <section id="view-kpi" class="an">
+      <div class="page-head">
+        <div>
+          <h1>Báo cáo hiệu suất kinh doanh</h1>
+          <p class="page-desc">Tổng hợp phễu chuyển đổi và hiệu quả theo nguồn khách trong 30 ngày gần nhất.</p>
+        </div>
+        <select class="o-select" style="width:auto; min-width:200px;" aria-label="Khoảng thời gian báo cáo">
+          <option>30 ngày gần nhất</option><option>7 ngày gần nhất</option><option>Quý hiện tại</option>
+        </select>
+      </div>
+      <div class="metric-ribbon">
+        <div class="metric-cell" style="cursor:default;"><span class="metric-label">Tổng khách tiềm năng</span><span class="metric-num num">148</span><span class="metric-sub">+18% so với tháng trước</span></div>
+        <div class="metric-cell" style="cursor:default;"><span class="metric-label">Cơ hội đang mở</span><span class="metric-num num c-chinh">42</span><span class="metric-sub">28,4% chuyển đổi từ lead</span></div>
+        <div class="metric-cell" style="cursor:default;"><span class="metric-label">Giao dịch chốt thành công</span><span class="metric-num num c-ok">11</span><span class="metric-sub">Tổng giá trị 34,2 tỷ</span></div>
+        <div class="metric-cell" style="cursor:default;"><span class="metric-label">Phản hồi trung bình</span><span class="metric-num num">14 phút</span><span class="metric-sub">Nhờ ưu tiên điểm AI</span></div>
+      </div>
+      <div class="two-col">
+        <div class="panel">
+          <h2>Phễu chuyển đổi toàn sàn</h2>
+          <div class="funnel-row"><div class="funnel-top"><span>Khách tiềm năng tiếp nhận</span><strong class="num">148 (100%)</strong></div><div class="meter"><div style="width:100%"></div></div></div>
+          <div class="funnel-row"><div class="funnel-top"><span>Có nhu cầu rõ ràng</span><strong class="num">86 (58%)</strong></div><div class="meter"><div style="width:58%"></div></div></div>
+          <div class="funnel-row"><div class="funnel-top"><span>Chuyển cơ hội &amp; Hẹn xem nhà</span><strong class="num">42 (28%)</strong></div><div class="meter"><div style="width:28%"></div></div></div>
+          <div class="funnel-row"><div class="funnel-top"><span>Đặt cọc &amp; Chốt thành công</span><strong class="num">11 (7,4%)</strong></div><div class="meter"><div style="width:14%; background:var(--mau-thanh-cong);"></div></div></div>
+        </div>
+        <div class="panel">
+          <h2>Hiệu suất theo nguồn khách</h2>
+          <div class="surface" style="border:none;">
+            <table>
+              <thead><tr><th>Nguồn</th><th class="col-right">Số lead</th><th class="col-right">Tỉ lệ chốt</th></tr></thead>
+              <tbody>
+                <tr><td>Người quen giới thiệu</td><td class="col-right num">28</td><td class="col-right num c-ok"><strong>17,8%</strong></td></tr>
+                <tr><td>Website</td><td class="col-right num">44</td><td class="col-right num"><strong>9,1%</strong></td></tr>
+                <tr><td>Zalo</td><td class="col-right num">39</td><td class="col-right num"><strong>5,1%</strong></td></tr>
+                <tr><td>Facebook</td><td class="col-right num">37</td><td class="col-right num"><strong>2,7%</strong></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== VIEW 5: ĐỘI NGŨ & PHÂN QUYỀN (M1) ===== -->
+    <section id="view-team" class="an">
+      <div class="page-head">
+        <div>
+          <h1>Đội kinh doanh &amp; Tài khoản</h1>
+          <p class="page-desc">Quản lý nhân sự, phân quyền theo vai trò và phạm vi đội kinh doanh.</p>
+        </div>
+        <button type="button" class="nut" id="btn-add-user">Thêm nhân viên</button>
+      </div>
+      <div class="surface" style="overflow-x:auto;">
+        <table>
+          <thead><tr><th>Nhân viên</th><th>Vai trò</th><th>Đội kinh doanh</th><th>Trạng thái</th><th class="col-right">Thao tác</th></tr></thead>
+          <tbody>
+            <tr><td><span class="row-title">Nguyễn Thị Trà Mi</span><span class="row-sub">trami@leadpro.vn</span></td><td>Quản trị viên</td><td>Toàn sàn</td><td><span class="tag tag-ok">Đang hoạt động</span></td><td class="col-right"><button type="button" class="nut nut-chu">Phân quyền</button></td></tr>
+            <tr><td><span class="row-title">Nguyễn Thị Yến Nhi</span><span class="row-sub">yennhi@leadpro.vn</span></td><td>Trưởng nhóm</td><td>Đội kinh doanh 1</td><td><span class="tag tag-ok">Đang hoạt động</span></td><td class="col-right"><button type="button" class="nut nut-chu">Chỉnh sửa</button></td></tr>
+            <tr><td><span class="row-title">Hồ Văn Trường</span><span class="row-sub">vantruong@leadpro.vn</span></td><td>Nhân viên kinh doanh</td><td>Đội kinh doanh 1</td><td><span class="tag tag-ok">Đang hoạt động</span></td><td class="col-right"><button type="button" class="nut nut-chu">Chỉnh sửa</button></td></tr>
+            <tr><td><span class="row-title">Nguyễn Diệu Minh</span><span class="row-sub">dieuminh@leadpro.vn</span></td><td>Nhân viên kinh doanh</td><td>Đội kinh doanh 2</td><td><span class="tag tag-trung">Tạm khóa</span></td><td class="col-right"><button type="button" class="nut nut-chu">Mở khóa</button></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ===== VIEW 6: BỘ THÀNH PHẦN DESIGN SYSTEM ===== -->
+    <section id="view-uikit" class="an">
+      <div class="page-head">
+        <div>
+          <h1>Bộ thành phần &amp; Token Design System</h1>
+          <p class="page-desc">Toàn bộ màu sắc, chữ, nút, nhãn và 3 trạng thái bắt buộc dùng chung cho 6 module LeadPro.</p>
+        </div>
+      </div>
+      <div class="two-col" style="grid-template-columns:1fr 1fr;">
+        <div class="panel">
+          <h2>Bảng màu Đá ấm &amp; Xanh Cobalt</h2>
+          <div class="swatch-grid">
+            <div class="swatch"><div class="swatch-color" style="background:#FAF9F6"></div><div class="swatch-info"><strong>--mau-nen</strong><span class="num">#FAF9F6</span></div></div>
+            <div class="swatch"><div class="swatch-color" style="background:#FFFFFF"></div><div class="swatch-info"><strong>--mau-trang</strong><span class="num">#FFFFFF</span></div></div>
+            <div class="swatch"><div class="swatch-color" style="background:#1446A0"></div><div class="swatch-info"><strong>--mau-chinh</strong><span class="num">#1446A0</span></div></div>
+            <div class="swatch"><div class="swatch-color" style="background:#18181B"></div><div class="swatch-info"><strong>--mau-chu</strong><span class="num">#18181B</span></div></div>
+            <div class="swatch"><div class="swatch-color" style="background:#15803D"></div><div class="swatch-info"><strong>--mau-thanh-cong</strong><span class="num">#15803D</span></div></div>
+            <div class="swatch"><div class="swatch-color" style="background:#B45309"></div><div class="swatch-info"><strong>--mau-canh-bao</strong><span class="num">#B45309</span></div></div>
+            <div class="swatch"><div class="swatch-color" style="background:#B91C1C"></div><div class="swatch-info"><strong>--mau-loi</strong><span class="num">#B91C1C</span></div></div>
+            <div class="swatch"><div class="swatch-color" style="background:#E6E3DC"></div><div class="swatch-info"><strong>--mau-vien</strong><span class="num">#E6E3DC</span></div></div>
+          </div>
+        </div>
+        <div class="panel">
+          <h2>Nút bấm, Nhãn &amp; Thông báo</h2>
+          <div style="display:flex; flex-wrap:wrap; gap:10px; margin-bottom:16px;">
+            <button type="button" class="nut">Hành động chính</button>
+            <button type="button" class="nut nut-phu">Hành động phụ</button>
+            <button type="button" class="nut nut-nguy">Hành động xóa</button>
+            <button type="button" class="nut" disabled>Đang khóa</button>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:16px;">
+            <span class="tag tag-loi">Nóng · 93/100</span>
+            <span class="tag tag-am">Ấm · 69/100</span>
+            <span class="tag tag-trung">Lạnh · 12/100</span>
+            <span class="tag tag-ok">Chốt thành công</span>
+            <span class="tag tag-chinh">Đang chăm sóc</span>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:8px;">
+            <div class="alert-box alert-ok">Đã lưu thay đổi và cập nhật điểm ưu tiên.</div>
+            <div class="alert-box alert-warn">Bản nháp — vui lòng kiểm tra trước khi gửi cho khách.</div>
+            <div class="alert-box alert-err">Không có quyền thao tác trên hồ sơ thuộc đội kinh doanh khác.</div>
+          </div>
+        </div>
+      </div>
+      <h2 style="margin-top:28px; font-size:18px;">Ba trạng thái màn hình bắt buộc</h2>
+      <div class="states-grid">
+        <div class="state-box"><div class="spinner" aria-hidden="true"></div><strong>Đang tải dữ liệu...</strong><span class="row-sub">Khóa tạm nút thao tác để tránh gửi lặp yêu cầu.</span></div>
+        <div class="state-box state-empty"><strong>Chưa có dữ liệu phù hợp</strong><span class="row-sub">Hiển thị hướng dẫn rõ ràng kèm nút tạo mới hoặc xóa lọc.</span><button type="button" class="nut nut-phu nut-nho" style="margin-top:6px;">Tạo hồ sơ đầu tiên</button></div>
+        <div class="state-box state-error"><strong>Không thể tải dữ liệu</strong><span style="font-size:13px;">Hiển thị thông báo lỗi tiếng Việt từ máy chủ kèm nút thử lại.</span><button type="button" class="nut nut-nguy nut-nho" style="margin-top:6px;">Thử lại</button></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== MODAL 1: SOẠN TIN NHẮN CHĂM SÓC (M5) ===== -->
+  <div class="modal-nen" id="draft-modal" role="dialog" aria-modal="true" aria-labelledby="draft-modal-title">
+    <div class="modal">
+      <div class="modal-dau">
+        <div>
+          <h2 id="draft-modal-title">Soạn tin nhắn chăm sóc</h2>
+          <p class="modal-sub" id="draft-modal-subtitle"></p>
+        </div>
+        <button type="button" class="nut-dong" data-close-modal="draft-modal" aria-label="Đóng hộp thoại">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="form-luoi">
+        <div class="truong">
+          <label for="sel-goal">Mục đích</label>
+          <select id="sel-goal">
+            <option value="TIEP_CAN_LAN_DAU">Tiếp cận lần đầu</option>
+            <option value="NHAC_HEN">Nhắc lịch hẹn</option>
+            <option value="SAU_XEM_NHA">Cảm ơn sau xem nhà</option>
+            <option value="TAI_TIEP_CAN">Hỏi thăm lại khách cũ</option>
+          </select>
+        </div>
+        <div class="truong">
+          <label for="sel-tone">Giọng điệu</label>
+          <select id="sel-tone">
+            <option value="LICH_SU">Lịch sự</option>
+            <option value="THAN_THIEN">Thân thiện</option>
+            <option value="CHUYEN_NGHIEP">Chuyên nghiệp</option>
+          </select>
+        </div>
+        <div class="truong">
+          <label for="sel-channel">Kênh gửi</label>
+          <select id="sel-channel">
+            <option value="ZALO">Zalo (tối đa 450 ký tự)</option>
+            <option value="SMS">SMS (tối đa 200 ký tự)</option>
+            <option value="EMAIL">Email (tối đa 450 ký tự)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="truong">
+        <label for="inp-note">Ghi chú thêm (không bắt buộc)</label>
+        <textarea id="inp-note" rows="2" placeholder="Ví dụ: Hẹn xem căn 2PN tầng cao lúc 09:30 ngày mai"></textarea>
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <span class="loi-truong an" id="note-error">Ghi chú tối đa 200 ký tự</span>
+          <span class="dem-ky-tu num" id="note-counter" style="margin-left:auto;">0/200</span>
+        </div>
+      </div>
+
+      <div class="hang-nut" style="margin-bottom: 16px;">
+        <button type="button" class="nut" id="btn-generate-draft">Tạo bản nháp</button>
+      </div>
+
+      <div id="draft-alert-area" style="display:flex; flex-direction:column; gap:10px; margin-bottom:14px;"></div>
+
+      <div id="draft-result-area" class="an">
+        <div class="alert-box alert-warn" style="margin-bottom:14px;">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/></svg>
+          <div><strong>Bản nháp — cần kiểm tra trước khi gửi.</strong> Hệ thống không tự gửi tin khi bạn chưa duyệt.</div>
+        </div>
+
+        <div class="truong">
+          <label for="txt-draft">
+            <span>Nội dung tin nhắn (có thể chỉnh sửa)</span>
+            <span style="font-weight:400; color:var(--mau-chu-phu);" id="draft-mode-badge">Soạn bởi trợ lý AI</span>
+          </label>
+          <textarea id="txt-draft" rows="5"></textarea>
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
+            <span class="loi-truong an" id="draft-limit-error"></span>
+            <span class="dem-ky-tu num" id="draft-counter" style="margin-left:auto; white-space:nowrap;">0/450 ký tự</span>
+          </div>
+        </div>
+
+        <div class="hang-nut" style="justify-content: flex-end;">
+          <button type="button" class="nut nut-nguy" id="btn-discard-draft">Bỏ bản nháp</button>
+          <button type="button" class="nut" id="btn-approve-draft">Duyệt và sao chép</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== MODAL 2: ĐIỀN HỒ SƠ NHANH TỪ VĂN BẢN / GHI CHÚ (M5) ===== -->
+  <div class="modal-nen" id="extract-modal" role="dialog" aria-modal="true" aria-labelledby="extract-modal-title">
+    <div class="modal" style="max-width: 680px;">
+      <div class="modal-dau">
+        <div>
+          <h2 id="extract-modal-title">Điền hồ sơ nhanh từ văn bản</h2>
+          <p class="modal-sub" id="extract-modal-subtitle"></p>
+        </div>
+        <button type="button" class="nut-dong" data-close-modal="extract-modal" aria-label="Đóng hộp thoại">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="truong">
+        <label for="inp-raw-text">Đoạn văn bản hoặc ghi chú cuộc gọi</label>
+        <textarea id="inp-raw-text" rows="4" placeholder="Ví dụ: Chị Võ Lan Anh, SĐT 0905 888 214, khách người quen giới thiệu, tìm căn 2PN ở Sơn Trà tầm 2,8 - 3,2 tỷ, cần mua gấp trong 30 ngày..."></textarea>
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+          <span class="loi-truong an" id="raw-text-error">Đoạn văn tối đa 600 ký tự</span>
+          <span class="dem-ky-tu num" id="raw-text-counter" style="margin-left:auto;">0/600</span>
+        </div>
+        <div class="sample-row" id="extract-samples"></div>
+      </div>
+
+      <div class="hang-nut" style="margin-bottom: 16px;">
+        <button type="button" class="nut" id="btn-run-extract">Phân tích đoạn văn</button>
+      </div>
+
+      <div id="extract-result-area" class="an">
+        <div class="alert-box alert-warn" style="margin-bottom: 14px;">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/></svg>
+          <div>
+            <strong>Kiểm tra thông tin đã tách trước khi lưu.</strong>
+            Các mục không có trong văn bản được để trống, hệ thống không tự suy đoán.
+            <span id="extract-mode-note" style="display:block; margin-top:2px; font-size:13px;">Phân tích bởi trợ lý AI</span>
+          </div>
+        </div>
+
+        <div class="preview-score-bar" id="extract-score-preview"></div>
+
+        <div class="form-luoi-2">
+          <div class="truong"><label for="ext-name">Họ và tên <span class="tag-extract" id="tag-name"></span></label><input type="text" id="ext-name" placeholder="Ví dụ: Chị Võ Lan Anh" /></div>
+          <div class="truong"><label for="ext-phone">Số điện thoại <span class="tag-extract" id="tag-phone"></span></label><input type="text" id="ext-phone" placeholder="Ví dụ: 0905 *** 214" /></div>
+          <div class="truong"><label for="ext-area">Khu vực quan tâm <span class="tag-extract" id="tag-area"></span></label><input type="text" id="ext-area" placeholder="Chưa nêu trong văn bản" /></div>
+          <div class="truong"><label for="ext-budget">Ngân sách dự kiến <span class="tag-extract" id="tag-budget"></span></label><input type="text" id="ext-budget" placeholder="Ví dụ: 2,8 – 3,2 tỷ" /></div>
+          <div class="truong">
+            <label for="ext-timeline">Thời gian dự kiến mua <span class="tag-extract" id="tag-timeline"></span></label>
+            <select id="ext-timeline">
+              <option value="">Chưa rõ</option>
+              <option value="DUOI_30_NGAY">Trong vòng 30 ngày</option>
+              <option value="TU_1_DEN_3_THANG">1 đến 3 tháng tới</option>
+              <option value="TU_3_DEN_6_THANG">3 đến 6 tháng tới</option>
+              <option value="TREN_6_THANG">Trên 6 tháng</option>
+            </select>
+          </div>
+          <div class="truong">
+            <label for="ext-source">Nguồn khách <span class="tag-extract" id="tag-source"></span></label>
+            <select id="ext-source">
+              <option value="GIOI_THIEU">Người quen giới thiệu</option>
+              <option value="WEBSITE">Website</option>
+              <option value="SU_KIEN">Sự kiện</option>
+              <option value="ZALO">Zalo</option>
+              <option value="FACEBOOK">Facebook</option>
+              <option value="GOI_DIEN">Gọi điện</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="truong" style="margin-top: 12px;">
+          <label for="ext-note">Ghi chú lưu vào hồ sơ (đã ẩn SĐT/email)</label>
+          <textarea id="ext-note" rows="2"></textarea>
+        </div>
+
+        <div class="hang-nut" style="justify-content: flex-end;">
+          <button type="button" class="nut nut-phu" data-close-modal="extract-modal">Hủy</button>
+          <button type="button" class="nut" id="btn-confirm-extract">Xác nhận lưu và chấm điểm</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== MODAL 3: COMMAND PALETTE (⌘K) ===== -->
+  <div class="modal-nen" id="cmd-modal" role="dialog" aria-modal="true" aria-label="Thanh lệnh nhanh">
+    <div class="modal cmd-box">
+      <div class="cmd-input-wrap">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
+        <input type="text" class="cmd-input" id="cmd-input" placeholder="Gõ tên màn hình hoặc khách hàng để chuyển nhanh..." />
+        <span class="kbd">ESC</span>
+      </div>
+      <ul class="cmd-list" id="cmd-list"></ul>
+    </div>
+  </div>
+
+  <div class="alert-box alert-ok toast" id="toast" role="status" aria-live="polite">
+    <span id="toast-icon" style="display:inline-flex; flex-shrink:0;" aria-hidden="true"></span>
+    <span id="toast-text"></span>
+  </div>
+
+  <!-- ===== PURE DETERMINISTIC M5 CORE LOGIC (BR-05, BR-08, BR-09, EXTRACTOR) ===== -->
+  <script id="m5-core-logic">
+    (function (root) {
+      const DIEM_NGUON = { GIOI_THIEU: 12, SU_KIEN: 10, WEBSITE: 10, ZALO: 8, FACEBOOK: 6, GOI_DIEN: 4 };
+      const DIEM_THOI_GIAN = { DUOI_30_NGAY: 25, TU_1_DEN_3_THANG: 20, TU_3_DEN_6_THANG: 15, TREN_6_THANG: 8 };
+      const TOKEN_SO_TIEN_REGEX = /(\d+(?:[.,]\d+)?)\s*(%|tỷ|ty|triệu|trieu|vnđ|vnd|đồng|dong|(?<![a-zA-ZÀ-ỹ])đ(?![a-zA-ZÀ-ỹ]))/gi;
+      const TU_KHOA_KHIEU_NAI = /(khiếu nại|phàn nàn|khó chịu|ngừng làm phiền|đừng gọi|gọi quá nhiều|bỏ qua)/i;
+      const KHU_VUC_PHO_BIEN = [
+        'Ngũ Hành Sơn', 'Hải Châu', 'Sơn Trà', 'Thanh Khê', 'Cẩm Lệ', 'Liên Chiểu',
+        'Hòa Xuân', 'Hòa Vang', 'Hòa Khánh', 'An Thượng', 'Mỹ Khê', 'FPT City',
+        'Thủ Đức', 'Bình Thạnh', 'Quận 1', 'Quận 2', 'Quận 7', 'Cầu Giấy', 'Thanh Xuân', 'Hà Đông',
+      ];
+
+      function tinhDiemLead(lead) {
+        const thieuNganSach = lead.nganSachMinTy === null || lead.nganSachMinTy === undefined || lead.nganSachMinTy <= 0;
+        const nganSach = thieuNganSach ? 0 : (lead.nganSachMinTy >= 1.5 ? 25 : 15);
+        const thieuThoiGian = !lead.thoiGianMuaDuKien || DIEM_THOI_GIAN[lead.thoiGianMuaDuKien] === undefined;
+        const mucDoGap = thieuThoiGian ? 0 : DIEM_THOI_GIAN[lead.thoiGianMuaDuKien];
+        const soLan = Number(lead.soLanTuongTac || 0);
+        const tuongTac = soLan <= 0 ? 0 : Math.min(soLan * 4, 20);
+        const ngay = lead.soNgayTuLanCuoi;
+        let doMoi = 0;
+        if (ngay !== null && ngay !== undefined && soLan > 0) {
+          if (ngay <= 3) doMoi = 15;
+          else if (ngay <= 7) doMoi = 11;
+          else if (ngay <= 14) doMoi = 7;
+          else if (ngay <= 30) doMoi = 3;
+        }
+        const nguon = DIEM_NGUON[lead.nguon] || 0;
+        const diem = nganSach + mucDoGap + tuongTac + doMoi + nguon;
+        const mucDo = diem >= 75 ? 'NONG' : diem >= 45 ? 'AM' : 'LANH';
+        const phanThieu = [];
+        if (thieuNganSach) phanThieu.push('Ngân sách dự kiến');
+        if (thieuThoiGian) phanThieu.push('Thời gian dự kiến mua');
+        return {
+          diem, mucDo,
+          bangDiem: { nganSach, mucDoGap, tuongTac, doMoi, nguon },
+          thieuDuLieu: phanThieu.length > 0,
+          phanThieu,
+          khachNguDong: soLan > 0 && ngay !== null && ngay !== undefined && ngay > 30,
+        };
+      }
+
+      function chuanHoaToken(raw) {
+        return raw.toLowerCase().replace(/\s+/g, '').replace(',', '.')
+          .replace(/^ty$|\bty\b/g, 'tỷ').replace(/trieu/g, 'triệu').replace(/vnd|dong/g, 'đ');
+      }
+
+      function trichXuatSoTienPhanTram(text) {
+        const src = String(text || '');
+        const out = [];
+        const rangeRe = /(\d+(?:[.,]\d+)?)\s*(?:-|–|đến|tới)\s*(\d+(?:[.,]\d+)?)\s*(%|tỷ|ty|triệu|trieu|vnđ|vnd|đồng|dong)/gi;
+        let r;
+        while ((r = rangeRe.exec(src)) !== null) {
+          out.push(chuanHoaToken(r[1] + r[3]));
+          out.push(chuanHoaToken(r[2] + r[3]));
+        }
+        TOKEN_SO_TIEN_REGEX.lastIndex = 0;
+        let m;
+        while ((m = TOKEN_SO_TIEN_REGEX.exec(src)) !== null) out.push(chuanHoaToken(m[1] + m[2]));
+        return out;
+      }
+
+      function kiemTraGuardrailSoanTin(noiDung, duLieuChoPhep, kenh) {
+        const maxChars = kenh === 'SMS' ? 200 : 450;
+        const text = String(noiDung || '').trim();
+        if (!text) return { hopLe: false, lyDoLoi: 'Nội dung bản nháp đang trống.', tokenViPham: [], doDai: 0, maxChars };
+        if (text.length > maxChars) {
+          return { hopLe: false, lyDoLoi: `Vượt giới hạn ${maxChars} ký tự của kênh ${kenh}.`, tokenViPham: [], doDai: text.length, maxChars };
+        }
+        const tapChoPhep = new Set(trichXuatSoTienPhanTram(duLieuChoPhep));
+        const tokenViPham = trichXuatSoTienPhanTram(text).filter((t) => !tapChoPhep.has(t));
+        if (tokenViPham.length > 0) {
+          return { hopLe: false, lyDoLoi: `Nội dung chứa số liệu chưa có trong hồ sơ: ${tokenViPham.join(', ')}.`, tokenViPham, doDai: text.length, maxChars };
+        }
+        return { hopLe: true, lyDoLoi: null, tokenViPham: [], doDai: text.length, maxChars };
+      }
+
+      function phatHienKhieuNai(text) { return TU_KHOA_KHIEU_NAI.test(String(text || '')); }
+      function anSdt(raw) { const d = String(raw || '').replace(/\D/g, ''); return d.length < 7 ? d : `${d.slice(0, 4)} *** ${d.slice(-3)}`; }
+      function anEmail(email) { const s = String(email || '').trim(); const i = s.indexOf('@'); return i <= 0 ? s : `${s.slice(0, Math.min(4, i))}***@***`; }
+
+      function phanTichNganSachTy(rawText) {
+        const text = String(rawText || '');
+        const fmt = (n) => String(n).replace('.', ',');
+        const rangeTy = text.match(/(\d+(?:[.,]\d+)?)\s*(?:-|–|đến|tới)\s*(\d+(?:[.,]\d+)?)\s*(?:tỷ|ty)(?![a-zA-ZÀ-ỹ])/i);
+        if (rangeTy) {
+          const min = parseFloat(rangeTy[1].replace(',', '.')), max = parseFloat(rangeTy[2].replace(',', '.'));
+          if (Number.isFinite(min) && min > 0) return { nganSachMinTy: min, nganSachText: `${fmt(min)} – ${fmt(max)} tỷ` };
+        }
+        const leTy = text.match(/(\d+)\s*(?:tỷ|ty)\s*(\d)(?!\d)/i);
+        if (leTy) {
+          const v = parseFloat(`${leTy[1]}.${leTy[2]}`);
+          if (Number.isFinite(v) && v > 0) return { nganSachMinTy: v, nganSachText: `${fmt(v)} tỷ` };
+        }
+        const singleTy = text.match(/(\d+(?:[.,]\d+)?)\s*(?:tỷ|ty)(?![a-zA-ZÀ-ỹ])/i);
+        if (singleTy) {
+          const v = parseFloat(singleTy[1].replace(',', '.'));
+          if (Number.isFinite(v) && v > 0) return { nganSachMinTy: v, nganSachText: `${fmt(v)} tỷ` };
+        }
+        const rangeTr = text.match(/(\d+(?:[.,]\d+)?)\s*(?:-|–|đến|tới)\s*(\d+(?:[.,]\d+)?)\s*(?:triệu|trieu)(?![a-zA-ZÀ-ỹ])/i);
+        if (rangeTr) {
+          const min = parseFloat(rangeTr[1].replace(',', '.')), max = parseFloat(rangeTr[2].replace(',', '.'));
+          if (Number.isFinite(min) && min > 0) return { nganSachMinTy: +(min / 1000).toFixed(3), nganSachText: `${fmt(min)} – ${fmt(max)} triệu` };
+        }
+        const singleTr = text.match(/(\d+(?:[.,]\d+)?)\s*(?:triệu|trieu)(?![a-zA-ZÀ-ỹ])/i);
+        if (singleTr) {
+          const v = parseFloat(singleTr[1].replace(',', '.'));
+          if (Number.isFinite(v) && v > 0) return { nganSachMinTy: +(v / 1000).toFixed(3), nganSachText: `${fmt(v)} triệu` };
+        }
+        return { nganSachMinTy: null, nganSachText: null };
+      }
+
+      function trichXuatHoSoTuVanBan(rawText) {
+        const text = String(rawText || '').trim();
+        let hoTen = null, tenNgan = null;
+        const nameRegex = /(?:^|[\s,.;:–-])([Aa]nh|[Cc]hị|[Cc]ô|[Cc]hú|[Ôô]ng|[Bb]à)\s+([A-ZÀÁẠẢÃÂẦẤẬẨẪĂẰẮẶẲẴÈÉẸẺẼÊỀẾỆỂỄÌÍỊỈĨÒÓỌỎÕÔỒỐỘỔỖƠỜỚỢỞỠÙÚỤỦŨƯỪỨỰỬỮỲÝỴỶỸĐ][a-zàáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđ]+(?:\s+[A-ZÀÁẠẢÃÂẦẤẬẨẪĂẰẮẶẲẴÈÉẸẺẼÊỀẾỆỂỄÌÍỊỈĨÒÓỌỎÕÔỒỐỘỔỖƠỜỚỢỞỠÙÚỤỦŨƯỪỨỰỬỮỲÝỴỶỸĐ][a-zàáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđ]+){0,3})/;
+        const mName = text.match(nameRegex);
+        if (mName) {
+          const dx = mName[1].charAt(0).toUpperCase() + mName[1].slice(1).toLowerCase();
+          const parts = mName[2].trim().split(/\s+/);
+          hoTen = `${dx} ${parts.join(' ')}`;
+          tenNgan = `${dx.toLowerCase()} ${parts.length >= 2 ? parts.slice(-2).join(' ') : parts[0]}`;
+        }
+        const mPhone = text.match(/(?<!\d)(0\d(?:[\s.-]?\d){8})(?!\d)/);
+        const sdtMasked = mPhone ? anSdt(mPhone[1]) : null;
+        const mEmail = text.match(/[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/);
+        const emailMasked = mEmail ? anEmail(mEmail[0]) : null;
+
+        let khuVucQuanTam = null;
+        const lower = text.toLowerCase();
+        for (const a of KHU_VUC_PHO_BIEN) { if (lower.includes(a.toLowerCase())) { khuVucQuanTam = a; break; } }
+        if (!khuVucQuanTam) {
+          const mArea = text.match(/khu\s+vực\s+([^,.;\n]+?)(?=\s+(?:tầm|giá|ngân sách|khoảng|mua|cần|dự kiến)|[,.;\n]|$)/i);
+          if (mArea && mArea[1].trim().length >= 2) khuVucQuanTam = mArea[1].trim();
+        }
+
+        const { nganSachMinTy, nganSachText } = phanTichNganSachTy(text);
+        let thoiGianMuaDuKien = null;
+        if (/(trên 6 tháng|hơn 6 tháng|sang năm|năm sau|chưa vội|tham khảo trước|dài hạn)/i.test(text)) thoiGianMuaDuKien = 'TREN_6_THANG';
+        else if (/(3\s*[-–đến]+\s*6\s*tháng|4 tháng|5 tháng|6 tháng|nửa năm|cuối năm)/i.test(text)) thoiGianMuaDuKien = 'TU_3_DEN_6_THANG';
+        else if (/(1\s*[-–đến]+\s*3\s*tháng|2 tháng|hai tháng|3 tháng|ba tháng|quý tới|vài tháng tới)/i.test(text)) thoiGianMuaDuKien = 'TU_1_DEN_3_THANG';
+        else if (/(mua gấp|cần gấp|trong tháng|tháng này|30 ngày|1 tháng|một tháng|tuần sau|tuần tới|tháng sau|dọn vào ngay)/i.test(text)) thoiGianMuaDuKien = 'DUOI_30_NGAY';
+
+        let nguon = null;
+        if (/(giới thiệu|người quen|bạn bè|khách cũ)/i.test(text)) nguon = 'GIOI_THIEU';
+        else if (/(sự kiện|mở bán|event|hội thảo|nhà mẫu)/i.test(text)) nguon = 'SU_KIEN';
+        else if (/(website|trang chủ|đăng ký web|form web)/i.test(text)) nguon = 'WEBSITE';
+        else if (/(zalo)/i.test(text)) nguon = 'ZALO';
+        else if (/(facebook|\bfb\b|quảng cáo|fanpage|inbox)/i.test(text)) nguon = 'FACEBOOK';
+        else if (/(gọi điện|hotline|gọi tới|gọi đến)/i.test(text)) nguon = 'GOI_DIEN';
+
+        const ghiChuDaLoc = text
+          .replace(/(?<!\d)(0\d(?:[\s.-]?\d){8})(?!\d)/g, (_, p) => anSdt(p))
+          .replace(/[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/g, (em) => anEmail(em))
+          .replace(/\s+/g, ' ').trim();
+
+        return { hoTen, tenNgan, sdtMasked, emailMasked, khuVucQuanTam, nganSachText, nganSachMinTy, thoiGianMuaDuKien, nguon, ghiChuDaLoc };
+      }
+
+      root.LeadProM5Core = { tinhDiemLead, kiemTraGuardrailSoanTin, phatHienKhieuNai, phanTichNganSachTy, trichXuatHoSoTuVanBan };
+    })(typeof globalThis !== 'undefined' ? globalThis : window);
+  </script>
+
+  <!-- ===== CLEAN APPLICATION CONTROLLER ===== -->
+  <script>
+    const { tinhDiemLead, kiemTraGuardrailSoanTin, phatHienKhieuNai, phanTichNganSachTy, trichXuatHoSoTuVanBan } = window.LeadProM5Core;
+
+    const LABELS = {
+      nguon: { GIOI_THIEU: 'Người quen giới thiệu', SU_KIEN: 'Sự kiện', WEBSITE: 'Website', ZALO: 'Zalo', FACEBOOK: 'Facebook', GOI_DIEN: 'Gọi điện' },
+      trangThaiLead: { MOI: 'Khách mới', DANG_CHAM_SOC: 'Đang chăm sóc', CO_NHU_CAU: 'Có nhu cầu' },
+      mucDo: { NONG: 'Nóng', AM: 'Ấm', LANH: 'Lạnh' },
+      verdict: { NONG: 'Nóng — ưu tiên gọi sớm', AM: 'Ấm — chăm sóc đều đặn', LANH: 'Lạnh — cần khai thác thêm' },
+      mucTieu: { TIEP_CAN_LAN_DAU: 'Tiếp cận lần đầu', NHAC_HEN: 'Nhắc lịch hẹn', SAU_XEM_NHA: 'Cảm ơn sau xem nhà', TAI_TIEP_CAN: 'Hỏi thăm lại khách cũ' },
+      trangThaiNhap: { NHAP: 'Bản nháp', DA_DUYET: 'Đã duyệt', BO: 'Đã bỏ' },
+      kenh: { ZALO: 'Zalo', SMS: 'SMS', EMAIL: 'Email' },
+      thoiGian: { DUOI_30_NGAY: 'Trong vòng 30 ngày', TU_1_DEN_3_THANG: '1 đến 3 tháng tới', TU_3_DEN_6_THANG: '3 đến 6 tháng tới', TREN_6_THANG: 'Trên 6 tháng' },
+    };
+
+    const DEMO_LEADS = [
+      {
+        key: 'lead-1', id: 12, hoTen: 'Chị Nguyễn Minh Anh', tenNgan: 'chị Minh Anh',
+        sdtMasked: '0905 *** 456', emailMasked: 'minh***@***',
+        khuVucQuanTam: 'Hải Châu', nganSachText: '3 – 3,5 tỷ', nganSachMinTy: 3.0,
+        thoiGianMuaDuKien: 'DUOI_30_NGAY', soLanTuongTac: 4, soNgayTuLanCuoi: 1,
+        nguon: 'GIOI_THIEU', trangThai: 'DANG_CHAM_SOC', coQuyen: true, createdOrder: 4,
+        phuTrach: 'Hồ Văn Trường · Đội 1', defaultGoal: 'NHAC_HEN',
+        ghiChu: 'Quan tâm căn hộ khu vực Hải Châu, hẹn xem căn 2PN cuối tuần.',
+        aiReasons: [
+          'Ngân sách 3 – 3,5 tỷ khớp phân khúc hiện có của sàn.',
+          'Dự kiến mua trong vòng 30 ngày tới nên độ sẵn sàng cao.',
+          'Đã trao đổi 4 lần, lần gần nhất cách đây 1 ngày.',
+          'Đến từ nguồn người quen giới thiệu có tỉ lệ chốt tốt.',
+        ],
+        aiAction: 'Gửi danh sách căn hộ Hải Châu tầm 3 – 3,5 tỷ và chốt giờ xem thực tế trong tuần.',
+        historyScores: [{ time: '26/12/2026 14:20', diem: 93, mucDo: 'NONG', cheDo: 'LLM', ghiChu: 'Đầy đủ thông tin hồ sơ' }],
+        historyDrafts: [],
+        deals: ['Căn 2PN Hải Châu · Sun Cosmo Residence (Tiếp cận · 3,3 tỷ)'],
+      },
+      {
+        key: 'lead-3', id: 21, hoTen: 'Anh Lê Quốc Đạt', tenNgan: 'anh Đạt',
+        sdtMasked: '0935 *** 119', emailMasked: 'dat***@***',
+        khuVucQuanTam: 'Sơn Trà', nganSachText: '2,5 tỷ', nganSachMinTy: 2.5,
+        thoiGianMuaDuKien: 'TU_1_DEN_3_THANG', soLanTuongTac: 4, soNgayTuLanCuoi: 40,
+        nguon: 'WEBSITE', trangThai: 'CO_NHU_CAU', coQuyen: true, createdOrder: 3,
+        phuTrach: 'Hồ Văn Trường · Đội 1', defaultGoal: 'TAI_TIEP_CAN',
+        ghiChu: 'Khách hỏi có giảm giá 10% không; phàn nàn bị gọi quá nhiều, muốn ngừng làm phiền nếu chưa có thông tin chính thức.',
+        aiReasons: [
+          'Ngân sách 2,5 tỷ rõ ràng, dự kiến mua trong 1 đến 3 tháng.',
+          'Từng tương tác 4 lần từ nguồn Website.',
+          'Đã 40 ngày chưa có liên hệ mới nên độ nóng giảm.',
+        ],
+        aiAction: 'Tránh gọi thúc ép. Trưởng nhóm rà soát phản ánh, xin lỗi lịch sự và chỉ gửi bảng giá chính thức khi khách đồng ý.',
+        historyScores: [{ time: '26/12/2026 11:10', diem: 71, mucDo: 'AM', cheDo: 'LLM', ghiChu: 'Hơn 30 ngày chưa liên hệ lại' }],
+        historyDrafts: [],
+        deals: [],
+      },
+      {
+        key: 'lead-5', id: 18, hoTen: 'Anh Nguyễn Văn Tuấn', tenNgan: 'anh Tuấn',
+        sdtMasked: '0903 *** 774', emailMasked: 'tuan***@***',
+        khuVucQuanTam: 'Thanh Khê', nganSachText: '2 tỷ', nganSachMinTy: 2.0,
+        thoiGianMuaDuKien: 'TU_3_DEN_6_THANG', soLanTuongTac: 2, soNgayTuLanCuoi: 5,
+        nguon: 'WEBSITE', trangThai: 'DANG_CHAM_SOC', coQuyen: true, createdOrder: 2,
+        phuTrach: 'Hồ Văn Trường · Đội 1', defaultGoal: 'SAU_XEM_NHA',
+        ghiChu: 'Đang so sánh 2 dự án căn hộ gần trung tâm, chưa vội chốt.',
+        aiReasons: [
+          'Ngân sách 2 tỷ phù hợp phân khúc căn hộ của sàn.',
+          'Dự kiến mua trong 3 đến 6 tháng tới, nên giữ nhịp chăm sóc đều.',
+          'Đã trao đổi 2 lần, gần nhất cách đây 5 ngày.',
+        ],
+        aiAction: 'Gửi bảng so sánh tiện ích 2 dự án Thanh Khê và hẹn hỏi thăm lại sau 1 tuần.',
+        historyScores: [{ time: '25/12/2026 17:45', diem: 69, mucDo: 'AM', cheDo: 'LLM', ghiChu: 'Tiềm năng mức Ấm' }],
+        historyDrafts: [],
+        deals: ['Căn hộ Thanh Khê · The Ori Garden (Hẹn xem nhà · 2,1 tỷ)'],
+      },
+      {
+        key: 'lead-4', id: 28, hoTen: 'Anh Phạm Minh Khoa', tenNgan: 'anh Khoa',
+        sdtMasked: '0988 *** 301', emailMasked: 'khoa***@***',
+        khuVucQuanTam: 'Cẩm Lệ', nganSachText: null, nganSachMinTy: null,
+        thoiGianMuaDuKien: null, soLanTuongTac: 0, soNgayTuLanCuoi: null,
+        nguon: 'FACEBOOK', trangThai: 'MOI', coQuyen: true, createdOrder: 5,
+        phuTrach: 'Hồ Văn Trường · Đội 1', defaultGoal: 'TIEP_CAN_LAN_DAU',
+        ghiChu: 'Khách mới để lại thông tin qua Facebook, chưa trao đổi nhu cầu cụ thể.',
+        aiReasons: [],
+        aiAction: 'Gọi trao đổi rồi bấm Cập nhật nhanh từ ghi chú để bổ sung ngân sách và thời gian mua.',
+        historyScores: [{ time: '26/12/2026 09:00', diem: 6, mucDo: 'LANH', cheDo: 'QUY_TAC', ghiChu: 'Thiếu ngân sách và thời gian mua' }],
+        historyDrafts: [],
+        deals: [],
+      },
+      {
+        key: 'lead-2', id: 15, hoTen: 'Chị Trần Thu Thảo', tenNgan: 'chị Thảo',
+        sdtMasked: '0914 *** 882', emailMasked: 'Chưa cung cấp',
+        khuVucQuanTam: null, nganSachText: null, nganSachMinTy: null,
+        thoiGianMuaDuKien: null, soLanTuongTac: 0, soNgayTuLanCuoi: null,
+        nguon: 'FACEBOOK', trangThai: 'MOI', coQuyen: true, createdOrder: 6,
+        phuTrach: 'Hồ Văn Trường · Đội 1', defaultGoal: 'TIEP_CAN_LAN_DAU',
+        ghiChu: 'Mới để lại tên và số điện thoại qua quảng cáo Facebook, chưa trao đổi thêm.',
+        aiReasons: [],
+        aiAction: 'Gọi ngắn trong ngày để hỏi ngân sách dự kiến và thời điểm mua.',
+        historyScores: [],
+        historyDrafts: [],
+        deals: [],
+      },
+      {
+        key: 'lead-6', id: 34, hoTen: 'Chị Hoàng Mỹ Linh', tenNgan: 'chị Linh',
+        sdtMasked: '0977 *** 608', emailMasked: 'linh***@***',
+        khuVucQuanTam: 'Ngũ Hành Sơn', nganSachText: '4 tỷ', nganSachMinTy: 4.0,
+        thoiGianMuaDuKien: 'DUOI_30_NGAY', soLanTuongTac: 3, soNgayTuLanCuoi: 2,
+        nguon: 'SU_KIEN', trangThai: 'DANG_CHAM_SOC', coQuyen: false, createdOrder: 1,
+        phuTrach: 'Nhân viên khác · Đội 2', defaultGoal: 'TIEP_CAN_LAN_DAU',
+        ghiChu: 'Hồ sơ thuộc quyền phụ trách của đội kinh doanh khác.',
+        aiReasons: [], aiAction: '', historyScores: [], historyDrafts: [], deals: [],
+      },
+    ];
+
+    const DEALS = [
+      { id: 1, title: 'Căn 2PN Hải Châu — Chị Minh Anh', project: 'Sun Cosmo Residence', value: '3,3 tỷ', stage: 0, rep: 'Văn Trường' },
+      { id: 2, title: 'Đất nền Hòa Xuân — Anh Hoàng Nam', project: 'KĐT Nam Hòa Xuân', value: '1,9 tỷ', stage: 0, rep: 'Diệu Minh' },
+      { id: 3, title: 'Căn 2PN Sơn Trà — Chị Lan Anh', project: 'Peninsula Đà Nẵng', value: '3,0 tỷ', stage: 1, rep: 'Văn Trường' },
+      { id: 4, title: 'Căn hộ Thanh Khê — Anh Tuấn', project: 'The Ori Garden', value: '2,1 tỷ', stage: 1, rep: 'Yến Nhi' },
+      { id: 5, title: 'Shophouse Cẩm Lệ — Anh Khánh', project: 'Regal Pavillon', value: '5,4 tỷ', stage: 2, rep: 'Huỳnh Như' },
+      { id: 6, title: 'Căn 3PN Ngũ Hành Sơn — Chị Hương', project: 'The Filmore', value: '4,6 tỷ', stage: 3, rep: 'Trà Mi' },
+    ];
+    const STAGES = ['Tiếp cận', 'Hẹn xem nhà', 'Đặt cọc', 'Chốt thành công'];
+
+    const EXTRACT_SAMPLES = {
+      create: [
+        { label: 'Mẫu 1: Khách Nóng (Sơn Trà, 2,8–3,2 tỷ)', text: 'Chị Võ Lan Anh, SĐT 0905 888 214, khách người quen giới thiệu, tìm căn 2PN ở Sơn Trà tầm 2,8 - 3,2 tỷ, cần mua gấp trong 30 ngày để dọn vào ở.' },
+        { label: 'Mẫu 2: Khách Ấm (Hòa Xuân, Zalo)', text: 'Anh Đặng Hoàng Nam 0912 456 789 nhắn qua Zalo hỏi đất nền Hòa Xuân khoảng 1,8 tỷ, dự kiến 2 tháng nữa mới chốt.' },
+      ],
+      update: [
+        { label: 'Mẫu 1: Bổ sung ngân sách 3 tỷ, mua gấp', text: 'Vừa gọi lại khách: muốn tìm căn hộ khu vực Cẩm Lệ tầm 3 tỷ, cần mua gấp trong 30 ngày, hẹn cuối tuần đi xem thực tế.' },
+        { label: 'Mẫu 2: Chưa rõ ngân sách (chỉ có khu vực)', text: 'Khách vừa nhắn qua Zalo quan tâm căn hộ Thanh Khê, chưa chốt ngân sách cụ thể, dự kiến 3-6 tháng nữa tìm hiểu thêm.' },
+      ],
+    };
+
+    const appState = {
+      view: 'leads',
+      selectedKey: 'lead-1',
+      uiStateOverride: 'auto',
+      forceFallback: false,
+      activeTab: 'scores',
+      search: '',
+      filterLevel: 'ALL',
+      filterSource: 'ALL',
+      sortBy: 'score_desc',
+      currentDraftCheDo: 'LLM',
+      extractMode: 'create',
+      nextLeadId: 35,
+    };
+
+    const el = (id) => document.getElementById(id);
+    const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    const nowVN = () => {
+      const d = new Date(), p = (n) => String(n).padStart(2, '0');
+      return `${p(d.getDate())}/${p(d.getMonth() + 1)}/${d.getFullYear()} ${p(d.getHours())}:${p(d.getMinutes())}`;
+    };
+    const getLead = (key = appState.selectedKey) => DEMO_LEADS.find((l) => l.key === key) || DEMO_LEADS[0];
+
+    // Toast
+    let toastTimer = null;
+    function showToast(msg, isError = false) {
+      const t = el('toast');
+      el('toast-icon').innerHTML = isError
+        ? '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/></svg>'
+        : '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>';
+      el('toast-text').textContent = msg;
+      t.className = `alert-box ${isError ? 'alert-err' : 'alert-ok'} toast show`;
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.remove('show'), 3400);
+    }
+
+    // Unified Modal Manager (focus restore + scroll lock + Escape)
+    const modalFocusStack = {};
+    function openModalById(id, focusElId) {
+      modalFocusStack[id] = document.activeElement;
+      document.body.style.overflow = 'hidden';
+      el(id).classList.add('mo');
+      if (focusElId && el(focusElId)) setTimeout(() => el(focusElId).focus(), 20);
+    }
+    function closeModalById(id) {
+      el(id).classList.remove('mo');
+      if (!document.querySelector('.modal-nen.mo')) document.body.style.overflow = '';
+      const prev = modalFocusStack[id];
+      if (prev && typeof prev.focus === 'function') prev.focus();
+    }
+
+    // View Routing
+    function switchView(viewName) {
+      appState.view = viewName;
+      ['leads', 'lead-detail', 'pipeline', 'inventory', 'kpi', 'team', 'uikit'].forEach((v) => {
+        el(`view-${v}`).classList.toggle('an', v !== viewName);
+      });
+      const navTarget = viewName === 'lead-detail' ? 'leads' : viewName;
+      document.querySelectorAll('.nav-pill').forEach((b) => b.classList.toggle('active', b.dataset.view === navTarget));
+      el('btn-open-uikit').classList.toggle('active', viewName === 'uikit');
+      el('user-popover').classList.add('an');
+      if (viewName === 'leads') renderListView();
+      window.scrollTo({ top: 0 });
+    }
+
+    function openLeadDetail(key) {
+      appState.selectedKey = key;
+      appState.uiStateOverride = 'auto';
+      appState.activeTab = 'scores';
+      syncStateChips();
+      syncDetailTabs();
+      switchView('lead-detail');
+      renderDetailView();
+    }
+
+    function syncStateChips() {
+      document.querySelectorAll('[data-ui-state]').forEach((b) => b.classList.toggle('active', b.dataset.uiState === appState.uiStateOverride));
+    }
+
+    function syncDetailTabs() {
+      document.querySelectorAll('[data-tab]').forEach((t) => {
+        const active = t.dataset.tab === appState.activeTab;
+        t.classList.toggle('active', active);
+        t.setAttribute('aria-selected', String(active));
+      });
+    }
+
+    function getEffectiveUiState(lead) {
+      if (appState.uiStateOverride !== 'auto') return appState.uiStateOverride;
+      if (!lead.coQuyen) return 'error403';
+      if (lead.historyScores.length === 0) return 'empty';
+      return 'normal';
+    }
+
+    // ===== SCREEN 1: LEAD LIST =====
+    function resetAllFilters() {
+      appState.search = ''; appState.filterLevel = 'ALL'; appState.filterSource = 'ALL';
+      el('inp-search').value = ''; el('sel-filter-level').value = 'ALL'; el('sel-filter-source').value = 'ALL';
+      renderListView();
+    }
+
+    function renderMetrics() {
+      const own = DEMO_LEADS.filter((l) => l.coQuyen);
+      let nong = 0, am = 0, lanhOrUnscored = 0;
+      for (const l of own) {
+        if (!l.historyScores.length) { lanhOrUnscored++; continue; }
+        const m = l.historyScores[0].mucDo;
+        if (m === 'NONG') nong++;
+        else if (m === 'AM') am++;
+        else lanhOrUnscored++;
+      }
+      const items = [
+        ['ALL', 'Khách phụ trách', own.length, 'Đội kinh doanh 1', ''],
+        ['NONG', 'Khách Nóng', nong, 'Từ 75 điểm trở lên', 'c-nong'],
+        ['AM', 'Khách Ấm', am, 'Từ 45 đến 74 điểm', 'c-am'],
+        ['LANH_CHUA_CHAM', 'Lạnh và chưa chấm', lanhOrUnscored, 'Cần khai thác thêm', ''],
+      ];
+      el('lead-metrics').innerHTML = items.map(([val, label, num, sub, cls]) => `
+        <button type="button" class="metric-cell ${appState.filterLevel === val ? 'active' : ''}" aria-pressed="${appState.filterLevel === val}" data-kpi="${val}">
+          <span class="metric-label">${label}</span>
+          <span class="metric-num num ${cls}">${num}</span>
+          <span class="metric-sub">${sub}</span>
+        </button>
+      `).join('');
+      el('lead-metrics').querySelectorAll('[data-kpi]').forEach((b) => {
+        b.addEventListener('click', () => {
+          appState.filterLevel = b.dataset.kpi;
+          el('sel-filter-level').value = b.dataset.kpi;
+          renderListView();
+        });
+      });
+    }
+
+    function renderListView() {
+      renderMetrics();
+      const q = appState.search.trim().toLowerCase();
+      const filtered = DEMO_LEADS.filter((l) => {
+        if (q && !`${l.hoTen} ${l.khuVucQuanTam || ''} #${l.id}`.toLowerCase().includes(q)) return false;
+        if (appState.filterSource !== 'ALL' && l.nguon !== appState.filterSource) return false;
+        if (appState.filterLevel !== 'ALL') {
+          if (appState.filterLevel === 'NO_ACCESS') return !l.coQuyen;
+          if (!l.coQuyen) return false;
+          if (appState.filterLevel === 'UNSCORED') return l.historyScores.length === 0;
+          if (appState.filterLevel === 'LANH_CHUA_CHAM') return l.historyScores.length === 0 || l.historyScores[0].mucDo === 'LANH';
+          return l.historyScores.length > 0 && l.historyScores[0].mucDo === appState.filterLevel;
+        }
+        return true;
+      }).sort((a, b) => {
+        if (appState.sortBy === 'newest') return b.createdOrder - a.createdOrder;
+        const sa = !a.coQuyen ? -2 : (a.historyScores.length ? a.historyScores[0].diem : -1);
+        const sb = !b.coQuyen ? -2 : (b.historyScores.length ? b.historyScores[0].diem : -1);
+        return sb - sa;
+      });
+
+      const wrap = el('list-table-wrap');
+      if (!filtered.length) {
+        wrap.innerHTML = `<div class="state-box state-empty"><strong>Không tìm thấy khách hàng phù hợp</strong><span class="row-sub">Thử đổi từ khóa hoặc xóa bớt điều kiện lọc.</span><button type="button" class="nut nut-phu nut-nho" id="btn-reset-empty" style="margin-top:6px;">Xóa bộ lọc</button></div>`;
+        el('btn-reset-empty').addEventListener('click', resetAllFilters);
+        return;
+      }
+
+      const ownVisible = filtered.filter((l) => l.coQuyen).length;
+      const otherVisible = filtered.length - ownVisible;
+      const hasFilter = Boolean(q || appState.filterLevel !== 'ALL' || appState.filterSource !== 'ALL');
+
+      wrap.innerHTML = `
+        <div class="table-meta">
+          <span>Hiển thị <strong class="num">${filtered.length}</strong> hồ sơ (${ownVisible} khách bạn phụ trách${otherVisible ? `, ${otherVisible} ngoài phạm vi` : ''})</span>
+          ${hasFilter ? '<button type="button" class="nut nut-chu" id="btn-clear-inline">Xóa bộ lọc</button>' : ''}
+        </div>
+        <div class="surface" style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr><th>Khách hàng</th><th>Khu vực &amp; Ngân sách</th><th>Nguồn</th><th>Trạng thái</th><th>Điểm ưu tiên</th><th class="col-right">Thao tác</th></tr>
+            </thead>
+            <tbody>
+              ${filtered.map((l) => {
+                const latest = l.historyScores[0];
+                const scoreHtml = !l.coQuyen
+                  ? `<span class="dot-indicator" style="color:var(--mau-chu-nhe);font-weight:400;"><span class="dot dot-NONE"></span>Ngoài phạm vi</span>`
+                  : latest
+                    ? `<span class="dot-indicator num"><span class="dot dot-${latest.mucDo}"></span><span class="${latest.mucDo === 'NONG' ? 'c-nong' : latest.mucDo === 'AM' ? 'c-am' : ''}">${latest.diem}/100</span><span style="color:var(--mau-chu-phu);font-weight:400;">${LABELS.mucDo[latest.mucDo]}</span></span>`
+                    : `<span class="dot-indicator" style="color:var(--mau-chu-nhe);font-weight:400;"><span class="dot dot-NONE"></span>Chưa chấm</span>`;
+                const actionTxt = !l.coQuyen ? 'Kiểm tra' : (latest ? 'Mở hồ sơ →' : 'Chấm điểm →');
+                const tagCls = l.trangThai === 'CO_NHU_CAU' ? 'tag-ok' : l.trangThai === 'MOI' ? 'tag-chinh' : 'tag-trung';
+                return `
+                  <tr class="row-item ${!l.coQuyen ? 'ngoai-pham-vi' : ''}" data-open-lead="${l.key}">
+                    <td><span class="row-title">${esc(l.hoTen)}</span><span class="row-sub">Hồ sơ #${l.id} · ${esc(l.phuTrach)}</span></td>
+                    <td><span class="row-title">${esc(l.khuVucQuanTam || 'Chưa cập nhật')}</span><span class="row-sub num">${esc(l.nganSachText || 'Chưa rõ ngân sách')}</span></td>
+                    <td>${esc(LABELS.nguon[l.nguon] || l.nguon)}</td>
+                    <td><span class="tag ${tagCls}">${esc(LABELS.trangThaiLead[l.trangThai] || l.trangThai)}</span></td>
+                    <td>${scoreHtml}</td>
+                    <td class="col-right"><button type="button" class="nut nut-chu" data-open-lead="${l.key}">${actionTxt}</button></td>
+                  </tr>`;
+              }).join('')}
+            </tbody>
+          </table>
+        </div>`;
+
+      const clr = el('btn-clear-inline');
+      if (clr) clr.addEventListener('click', resetAllFilters);
+      wrap.querySelectorAll('[data-open-lead]').forEach((node) => {
+        node.addEventListener('click', (e) => { e.stopPropagation(); openLeadDetail(node.dataset.openLead); });
+      });
+    }
+
+    // ===== SCREEN 1B: FULL-PAGE LEAD DETAIL & M5 AI =====
+    function buildReasonsQuyTac(lead, kq) {
+      const out = [
+        kq.bangDiem.nganSach > 0 ? `Ngân sách ${lead.nganSachText} (${kq.bangDiem.nganSach}/25 điểm).` : 'Chưa có thông tin ngân sách dự kiến (0/25 điểm).',
+        kq.bangDiem.mucDoGap > 0 ? `Thời gian dự kiến mua: ${LABELS.thoiGian[lead.thoiGianMuaDuKien]} (${kq.bangDiem.mucDoGap}/25 điểm).` : 'Chưa rõ thời gian dự kiến mua (0/25 điểm).',
+        `Tương tác ${lead.soLanTuongTac} lần (${kq.bangDiem.tuongTac}/20đ), nguồn ${LABELS.nguon[lead.nguon] || lead.nguon} (${kq.bangDiem.nguon}/15đ).`,
+      ];
+      if (kq.khachNguDong) out.push(`Đã ${lead.soNgayTuLanCuoi} ngày chưa tương tác lại.`);
+      return out;
+    }
+
+    function buildQuestions(kq) {
+      const q = [];
+      if (kq.phanThieu.includes('Ngân sách dự kiến')) q.push('Anh/chị đang dự kiến ngân sách khoảng bao nhiêu?');
+      if (kq.phanThieu.includes('Thời gian dự kiến mua')) q.push('Anh/chị dự định mua hoặc nhận nhà trong khoảng thời gian nào?');
+      if (q.length === 1) q.push('Anh/chị có ưu tiên loại căn hoặc khu vực nào khác không?');
+      return q;
+    }
+
+    function renderDetailView() {
+      const lead = getLead();
+      const uiState = getEffectiveUiState(lead);
+
+      el('quick-lead-switch').innerHTML = DEMO_LEADS.map((x) => {
+        const s = !x.coQuyen ? 'Ngoài phạm vi' : (x.historyScores.length ? `${x.historyScores[0].diem}đ` : 'Chưa chấm');
+        return `<option value="${x.key}" ${x.key === lead.key ? 'selected' : ''}>#${x.id} · ${esc(x.hoTen)} (${s})</option>`;
+      }).join('');
+
+      // Left Dossier
+      const tagCls = lead.trangThai === 'CO_NHU_CAU' ? 'tag-ok' : lead.trangThai === 'MOI' ? 'tag-chinh' : 'tag-trung';
+      const rows = [
+        ['Phụ trách', lead.phuTrach],
+        ['Khu vực quan tâm', lead.khuVucQuanTam || 'Chưa cập nhật'],
+        ['Ngân sách dự kiến', lead.nganSachText || 'Chưa có thông tin'],
+        ['Thời gian dự kiến mua', lead.thoiGianMuaDuKien ? LABELS.thoiGian[lead.thoiGianMuaDuKien] : 'Chưa rõ'],
+        ['Tương tác', `${lead.soLanTuongTac} lần${lead.soNgayTuLanCuoi !== null && lead.soNgayTuLanCuoi !== undefined ? ` (gần nhất: ${lead.soNgayTuLanCuoi === 0 ? 'hôm nay' : `${lead.soNgayTuLanCuoi} ngày trước`})` : ''}`],
+        ['Nguồn khách', LABELS.nguon[lead.nguon] || lead.nguon],
+      ];
+      el('lead-dossier').innerHTML = `
+        <div class="dossier-head">
+          <h1>${esc(lead.hoTen)}</h1>
+          <span class="tag ${tagCls}">${esc(LABELS.trangThaiLead[lead.trangThai] || lead.trangThai)}</span>
+        </div>
+        <dl class="detail-dl">
+          ${rows.map(([k, v]) => `<div class="detail-row"><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}
+          <div class="detail-row">
+            <dt>Liên hệ</dt>
+            <dd class="num">${esc(lead.sdtMasked)}</dd>
+            <dd style="font-weight:400; color:var(--mau-chu-phu);">${esc(lead.emailMasked)}</dd>
+            <span class="privacy-note">
+              <svg class="icon" style="width:15px;height:15px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              Được giữ kín khi phân tích
+            </span>
+          </div>
+          <div class="detail-row"><dt>Ghi chú nhu cầu</dt><dd style="font-weight:400;">${esc(lead.ghiChu || 'Chưa có ghi chú')}</dd></div>
+        </dl>
+        ${lead.coQuyen ? `<button type="button" class="nut nut-phu nut-full" id="btn-open-extract-update">Cập nhật nhanh từ ghi chú</button>` : ''}
+      `;
+      const btnUpd = el('btn-open-extract-update');
+      if (btnUpd) btnUpd.addEventListener('click', () => openExtractModal('update'));
+
+      // Right Score Panel
+      const body = el('score-panel-body');
+      if (uiState === 'loading') {
+        body.innerHTML = `<div class="state-box" role="status" aria-live="polite"><div class="spinner" aria-hidden="true"></div><strong>Đang phân tích dữ liệu khách hàng...</strong><span class="row-sub">Các nút tạm khóa để tránh gửi lặp yêu cầu.</span></div>`;
+      } else if (uiState === 'error403') {
+        body.innerHTML = `<div class="alert-box alert-err" role="alert"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M15 9l-6 6M9 9l6 6"/></svg><div><strong>Không có quyền xem hoặc thao tác trên khách hàng này.</strong><br />Hồ sơ thuộc quyền phụ trách của nhân viên hoặc đội kinh doanh khác. Liên hệ trưởng nhóm nếu cần bàn giao.</div></div>`;
+      } else if (uiState === 'empty') {
+        body.innerHTML = `
+          <div class="state-box state-empty">
+            <strong>Chưa có đánh giá tiềm năng</strong>
+            <span class="row-sub">Chấm điểm để xem thứ tự ưu tiên, lý do chính và gợi ý bước tiếp theo.</span>
+            <div class="hang-nut" style="margin-top:8px;">
+              <button type="button" class="nut" id="btn-score-now">Chấm điểm AI</button>
+              <button type="button" class="nut nut-phu" id="btn-draft-now">Soạn tin nhắn</button>
+            </div>
+          </div>`;
+        el('btn-score-now').addEventListener('click', handleScore);
+        el('btn-draft-now').addEventListener('click', openDraftModal);
+      } else {
+        const kq = tinhDiemLead(lead);
+        const skipLlm = kq.thieuDuLieu && lead.soLanTuongTac === 0;
+        const isQuyTac = appState.forceFallback || skipLlm;
+        const modeText = isQuyTac ? 'Tính theo quy chuẩn sàn (dự phòng)' : 'Phân tích bởi trợ lý AI';
+        const criteria = [
+          ['Ngân sách phù hợp', kq.bangDiem.nganSach, 25],
+          ['Thời gian dự kiến mua', kq.bangDiem.mucDoGap, 25],
+          ['Mức độ tương tác', kq.bangDiem.tuongTac, 20],
+          ['Độ mới liên hệ gần nhất', kq.bangDiem.doMoi, 15],
+          ['Chất lượng nguồn khách', kq.bangDiem.nguon, 15],
+        ];
+        const reasons = (!isQuyTac && lead.aiReasons.length) ? lead.aiReasons : buildReasonsQuyTac(lead, kq);
+        const actionText = lead.aiAction || 'Liên hệ lại sớm để tư vấn sản phẩm phù hợp.';
+        const clsColor = kq.mucDo === 'NONG' ? 'c-nong' : kq.mucDo === 'AM' ? 'c-am' : '';
+
+        body.innerHTML = `
+          <div class="score-banner">
+            <div class="score-left">
+              <div class="num"><span class="score-big ${clsColor}">${kq.diem}</span><span class="score-denom">/100</span></div>
+              <div>
+                <strong style="display:block; font-size:16px;" class="${clsColor}">${LABELS.verdict[kq.mucDo]}</strong>
+                <span class="row-sub">${modeText}</span>
+              </div>
+            </div>
+            <div class="score-actions">
+              <button type="button" class="nut" id="btn-score-now">Chấm lại AI</button>
+              <button type="button" class="nut nut-phu" id="btn-draft-now">Soạn tin nhắn</button>
+              <button type="button" class="nut nut-phu" id="btn-convert-deal">Chuyển cơ hội (M3)</button>
+            </div>
+          </div>
+          ${appState.forceFallback ? `<div class="alert-box alert-warn" style="margin-top:14px;"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/></svg><div><strong>Trợ lý AI đang tạm bận.</strong> Hệ thống giữ nguyên <strong class="num">${kq.diem}/100</strong> điểm theo quy chuẩn sàn để bạn tiếp tục làm việc bình thường.</div></div>` : ''}
+          ${kq.thieuDuLieu ? `<div class="alert-box alert-warn" style="margin-top:14px;"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/></svg><div><strong>Hồ sơ đang thiếu: ${esc(kq.phanThieu.join(', ').toLowerCase())}.</strong> Hệ thống không tự suy đoán. Gợi ý câu hỏi khai thác:<ul class="reason-list" style="margin:6px 0 0;">${buildQuestions(kq).map((q) => `<li>${esc(q)}</li>`).join('')}</ul></div></div>` : ''}
+          <div class="analysis-grid" style="margin-top:18px;">
+            <div class="panel">
+              <h2>Phân bổ điểm theo 5 tiêu chí</h2>
+              <div class="meter-list">
+                ${criteria.map(([ten, val, max]) => `
+                  <div>
+                    <div class="meter-row"><span>${esc(ten)}</span><strong class="num">${val}/${max}</strong></div>
+                    <div class="meter" role="progressbar" aria-label="${esc(ten)}" aria-valuenow="${val}" aria-valuemin="0" aria-valuemax="${max}"><div style="width:${Math.round((val / max) * 100)}%"></div></div>
+                  </div>`).join('')}
+              </div>
+            </div>
+            <div class="panel">
+              <h2>Lý do chính &amp; Đề xuất</h2>
+              <ul class="reason-list">${reasons.map((r) => `<li>${esc(r)}</li>`).join('')}</ul>
+              <div class="next-action">
+                <strong>Bước tiếp theo đề xuất</strong>
+                ${esc(actionText)}
+              </div>
+            </div>
+          </div>`;
+
+        el('btn-score-now').addEventListener('click', handleScore);
+        el('btn-draft-now').addEventListener('click', openDraftModal);
+        el('btn-convert-deal').addEventListener('click', () => {
+          switchView('pipeline');
+          showToast(`Đã mở bảng Cơ hội M3 cho ${lead.hoTen}.`);
+        });
+      }
+
+      renderHistory(lead, uiState);
+    }
+
+    function renderHistory(lead, uiState) {
+      const hidden = uiState === 'empty' || uiState === 'error403';
+      el('tab-score-btn').textContent = `Lần chấm điểm (${hidden ? 0 : lead.historyScores.length})`;
+      el('tab-draft-btn').textContent = `Tin nhắn nháp (${hidden ? 0 : lead.historyDrafts.length})`;
+      el('tab-deal-btn').textContent = `Cơ hội liên kết (${hidden ? 0 : lead.deals.length})`;
+      const body = el('history-panel-body');
+
+      if (hidden) {
+        body.innerHTML = `<div class="state-box state-empty"><strong>Chưa có lịch sử chăm sóc</strong><span class="row-sub">Các lần chấm điểm và tin nhắn nháp sẽ được lưu tại đây.</span></div>`;
+        return;
+      }
+      if (appState.activeTab === 'scores') {
+        if (!lead.historyScores.length) {
+          body.innerHTML = `<div class="state-box state-empty"><strong>Chưa có lần chấm điểm nào</strong><span class="row-sub">Bấm Chấm điểm AI để bắt đầu.</span></div>`;
+          return;
+        }
+        body.innerHTML = `<div class="surface" style="overflow-x:auto;"><table><thead><tr><th>Thời gian</th><th>Điểm</th><th>Mức độ</th><th>Nguồn</th><th>Ghi chú</th></tr></thead><tbody>
+          ${lead.historyScores.map((h) => `<tr><td class="num">${esc(h.time)}</td><td class="num"><strong>${h.diem}/100</strong></td><td><span class="dot-indicator"><span class="dot dot-${h.mucDo}"></span>${LABELS.mucDo[h.mucDo]}</span></td><td>${h.cheDo === 'LLM' ? 'Trợ lý AI' : 'Quy chuẩn sàn'}</td><td>${esc(h.ghiChu)}</td></tr>`).join('')}
+        </tbody></table></div>`;
+      } else if (appState.activeTab === 'drafts') {
+        if (!lead.historyDrafts.length) {
+          body.innerHTML = `<div class="state-box state-empty"><strong>Chưa có bản nháp tin nhắn nào</strong><span class="row-sub">Bấm Soạn tin nhắn để tạo bản nháp đầu tiên.</span></div>`;
+          return;
+        }
+        body.innerHTML = `<div class="surface" style="overflow-x:auto;"><table><thead><tr><th>Thời gian</th><th>Mục đích</th><th>Trạng thái</th><th>Nội dung</th><th class="col-right">Thao tác</th></tr></thead><tbody>
+          ${lead.historyDrafts.map((d, i) => `<tr><td class="num" style="white-space:nowrap;">${esc(d.time)}</td><td><strong>${esc(LABELS.mucTieu[d.goal] || d.goal)}</strong><span class="row-sub">${esc(LABELS.kenh[d.kenh] || d.kenh)}</span></td><td><span class="tag ${d.trangThai === 'DA_DUYET' ? 'tag-ok' : d.trangThai === 'NHAP' ? 'tag-am' : 'tag-trung'}">${esc(LABELS.trangThaiNhap[d.trangThai])}</span></td><td style="max-width:44ch;">${esc(d.noiDung)}</td><td class="col-right"><button type="button" class="nut nut-chu" data-copy-draft="${i}">Sao chép</button></td></tr>`).join('')}
+        </tbody></table></div>`;
+        body.querySelectorAll('[data-copy-draft]').forEach((btn) => {
+          btn.addEventListener('click', async () => {
+            const item = lead.historyDrafts[Number(btn.dataset.copyDraft)];
+            if (!item) return;
+            try { if (navigator.clipboard) await navigator.clipboard.writeText(item.noiDung); } catch (_) {}
+            showToast('Đã sao chép nội dung bản nháp.');
+          });
+        });
+      } else {
+        if (!lead.deals.length) {
+          body.innerHTML = `<div class="state-box state-empty"><strong>Chưa chuyển thành cơ hội bán hàng</strong><span class="row-sub">Khi khách có nhu cầu rõ ràng, bấm Chuyển cơ hội (M3) ở phía trên.</span></div>`;
+          return;
+        }
+        body.innerHTML = `<div class="surface"><table><thead><tr><th>Cơ hội liên kết (M3)</th><th class="col-right">Thao tác</th></tr></thead><tbody>
+          ${lead.deals.map((dl) => `<tr><td><strong>${esc(dl)}</strong></td><td class="col-right"><button type="button" class="nut nut-chu" data-go-pipeline="1">Xem trên Pipeline →</button></td></tr>`).join('')}
+        </tbody></table></div>`;
+        body.querySelectorAll('[data-go-pipeline]').forEach((b) => b.addEventListener('click', () => switchView('pipeline')));
+      }
+    }
+
+    function handleScore() {
+      const lead = getLead();
+      if (!lead.coQuyen) return;
+      appState.uiStateOverride = 'loading';
+      syncStateChips();
+      renderDetailView();
+      setTimeout(() => {
+        const kq = tinhDiemLead(lead);
+        const skipLlm = kq.thieuDuLieu && lead.soLanTuongTac === 0;
+        const cheDo = (appState.forceFallback || skipLlm) ? 'QUY_TAC' : 'LLM';
+        lead.historyScores.unshift({
+          time: nowVN(), diem: kq.diem, mucDo: kq.mucDo, cheDo,
+          ghiChu: skipLlm ? 'Thiếu thông tin, tính theo quy chuẩn sàn' : (appState.forceFallback ? 'Trợ lý tạm bận, dùng quy chuẩn sàn' : 'Đã cập nhật đánh giá'),
+        });
+        appState.uiStateOverride = 'auto';
+        syncStateChips();
+        renderDetailView();
+        showToast(`Đã chấm xong: ${kq.diem}/100 (${LABELS.mucDo[kq.mucDo]}).`);
+      }, appState.forceFallback ? 250 : 550);
+    }
+
+    // ===== M5 DRAFT MODAL =====
+    function buildSafeDraft(lead, goal, tone, kenh, rawNote = '') {
+      const ten = lead.tenNgan || 'anh/chị';
+      const kv = lead.khuVucQuanTam ? `khu vực ${lead.khuVucQuanTam}` : 'các dự án phù hợp';
+      const note = String(rawNote || '').trim().replace(/[.。]+$/, '');
+      const maxChars = kenh === 'SMS' ? 200 : 450;
+
+      const moDau = {
+        LICH_SU: kenh === 'SMS' ? `Em chào ${ten}, ` : `Em chào ${ten} ạ. `,
+        THAN_THIEN: `Chào ${ten} nhé! `,
+        CHUYEN_NGHIEP: kenh === 'SMS' ? `Kính chào ${ten}, ` : `Kính chào ${ten}, em là chuyên viên tư vấn LeadPro. `,
+      }[tone] || `Em chào ${ten} ạ. `;
+
+      const ket = {
+        LICH_SU: kenh === 'SMS' ? `Cần hỗ trợ ${ten} nhắn lại em nhé.` : `Nếu cần hỗ trợ thêm, ${ten} cứ nhắn lại để em sắp xếp chu đáo ạ.`,
+        THAN_THIEN: kenh === 'SMS' ? `Tiện lúc nào ${ten} nhắn em nha.` : `Lúc nào tiện ${ten} nhắn em trao đổi thêm nha, chúc ${ten} một ngày vui vẻ ạ!`,
+        CHUYEN_NGHIEP: kenh === 'SMS' ? `Mong nhận phản hồi từ ${ten}.` : `Rất mong nhận được phản hồi từ ${ten} để em hỗ trợ kịp thời.`,
+      }[tone] || '';
+
+      if (phatHienKhieuNai(lead.ghiChu) || phatHienKhieuNai(note)) {
+        const msg = kenh === 'SMS'
+          ? `${moDau}em xin lỗi đã làm phiền ${ten}. LeadPro sẽ tạm dừng gọi và chỉ gửi thông tin khi ${ten} đồng ý.`
+          : `${moDau}Em rất xin lỗi vì những lần liên hệ trước đã làm phiền ${ten}. Em đã ghi nhận yêu cầu và sẽ báo trưởng nhóm hỗ trợ trực tiếp; em chỉ gửi bảng giá chính thức khi ${ten} đồng ý ạ.`;
+        return { text: msg.slice(0, maxChars), canNhanVien: true, policySafeNotice: false };
+      }
+
+      let thanBai = '';
+      if (goal === 'NHAC_HEN') thanBai = kenh === 'SMS' ? `em nhắc lịch hẹn tại ${kv}. ` : `Em nhắn nhắc lịch hẹn tìm hiểu ${kv}. `;
+      else if (goal === 'SAU_XEM_NHA') thanBai = kenh === 'SMS' ? `cảm ơn ${ten} đã xem nhà tại ${kv}. ` : `Cảm ơn ${ten} đã dành thời gian tham khảo ${kv}. Không biết cảm nhận của ${ten} sau khi xem nhà thế nào ạ? `;
+      else if (goal === 'TAI_TIEP_CAN') thanBai = kenh === 'SMS' ? `lâu rồi chưa hỏi thăm nhu cầu ${kv} của ${ten}. ` : `Lâu rồi em chưa có dịp hỏi thăm nhu cầu tìm hiểu bất động sản tại ${kv} của ${ten}. `;
+      else {
+        const ns = lead.nganSachText ? ` với tầm ngân sách ${lead.nganSachText}` : '';
+        thanBai = kenh === 'SMS' ? `em hỗ trợ thông tin ${kv}${ns}. ` : `Em liên hệ hỗ trợ thông tin ${kv}${ns} theo đúng nhu cầu ${ten} quan tâm. `;
+      }
+
+      const hoiChinhSach = /(giảm|chiết khấu|lãi suất|sổ hồng|pháp lý|%)/i.test(note);
+      let phanGhiChu = '';
+      if (hoiChinhSach) {
+        phanGhiChu = kenh === 'SMS'
+          ? 'Về giá và ưu đãi, em sẽ gửi bảng giá chính thức sau. '
+          : `Về thắc mắc giá bán và chính sách ưu đãi, em xin phép cập nhật bảng giá chính thức mới nhất rồi gửi ${ten} kiểm tra trực tiếp ạ. `;
+      } else if (note) {
+        phanGhiChu = kenh === 'SMS' ? `Lưu ý: ${note}. ` : `Lưu ý thêm: ${note}. `;
+      } else if (goal === 'NHAC_HEN') {
+        phanGhiChu = kenh === 'SMS' ? 'Hẹn xem căn 2PN lúc 09:30 ngày mai. ' : 'Lịch hẹn xem căn 2PN dự kiến vào lúc 09:30 ngày mai. ';
+      }
+
+      const full = `${moDau}${thanBai}${phanGhiChu}${ket}`.replace(/\s+/g, ' ').trim();
+      return { text: full.length > maxChars ? `${full.slice(0, maxChars - 1).trimEnd()}…` : full, canNhanVien: false, policySafeNotice: hoiChinhSach };
+    }
+
+    function updateDraftCounters() {
+      const noteLen = el('inp-note').value.length;
+      el('note-counter').textContent = `${noteLen}/200`;
+      el('note-counter').classList.toggle('vuot', noteLen > 200);
+      el('note-error').classList.toggle('an', noteLen <= 200);
+
+      const kenh = el('sel-channel').value;
+      const max = kenh === 'SMS' ? 200 : 450;
+      const dLen = el('txt-draft').value.length;
+      const trimmedLen = el('txt-draft').value.trim().length;
+      el('draft-counter').textContent = `${dLen}/${max} ký tự`;
+      el('draft-counter').classList.toggle('vuot', dLen > max);
+      const err = el('draft-limit-error');
+      if (dLen > max) {
+        err.textContent = `Vượt giới hạn ${max} ký tự của kênh ${LABELS.kenh[kenh]} — hãy rút gọn hoặc bấm Tạo lại bản nháp.`;
+        err.classList.remove('an');
+      } else {
+        err.classList.add('an');
+      }
+      el('btn-approve-draft').disabled = trimmedLen === 0 || dLen > max;
+    }
+
+    function openDraftModal() {
+      const lead = getLead();
+      el('draft-modal-subtitle').textContent = `Cho ${lead.hoTen} · ${lead.khuVucQuanTam ? `Khu vực ${lead.khuVucQuanTam}` : 'Chưa cập nhật khu vực'}`;
+      el('sel-goal').value = lead.defaultGoal || 'TIEP_CAN_LAN_DAU';
+      el('btn-generate-draft').textContent = 'Tạo bản nháp';
+      el('btn-generate-draft').disabled = false;
+      el('draft-alert-area').innerHTML = '';
+      el('draft-result-area').classList.add('an');
+      el('inp-note').value = '';
+      el('txt-draft').value = '';
+      updateDraftCounters();
+      openModalById('draft-modal', 'sel-goal');
+    }
+
+    function generateDraft() {
+      const note = el('inp-note').value.trim();
+      if (note.length > 200) { updateDraftCounters(); showToast('Ghi chú tối đa 200 ký tự — vui lòng rút gọn.', true); return; }
+      const btn = el('btn-generate-draft');
+      const lead = getLead(), goal = el('sel-goal').value, tone = el('sel-tone').value, kenh = el('sel-channel').value;
+      btn.disabled = true; btn.textContent = 'Đang soạn...';
+      setTimeout(() => {
+        const safe = buildSafeDraft(lead, goal, tone, kenh, note);
+        let cheDo = appState.forceFallback ? 'QUY_TAC' : 'LLM';
+        if (!kiemTraGuardrailSoanTin(safe.text, `${lead.nganSachText || ''} ${lead.khuVucQuanTam || ''}`, kenh).hopLe) cheDo = 'QUY_TAC';
+
+        let alertsHtml = '';
+        if (safe.canNhanVien) {
+          alertsHtml = `<div class="alert-box alert-err" role="alert"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/></svg><div><strong>Cần nhân viên xử lý trực tiếp:</strong> Khách đang khó chịu hoặc yêu cầu ngừng làm phiền. Nên xin lỗi lịch sự hoặc nhờ trưởng nhóm hỗ trợ.</div></div>`;
+        } else if (safe.policySafeNotice) {
+          alertsHtml = `<div class="alert-box alert-warn" role="status"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/></svg><div><strong>Không tự cam kết ưu đãi ngoài hồ sơ:</strong> Bản nháp đã chuyển sang hướng hẹn gửi bảng giá và chính sách chính thức.</div></div>`;
+        }
+        el('draft-alert-area').innerHTML = alertsHtml;
+        appState.currentDraftCheDo = cheDo;
+        el('txt-draft').value = safe.text;
+        el('draft-mode-badge').textContent = cheDo === 'LLM' ? 'Soạn bởi trợ lý AI' : 'Mẫu chuẩn của sàn';
+        el('draft-result-area').classList.remove('an');
+        btn.disabled = false; btn.textContent = 'Tạo lại bản nháp';
+        updateDraftCounters();
+      }, 180);
+    }
+
+    function saveDraft(trangThai) {
+      const lead = getLead(), noiDung = el('txt-draft').value.trim(), kenh = el('sel-channel').value;
+      const max = kenh === 'SMS' ? 200 : 450;
+      if (trangThai === 'DA_DUYET' && (!noiDung || noiDung.length > max)) {
+        showToast(`Nội dung cần từ 1 đến ${max} ký tự cho kênh ${LABELS.kenh[kenh]}.`, true);
+        return false;
+      }
+      lead.historyDrafts.unshift({ time: nowVN(), goal: el('sel-goal').value, kenh, trangThai, cheDo: appState.currentDraftCheDo, noiDung: noiDung || '(Trống)' });
+      appState.activeTab = 'drafts';
+      syncDetailTabs();
+      renderHistory(lead, getEffectiveUiState(lead));
+      return true;
+    }
+
+    // ===== M5 SMART NOTE EXTRACTION MODAL =====
+    function updateRawTextCounter() {
+      const len = el('inp-raw-text').value.length;
+      el('raw-text-counter').textContent = `${len}/600`;
+      el('raw-text-counter').classList.toggle('vuot', len > 600);
+      el('raw-text-error').classList.toggle('an', len <= 600);
+    }
+
+    function setExtractTag(id, found) {
+      const node = el(id);
+      node.textContent = found ? 'Đã tách' : 'Chưa nêu';
+      node.className = `tag-extract ${found ? 'ok' : 'thieu'}`;
+    }
+
+    function renderExtractScorePreview() {
+      const budgetParsed = phanTichNganSachTy(el('ext-budget').value);
+      const baseLead = appState.extractMode === 'update' ? getLead() : null;
+      const kq = tinhDiemLead({
+        nganSachMinTy: budgetParsed.nganSachMinTy,
+        thoiGianMuaDuKien: el('ext-timeline').value || null,
+        soLanTuongTac: baseLead ? (baseLead.soLanTuongTac + 1) : 1,
+        soNgayTuLanCuoi: 0,
+        nguon: el('ext-source').value || 'FACEBOOK',
+      });
+      const clsColor = kq.mucDo === 'NONG' ? 'c-nong' : kq.mucDo === 'AM' ? 'c-am' : '';
+      el('extract-score-preview').innerHTML = `
+        <span>Điểm ưu tiên dự kiến sau khi lưu:</span>
+        <span class="dot-indicator num"><span class="dot dot-${kq.mucDo}"></span><strong class="${clsColor}">${kq.diem}/100</strong><span style="color:var(--mau-chu-phu);font-weight:400;">${LABELS.mucDo[kq.mucDo]}</span></span>`;
+      el('btn-confirm-extract').disabled = appState.extractMode === 'create' && !el('ext-name').value.trim();
+    }
+
+    function openExtractModal(mode) {
+      appState.extractMode = mode;
+      const isUpd = mode === 'update';
+      const lead = isUpd ? getLead() : null;
+      el('extract-modal-title').textContent = isUpd ? 'Cập nhật nhanh từ ghi chú' : 'Điền hồ sơ nhanh từ văn bản';
+      el('extract-modal-subtitle').textContent = isUpd
+        ? `Cho ${lead.hoTen} — dán ghi chú cuộc gọi để tách và bổ sung thông tin hồ sơ.`
+        : 'Dán tin nhắn hoặc ghi chú sau cuộc gọi để tự động tách thông tin khách hàng mới.';
+      el('btn-run-extract').textContent = 'Phân tích đoạn văn';
+      el('btn-run-extract').disabled = false;
+      el('btn-confirm-extract').textContent = isUpd ? 'Xác nhận cập nhật và chấm lại' : 'Xác nhận tạo hồ sơ và chấm điểm';
+      el('inp-raw-text').value = '';
+      el('extract-result-area').classList.add('an');
+      updateRawTextCounter();
+
+      const samples = EXTRACT_SAMPLES[mode] || [];
+      el('extract-samples').innerHTML = '<span style="font-size:13px;color:var(--mau-chu-phu);">Điền thử nhanh:</span>' +
+        samples.map((s, i) => `<button type="button" class="chip-btn" data-sample="${i}">${esc(s.label)}</button>`).join('');
+      el('extract-samples').querySelectorAll('[data-sample]').forEach((b) => {
+        b.addEventListener('click', () => {
+          el('inp-raw-text').value = samples[Number(b.dataset.sample)].text;
+          updateRawTextCounter();
+          el('inp-raw-text').focus();
+        });
+      });
+      openModalById('extract-modal', 'inp-raw-text');
+    }
+
+    function runExtract() {
+      const raw = el('inp-raw-text').value.trim();
+      if (!raw) { showToast('Vui lòng nhập hoặc dán đoạn văn bản trước khi phân tích.', true); el('inp-raw-text').focus(); return; }
+      if (raw.length > 600) { updateRawTextCounter(); showToast('Đoạn văn tối đa 600 ký tự — vui lòng rút gọn.', true); return; }
+      const btn = el('btn-run-extract');
+      btn.disabled = true; btn.textContent = 'Đang đọc đoạn văn...';
+      setTimeout(() => {
+        const parsed = trichXuatHoSoTuVanBan(raw);
+        const existing = appState.extractMode === 'update' ? getLead() : null;
+        el('ext-name').value = parsed.hoTen || (existing ? existing.hoTen : '');
+        el('ext-phone').value = parsed.sdtMasked || (existing ? existing.sdtMasked : '');
+        el('ext-area').value = parsed.khuVucQuanTam || (existing ? (existing.khuVucQuanTam || '') : '');
+        el('ext-budget').value = parsed.nganSachText || (existing ? (existing.nganSachText || '') : '');
+        el('ext-timeline').value = parsed.thoiGianMuaDuKien || (existing ? (existing.thoiGianMuaDuKien || '') : '');
+        el('ext-source').value = parsed.nguon || (existing ? existing.nguon : 'FACEBOOK');
+        el('ext-note').value = parsed.ghiChuDaLoc;
+
+        setExtractTag('tag-name', Boolean(parsed.hoTen));
+        setExtractTag('tag-phone', Boolean(parsed.sdtMasked));
+        setExtractTag('tag-area', Boolean(parsed.khuVucQuanTam));
+        setExtractTag('tag-budget', Boolean(parsed.nganSachText));
+        setExtractTag('tag-timeline', Boolean(parsed.thoiGianMuaDuKien));
+        setExtractTag('tag-source', Boolean(parsed.nguon));
+
+        el('extract-mode-note').textContent = appState.forceFallback ? 'Tách theo mẫu chuẩn của sàn (trợ lý AI đang tạm bận)' : 'Phân tích bởi trợ lý AI';
+        el('extract-result-area').classList.remove('an');
+        btn.disabled = false; btn.textContent = 'Phân tích lại';
+        renderExtractScorePreview();
+      }, 200);
+    }
+
+    function confirmExtract() {
+      const hoTen = el('ext-name').value.trim();
+      if (appState.extractMode === 'create' && !hoTen) { showToast('Vui lòng nhập họ tên khách hàng trước khi lưu.', true); el('ext-name').focus(); return; }
+      const budgetRaw = el('ext-budget').value.trim();
+      const parsedBudget = phanTichNganSachTy(budgetRaw);
+      const khuVuc = el('ext-area').value.trim() || null;
+      const thoiGian = el('ext-timeline').value || null;
+      const nguon = el('ext-source').value || 'FACEBOOK';
+      const sdtVal = el('ext-phone').value.trim();
+      const ghiChu = el('ext-note').value.trim();
+      const cheDo = appState.forceFallback ? 'QUY_TAC' : 'LLM';
+
+      if (appState.extractMode === 'create') {
+        const parts = hoTen.split(/\s+/);
+        const newLead = {
+          key: `lead-new-${appState.nextLeadId}`, id: appState.nextLeadId++,
+          hoTen, tenNgan: parts.length >= 2 ? parts.slice(-2).join(' ') : hoTen,
+          sdtMasked: sdtVal || 'Chưa cung cấp', emailMasked: 'Chưa cung cấp',
+          khuVucQuanTam: khuVuc, nganSachText: parsedBudget.nganSachText || (budgetRaw || null),
+          nganSachMinTy: parsedBudget.nganSachMinTy, thoiGianMuaDuKien: thoiGian,
+          soLanTuongTac: 1, soNgayTuLanCuoi: 0, nguon,
+          trangThai: (parsedBudget.nganSachMinTy && thoiGian) ? 'CO_NHU_CAU' : 'MOI',
+          coQuyen: true, createdOrder: DEMO_LEADS.length + 10, phuTrach: 'Hồ Văn Trường · Đội 1',
+          defaultGoal: 'TIEP_CAN_LAN_DAU', ghiChu, aiReasons: [],
+          aiAction: (parsedBudget.nganSachMinTy && thoiGian)
+            ? `Ưu tiên liên hệ sớm để tư vấn sản phẩm tại ${khuVuc || 'khu vực phù hợp'} và chốt lịch xem thực tế.`
+            : 'Gọi ngắn trong ngày để bổ sung ngân sách hoặc thời gian mua dự kiến.',
+          historyScores: [], historyDrafts: [], deals: [],
+        };
+        const kq = tinhDiemLead(newLead);
+        newLead.historyScores.unshift({ time: nowVN(), diem: kq.diem, mucDo: kq.mucDo, cheDo, ghiChu: 'Tạo hồ sơ nhanh từ văn bản & chấm điểm' });
+        DEMO_LEADS.unshift(newLead);
+        closeModalById('extract-modal');
+        openLeadDetail(newLead.key);
+        showToast(`Đã tạo hồ sơ ${hoTen} và chấm ${kq.diem}/100 (${LABELS.mucDo[kq.mucDo]}).`);
+      } else {
+        const lead = getLead();
+        if (hoTen) lead.hoTen = hoTen;
+        if (sdtVal) lead.sdtMasked = sdtVal;
+        lead.khuVucQuanTam = khuVuc;
+        lead.nganSachText = parsedBudget.nganSachText || (budgetRaw || null);
+        lead.nganSachMinTy = parsedBudget.nganSachMinTy;
+        lead.thoiGianMuaDuKien = thoiGian;
+        lead.nguon = nguon;
+        lead.soLanTuongTac = Number(lead.soLanTuongTac || 0) + 1;
+        lead.soNgayTuLanCuoi = 0;
+        if (ghiChu) lead.ghiChu = ghiChu;
+        if (parsedBudget.nganSachMinTy && thoiGian) lead.trangThai = 'CO_NHU_CAU';
+        lead.aiReasons = [];
+        const kq = tinhDiemLead(lead);
+        lead.aiAction = kq.mucDo === 'NONG'
+          ? `Khách hàng đạt mức Nóng (${kq.diem}/100). Ưu tiên gọi lại trong 2 giờ tới để chốt lịch xem nhà.`
+          : 'Tiếp tục theo sát nhu cầu và hẹn lịch tư vấn cụ thể.';
+        lead.historyScores.unshift({ time: nowVN(), diem: kq.diem, mucDo: kq.mucDo, cheDo, ghiChu: 'Cập nhật nhanh từ ghi chú & chấm lại' });
+        closeModalById('extract-modal');
+        appState.uiStateOverride = 'auto';
+        syncStateChips();
+        renderDetailView();
+        showToast(`Đã cập nhật hồ sơ và chấm lại: ${kq.diem}/100 (${LABELS.mucDo[kq.mucDo]}).`);
+      }
+    }
+
+    // ===== M3 PIPELINE =====
+    function renderPipeline() {
+      el('pipeline-board').innerHTML = STAGES.map((stageName, idx) => {
+        const items = DEALS.filter((d) => d.stage === idx);
+        return `
+          <div class="stage-col">
+            <div class="stage-head"><h2>${stageName}</h2><span class="row-sub num" style="margin:0;">${items.length} cơ hội</span></div>
+            ${items.map((d) => `
+              <article class="deal-item">
+                <div style="font-weight:600; font-size:14px;">${esc(d.title)}</div>
+                <div class="row-sub">${esc(d.project)} · ${esc(d.rep)}</div>
+                <div class="deal-foot">
+                  <span class="deal-val num">${esc(d.value)}</span>
+                  ${idx < STAGES.length - 1 ? `<button type="button" class="nut nut-chu" data-advance="${d.id}">Chuyển bước →</button>` : `<span class="tag tag-ok">Hoàn tất</span>`}
+                </div>
+              </article>
+            `).join('')}
+          </div>`;
+      }).join('');
+      el('pipeline-board').querySelectorAll('[data-advance]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const deal = DEALS.find((d) => d.id === Number(btn.dataset.advance));
+          if (deal && deal.stage < STAGES.length - 1) {
+            deal.stage += 1; renderPipeline();
+            showToast(`Đã chuyển "${deal.title}" sang ${STAGES[deal.stage]}.`);
+          }
+        });
+      });
+    }
+
+    // ===== COMMAND PALETTE (⌘K) =====
+    function renderCommands(q = '') {
+      const k = q.trim().toLowerCase();
+      const cmds = [
+        { label: 'Điền hồ sơ nhanh từ văn bản', hint: 'M5 AI', run: () => openExtractModal('create') },
+        { label: 'Khách tiềm năng', hint: 'M2 + M5', run: () => switchView('leads') },
+        { label: 'Cơ hội & Lịch hẹn', hint: 'M3', run: () => switchView('pipeline') },
+        { label: 'Giỏ hàng Bất động sản', hint: 'M6', run: () => switchView('inventory') },
+        { label: 'Báo cáo KPI toàn sàn', hint: 'M4', run: () => switchView('kpi') },
+        { label: 'Đội ngũ & Phân quyền', hint: 'M1', run: () => switchView('team') },
+        { label: 'Bộ thành phần Design System', hint: 'VT3', run: () => switchView('uikit') },
+        ...DEMO_LEADS.map((l) => ({
+          label: `Mở hồ sơ: ${l.hoTen}`,
+          hint: !l.coQuyen ? 'Ngoài phạm vi' : (l.historyScores.length ? `${l.historyScores[0].diem}/100` : 'Chưa chấm'),
+          run: () => openLeadDetail(l.key),
+        })),
+      ].filter((c) => !k || c.label.toLowerCase().includes(k));
+      el('cmd-list').innerHTML = cmds.map((c, i) => `<li><button type="button" class="cmd-item" data-cmd="${i}"><span>${esc(c.label)}</span><span>${esc(c.hint)}</span></button></li>`).join('');
+      el('cmd-list').querySelectorAll('[data-cmd]').forEach((b) => {
+        b.addEventListener('click', () => { closeModalById('cmd-modal'); cmds[Number(b.dataset.cmd)].run(); });
+      });
+    }
+
+    // ===== EVENT WIRING =====
+    el('btn-home').addEventListener('click', () => switchView('leads'));
+    document.querySelectorAll('.nav-pill, #btn-open-uikit').forEach((b) => b.addEventListener('click', () => switchView(b.dataset.view)));
+    el('btn-back-leads').addEventListener('click', () => switchView('leads'));
+    el('quick-lead-switch').addEventListener('change', (e) => openLeadDetail(e.target.value));
+
+    el('inp-search').addEventListener('input', (e) => { appState.search = e.target.value; renderListView(); });
+    el('sel-filter-level').addEventListener('change', (e) => { appState.filterLevel = e.target.value; renderListView(); });
+    el('sel-filter-source').addEventListener('change', (e) => { appState.filterSource = e.target.value; renderListView(); });
+    el('sel-sort').addEventListener('change', (e) => { appState.sortBy = e.target.value; renderListView(); });
+
+    el('btn-toggle-state-drawer').addEventListener('click', () => {
+      const dr = el('state-drawer'), open = dr.classList.contains('an');
+      dr.classList.toggle('an', !open);
+      el('btn-toggle-state-drawer').classList.toggle('active', open);
+      el('btn-toggle-state-drawer').setAttribute('aria-expanded', String(open));
+    });
+    document.querySelectorAll('[data-ui-state]').forEach((b) => {
+      b.addEventListener('click', () => {
+        appState.uiStateOverride = b.dataset.uiState;
+        syncStateChips();
+        if (appState.view !== 'lead-detail') { switchView('lead-detail'); }
+        renderDetailView();
+      });
+    });
+    el('toggle-fallback').addEventListener('change', (e) => {
+      appState.forceFallback = e.target.checked;
+      if (appState.view === 'lead-detail') renderDetailView();
+      showToast(e.target.checked ? 'Đang mô phỏng trợ lý AI tạm bận (dùng quy chuẩn sàn).' : 'Đã quay lại chế độ phân tích AI.');
+    });
+
+    document.querySelectorAll('[data-tab]').forEach((t) => {
+      t.addEventListener('click', () => { appState.activeTab = t.dataset.tab; syncDetailTabs(); renderHistory(getLead(), getEffectiveUiState(getLead())); });
+    });
+
+    // Modal controls
+    document.querySelectorAll('[data-close-modal]').forEach((b) => b.addEventListener('click', () => closeModalById(b.dataset.closeModal)));
+    ['draft-modal', 'extract-modal', 'cmd-modal'].forEach((id) => {
+      el(id).addEventListener('click', (e) => { if (e.target === el(id)) closeModalById(id); });
+    });
+    document.addEventListener('keydown', (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); el('cmd-input').value = ''; renderCommands(''); openModalById('cmd-modal', 'cmd-input'); }
+      if (e.key === 'Escape') { ['draft-modal', 'extract-modal', 'cmd-modal'].forEach((id) => { if (el(id).classList.contains('mo')) closeModalById(id); }); }
+    });
+
+    // Draft modal events
+    el('inp-note').addEventListener('input', updateDraftCounters);
+    el('sel-channel').addEventListener('change', updateDraftCounters);
+    el('txt-draft').addEventListener('input', updateDraftCounters);
+    el('btn-generate-draft').addEventListener('click', generateDraft);
+    el('btn-approve-draft').addEventListener('click', async () => {
+      if (!saveDraft('DA_DUYET')) return;
+      try { if (navigator.clipboard) await navigator.clipboard.writeText(el('txt-draft').value.trim()); } catch (_) {}
+      closeModalById('draft-modal');
+      showToast('Đã duyệt và sao chép nội dung tin nhắn.');
+    });
+    el('btn-discard-draft').addEventListener('click', () => { saveDraft('BO'); closeModalById('draft-modal'); showToast('Đã bỏ bản nháp. Chưa có tin nhắn nào được gửi.'); });
+
+    // Extract modal events
+    el('btn-open-extract-new').addEventListener('click', () => openExtractModal('create'));
+    el('inp-raw-text').addEventListener('input', updateRawTextCounter);
+    ['ext-name', 'ext-budget', 'ext-timeline', 'ext-source'].forEach((id) => {
+      el(id).addEventListener('input', renderExtractScorePreview);
+      el(id).addEventListener('change', renderExtractScorePreview);
+    });
+    el('btn-run-extract').addEventListener('click', runExtract);
+    el('btn-confirm-extract').addEventListener('click', confirmExtract);
+
+    // Command palette & user popover
+    el('btn-open-cmd').addEventListener('click', () => { el('cmd-input').value = ''; renderCommands(''); openModalById('cmd-modal', 'cmd-input'); });
+    el('cmd-input').addEventListener('input', (e) => renderCommands(e.target.value));
+    el('btn-user-menu').addEventListener('click', (e) => {
+      e.stopPropagation();
+      const pop = el('user-popover'), willOpen = pop.classList.contains('an');
+      pop.classList.toggle('an', !willOpen);
+      el('btn-user-menu').setAttribute('aria-expanded', String(willOpen));
+    });
+    document.addEventListener('click', () => el('user-popover').classList.add('an'));
+    el('btn-logout').addEventListener('click', () => showToast('Đã đăng xuất phiên làm việc.'));
+    el('btn-add-appt').addEventListener('click', () => showToast('Mở hộp thoại đặt lịch xem nhà (M3).'));
+    el('btn-add-unit').addEventListener('click', () => showToast('Mở form thêm sản phẩm vào giỏ hàng (M6).'));
+    el('btn-add-user').addEventListener('click', () => showToast('Mở form thêm nhân viên & phân đội (M1).'));
+
+    renderListView();
+    renderPipeline();
+  </script>
+</body>
+</html>
